@@ -1,0 +1,175 @@
+import { useState } from "react"
+import { Check, X } from "lucide-react"
+import { FormTitle } from "@/components/ui/FormTitle"
+import type { Client } from "@/types/client"
+
+export function ClientModal({
+  client,
+  isNew,
+  onClose,
+  onSave,
+}: {
+  client: Client
+  isNew: boolean
+  onClose: () => void
+  onSave: (client: Client, isNew: boolean) => void
+}) {
+  const [draft, setDraft] = useState(client)
+  const [error, setError] = useState("")
+  const update = (key: keyof Client, value: string | number) =>
+    setDraft((current) => ({ ...current, [key]: value }))
+  const save = () => {
+    if (!draft.name || !draft.phone || !draft.address)
+      return setError("Name, primary phone, and property address are required.")
+    onSave(draft, isNew)
+  }
+  return (
+    <div className="modal-layer">
+      <button
+        className="modal-scrim"
+        aria-label="Close client form"
+        onClick={onClose}
+      />
+      <div className="modal wide-modal">
+        <div className="modal-head">
+          <div>
+            <span className="eyebrow">
+              {isNew ? "New CRM record" : draft.id}
+            </span>
+            <h2>{isNew ? "Add client and claim" : "Edit client and claim"}</h2>
+            <p>Keep property, policy, and adjuster details connected.</p>
+          </div>
+          <button className="icon-button" onClick={onClose}>
+            <X size={20} />
+          </button>
+        </div>
+        <div className="modal-body">
+          {error && <div className="form-alert">{error}</div>}
+          <FormTitle
+            title="Personal details"
+            text="Primary contact and property information."
+          />
+          <div className="form-grid">
+            <label>
+              Full name *
+              <input
+                value={draft.name}
+                onChange={(e) => update("name", e.target.value)}
+              />
+            </label>
+            <label>
+              Email address
+              <input
+                type="email"
+                value={draft.email}
+                onChange={(e) => update("email", e.target.value)}
+              />
+            </label>
+            <label>
+              Primary phone *
+              <input
+                value={draft.phone}
+                onChange={(e) => update("phone", e.target.value)}
+              />
+            </label>
+            <label>
+              Alternate phone
+              <input
+                value={draft.alternatePhone}
+                onChange={(e) => update("alternatePhone", e.target.value)}
+              />
+            </label>
+            <label className="span-2">
+              Damaged property address *
+              <input
+                value={draft.address}
+                onChange={(e) => update("address", e.target.value)}
+              />
+            </label>
+            <label className="span-2">
+              Billing address
+              <input
+                value={draft.billingAddress}
+                onChange={(e) => update("billingAddress", e.target.value)}
+              />
+            </label>
+          </div>
+          <div className="form-divider" />
+          <FormTitle
+            title="Claim and adjuster"
+            text="Insurance coverage and assigned claim contact."
+          />
+          <div className="form-grid">
+            <label>
+              Insurance company
+              <select
+                value={draft.carrier}
+                onChange={(e) => update("carrier", e.target.value)}
+              >
+                <option>State Farm</option>
+                <option>Allstate</option>
+                <option>Liberty Mutual</option>
+                <option>USAA</option>
+                <option>Travelers</option>
+                <option>Farmers</option>
+              </select>
+            </label>
+            <label>
+              Policy number
+              <input
+                value={draft.policy}
+                onChange={(e) => update("policy", e.target.value)}
+              />
+            </label>
+            <label>
+              Claim number
+              <input
+                value={draft.claim}
+                onChange={(e) => update("claim", e.target.value)}
+              />
+            </label>
+            <label>
+              Deductible
+              <input
+                type="number"
+                value={draft.deductible}
+                onChange={(e) => update("deductible", Number(e.target.value))}
+              />
+            </label>
+            <label>
+              Adjuster name
+              <input
+                value={draft.adjuster}
+                onChange={(e) => update("adjuster", e.target.value)}
+              />
+            </label>
+            <label>
+              Adjuster phone
+              <input
+                value={draft.adjusterPhone}
+                onChange={(e) => update("adjusterPhone", e.target.value)}
+              />
+            </label>
+            <label className="span-2">
+              Adjuster email
+              <input
+                type="email"
+                value={draft.adjusterEmail}
+                onChange={(e) => update("adjusterEmail", e.target.value)}
+              />
+            </label>
+          </div>
+        </div>
+        <div className="modal-footer">
+          <button className="button secondary" onClick={onClose}>
+            Cancel
+          </button>
+          <span />
+          <button className="button primary" onClick={save}>
+            <Check size={15} /> {isNew ? "Create client" : "Save changes"}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,215 @@
+import { useState } from "react"
+import { Eye, Filter, Pencil, Send } from "lucide-react"
+import { ModuleHeader } from "@/components/ui/ModuleHeader"
+import { EstimateModal } from "@/features/estimates/EstimateModal"
+import { EstimatePreview } from "@/features/estimates/EstimatePreview"
+import { EstimateStatusBadge } from "@/features/estimates/EstimateStatusBadge"
+import { SendEstimateModal } from "@/features/estimates/SendEstimateModal"
+import { formatCurrency } from "@/lib/format"
+import type { Client } from "@/types/client"
+import type { Estimate, EstimateStatus } from "@/types/estimate"
+import type { Job } from "@/types/job"
+
+export function EstimatesModule({
+  estimates,
+  jobs,
+  clients,
+  query,
+  onSave,
+  onSend,
+}: {
+  estimates: Estimate[]
+  jobs: Job[]
+  clients: Client[]
+  query: string
+  onSave: (estimate: Estimate, isNew: boolean) => void
+  onSend: (id: string) => void
+}) {
+  const [status, setStatus] = useState<EstimateStatus | "All statuses">(
+    "All statuses",
+  )
+  const [editing, setEditing] = useState<Estimate | null>(null)
+  const [preview, setPreview] = useState<Estimate | null>(null)
+  const [sending, setSending] = useState<Estimate | null>(null)
+  const filtered = estimates.filter(
+    (estimate) =>
+      [estimate.id, estimate.jobId, estimate.client, estimate.scope].some(
+        (value) => value.toLowerCase().includes(query.toLowerCase()),
+      ) &&
+      (status === "All statuses" || estimate.status === status),
+  )
+  const total = estimates.reduce((sum, item) => sum + item.amount, 0)
+  const collected = estimates.reduce((sum, item) => sum + item.paid, 0)
+  const blank: Estimate = {
+    id: `EST-25-${196 + estimates.length}`,
+    jobId: jobs[0].id,
+    client: jobs[0].client,
+    date: "Jun 16, 2025",
+    scope: "",
+    amount: 0,
+    paid: 0,
+    recipient: jobs[0].client,
+    status: "Draft",
+    updated: "Just now",
+  }
+  return (
+    <>
+      <ModuleHeader
+        eyebrow="Financial workspace"
+        title="Estimates & Billing"
+        description="Prepare estimates, track delivery, and monitor collections without changing job stages."
+        action={() => setEditing(blank)}
+        actionLabel="New Estimate"
+      />
+      <div className="finance-summary">
+        <div>
+          <span>Total sent value</span>
+          <strong>{formatCurrency(total)}</strong>
+          <small>{estimates.length} estimates</small>
+        </div>
+        <div>
+          <span>Total collected</span>
+          <strong>{formatCurrency(collected)}</strong>
+          <small>
+            {Math.round((collected / total) * 100)}% collection rate
+          </small>
+        </div>
+        <div>
+          <span>Outstanding receivables</span>
+          <strong>{formatCurrency(total - collected)}</strong>
+          <small>
+            {estimates.filter((item) => item.paid < item.amount).length} open
+            estimates
+          </small>
+        </div>
+      </div>
+      <section className="data-panel">
+        <div className="data-toolbar">
+          <div>
+            <h2>Estimate register</h2>
+            <p>{filtered.length} records shown</p>
+          </div>
+          <label className="compact-filter">
+            <Filter size={15} />
+            <select
+              value={status}
+              onChange={(e) =>
+                setStatus(e.target.value as EstimateStatus | "All statuses")
+              }
+            >
+              <option>All statuses</option>
+              <option>Draft</option>
+              <option>Sent to Client/Insurance</option>
+              <option>Pending Payment</option>
+              <option>Partially Paid</option>
+              <option>Paid in Full</option>
+            </select>
+          </label>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estimate</th>
+                <th>Client / job</th>
+                <th>Date sent</th>
+                <th>Scope overview</th>
+                <th>Amount</th>
+                <th>Recipient</th>
+                <th>Status</th>
+                <th>Last updated</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((estimate) => (
+                <tr key={estimate.id} onClick={() => setPreview(estimate)}>
+                  <td>
+                    <strong className="linkish">{estimate.id}</strong>
+                  </td>
+                  <td>
+                    <strong>{estimate.client}</strong>
+                    <small>{estimate.jobId}</small>
+                  </td>
+                  <td>
+                    {estimate.status === "Draft" ? "Not sent" : estimate.date}
+                  </td>
+                  <td>
+                    <span className="scope-cell">{estimate.scope}</span>
+                  </td>
+                  <td>
+                    <strong>{formatCurrency(estimate.amount)}</strong>
+                    <small>
+                      {estimate.paid
+                        ? `${formatCurrency(estimate.paid)} collected`
+                        : "No payment"}
+                    </small>
+                  </td>
+                  <td>{estimate.recipient}</td>
+                  <td>
+                    <EstimateStatusBadge status={estimate.status} />
+                  </td>
+                  <td>{estimate.updated}</td>
+                  <td onClick={(event) => event.stopPropagation()}>
+                    <div className="row-actions">
+                      <button
+                        title="Preview"
+                        onClick={() => setPreview(estimate)}
+                      >
+                        <Eye size={15} />
+                      </button>
+                      <button title="Edit" onClick={() => setEditing(estimate)}>
+                        <Pencil size={15} />
+                      </button>
+                      <button
+                        title="Send"
+                        disabled={estimate.status === "Paid in Full"}
+                        onClick={() => setSending(estimate)}
+                      >
+                        <Send size={15} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {editing && (
+        <EstimateModal
+          estimate={editing}
+          jobs={jobs}
+          clients={clients}
+          isNew={!estimates.some((item) => item.id === editing.id)}
+          onClose={() => setEditing(null)}
+          onSave={(estimate, isNew) => {
+            onSave(estimate, isNew)
+            setEditing(null)
+          }}
+          onPreview={setPreview}
+        />
+      )}
+      {preview && (
+        <EstimatePreview
+          estimate={preview}
+          onClose={() => setPreview(null)}
+          onEdit={() => {
+            setEditing(preview)
+            setPreview(null)
+          }}
+        />
+      )}
+      {sending && (
+        <SendEstimateModal
+          estimate={sending}
+          onClose={() => setSending(null)}
+          onSend={() => {
+            onSend(sending.id)
+            setSending(null)
+          }}
+        />
+      )}
+    </>
+  )
+}
