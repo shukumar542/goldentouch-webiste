@@ -819,6 +819,7 @@ function App() {
                     <JobKanban
                       stages={pipelineStages}
                       jobs={filteredJobs}
+                      hideEmptyStages={filteredJobs.length < jobs.length}
                       onOpen={openJob}
                       onMove={moveJob}
                     />

@@ -5,11 +5,14 @@ import type { Job, Stage } from "@/types/job"
 export function JobKanban({
   stages,
   jobs,
+  hideEmptyStages = false,
   onOpen,
   onMove,
 }: {
   stages: string[]
   jobs: Job[]
+  /** While searching or filtering, show only columns that have matching jobs. */
+  hideEmptyStages?: boolean
   onOpen: (job: Job) => void
   onMove: (id: string, stage: Stage) => void
 }) {
@@ -17,6 +20,7 @@ export function JobKanban({
     <div className="kanban">
       {stages.map((stage, index) => {
         const stageJobs = jobs.filter((job) => job.stage === stage)
+        if (hideEmptyStages && stageJobs.length === 0) return null
         return (
           <section
             className="kanban-column"
