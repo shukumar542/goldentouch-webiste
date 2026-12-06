@@ -28,6 +28,8 @@ import { Kpis } from "@/features/dashboard/Kpis"
 import { ModulePreview } from "@/features/dashboard/ModulePreview"
 import { DocumentsModule } from "@/features/documents/DocumentsModule"
 import { EstimatesModule } from "@/features/estimates/EstimatesModule"
+import { DryLogWorkspace } from "@/features/dry-log/DryLogWorkspace"
+import { useDryLogs } from "@/features/dry-log/useDryLogs"
 import { JobCalendarView } from "@/features/jobs/JobCalendarView"
 import { JobDetailsPage } from "@/features/jobs/JobDetailsPage"
 import { JobKanban } from "@/features/jobs/JobKanban"
@@ -62,6 +64,7 @@ function App() {
   const [events, setEvents] = useState(seedEvents)
   const [jobResources, setJobResources] = useState(seedJobResources)
   const subcontractorSheet = useSubcontractorSheet()
+  const dryLogs = useDryLogs()
   const [notifications, setNotifications] = useState<AppNotification[]>([])
   const [pipelineStages, setPipelineStages] = useState<string[]>([
     ...defaultStages,
@@ -401,6 +404,11 @@ function App() {
           photos={photos}
           resources={jobResources}
           vehicleChecks={vehicleChecks}
+          clients={clients}
+          dryLogs={dryLogs}
+          onAudit={(action, jobId) =>
+            logAudit(action, jobId, "Dry log", "Jamie Foster")
+          }
           onSaveResource={(record, action) => {
             setJobResources((current) =>
               current.some((item) => item.jobId === record.jobId)
@@ -577,6 +585,20 @@ function App() {
                   documents.filter(
                     (document) => document.jobId === selectedJob.id,
                   ).length
+                }
+                dryLog={
+                  <DryLogWorkspace
+                    job={selectedJob}
+                    client={clients.find(
+                      (client) => client.name === selectedJob.client,
+                    )}
+                    dryLogs={dryLogs}
+                    userName={currentUserName}
+                    onAudit={(action) =>
+                      logAudit(action, selectedJob.id, "Dry log")
+                    }
+                    notify={showToast}
+                  />
                 }
                 onBack={() => setSelectedJob(null)}
                 onMove={(stage) => moveJob(selectedJob.id, stage)}

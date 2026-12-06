@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { type ReactNode, useState } from "react"
 import {
   ArrowLeft,
   Camera,
@@ -19,6 +19,7 @@ import type { AuditEntry, CustomFieldDefinition } from "@/types/settings"
 
 const jobDetailTabs = [
   "Overview",
+  "Dry Log",
   "Materials Used",
   "Equipment Used",
   "Vehicles Used",
@@ -38,6 +39,7 @@ export function JobDetailsPage({
   resource,
   photoCount,
   documentCount,
+  dryLog,
   onTab,
   onBack,
   onMove,
@@ -54,6 +56,8 @@ export function JobDetailsPage({
   resource: JobResourceRecord
   photoCount: number
   documentCount: number
+  /** The job's dry log editor, rendered in the "Dry Log" tab. */
+  dryLog: ReactNode
   onTab: (tab: string) => void
   onBack: () => void
   onMove: (stage: Stage) => void
@@ -379,6 +383,7 @@ export function JobDetailsPage({
             />
           </div>
         )}
+        {tab === "Dry Log" && dryLog}
         {tab === "Activity Log" && (
           <div className="timeline job-activity">
             {activities.length ? (

@@ -36,6 +36,7 @@ src/
     resources/          Job resources (equipment, materials, vehicles) and admin job receipts
     subcontractor-sheet/  Subcontractor purchase spreadsheet (receipt upload, job # links)
     vehicle-check/      Vehicle check spreadsheet (from the client's VEHICLE CHECK.xlsx)
+    dry-log/            Daily drying log per job (levels → rooms → readings, report, PDF/Word export)
     settings/ reports/
     portals/            Technician, subcontractor and client portals (+ shared/)
   styles/               Extra global CSS imported from index.css (sheets.css)
@@ -47,6 +48,8 @@ docs/                   Role-wise feature list and backend guide (Bangla)
 - `src/lib/receiptReader.ts` fakes OCR for subcontractor receipts; replace it with the backend API call and keep its return shape.
 - Vehicle-check problem notifications live only in memory (`App.tsx` → `notifications`).
 - Excel downloads are real `.xlsx` files built in the browser (`src/lib/excel.ts`, loaded on demand).
+- Dry logs auto-save to `localStorage` (`useDryLogs`, key `gtr.dryLogs.v1`) — the only data that survives a reload. PDF (jspdf) and Word (docx) are built in the browser and loaded on demand; "Email Report" does not send.
+- Report logo: set `REPORT_COMPANY.logoUrl` in `src/lib/dryLogReport.ts` once the client's logo is in `public/`.
 
 ## Conventions
 

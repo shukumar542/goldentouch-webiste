@@ -105,6 +105,26 @@ REST স্টাইল, বেস পাথ `/api/v1`। রোল কলাম
 | GET | `/vehicles`, `/check-people`, `/vehicle-check-items` | ড্রপডাউন ও কলামের তালিকা | A, O, T |
 | POST | `/vehicles`, `/check-people`, `/vehicle-check-items` | নতুন যোগ (`vehicle-check-items`: `{ label, frequency }`) | A |
 
+## ড্রাই লগ
+
+রোল: A, O, T🔒 (টেকনিশিয়ান শুধু নিজের অ্যাসাইন করা জবের)। সাবকন্ট্রাক্টর ও ক্লায়েন্ট ❌।
+
+| মেথড | পাথ | কাজ |
+| --- | --- | --- |
+| GET | `/jobs/:id/dry-log` | পুরো লগ (তথ্য + লেভেল → রুম → দুই টেবিল); না থাকলে `404` |
+| POST | `/jobs/:id/dry-log` | শুরু করা — জব/ক্লায়েন্ট থেকে তথ্য কপি; আগে থাকলে `409` |
+| PATCH | `/dry-logs/:id` | ক্লায়েন্টের তথ্য / ড্রাইং গোল |
+| POST / PATCH / DELETE | `/dry-logs/:id/levels[/:levelId]` | লেভেল (`name`, `position`) |
+| POST / PATCH / DELETE | `/dry-log-levels/:levelId/rooms[/:roomId]` | রুম (`name`, `equipment`, `position`) |
+| POST / PATCH / DELETE | `/dry-log-rooms/:roomId/environment[/:rowId]` | পরিবেশের সারি |
+| POST / PATCH / DELETE | `/dry-log-rooms/:roomId/moisture[/:rowId]` | আর্দ্রতার সারি |
+| GET / POST | `/dry-logs/:id/versions` | হিস্ট্রি দেখা / নতুন ভার্সন (`note`) |
+| POST | `/dry-logs/:id/versions/:versionId/restore` | রিস্টোর (আগে বর্তমানটা ভার্সন হিসেবে সেভ) |
+| GET | `/dry-logs/:id/report.pdf`, `/report.docx` | চাইলে সার্ভারে রিপোর্ট (এখন ব্রাউজারেই হয়) |
+| POST | `/dry-logs/:id/email` | `{ to, subject, message }` → PDF অ্যাটাচ করে পাঠানো |
+
+> অটো-সেভ: ছোট ছোট PATCH (debounce ~0.5 সেকেন্ড), অথবা পুরো `content` একবারে `PUT /dry-logs/:id`। অফলাইনে (সাইটে নেটওয়ার্ক না থাকলে) লোকালি রেখে পরে সিঙ্ক — ভবিষ্যতে।
+
 ## নোটিফিকেশন
 
 | মেথড | পাথ | কাজ | রোল |

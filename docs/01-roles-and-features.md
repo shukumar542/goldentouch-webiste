@@ -56,6 +56,28 @@
 
 কোড: `features/jobs/JobDetailsPage.tsx`, `JobDrawer.tsx`, `features/resources/`
 
+### ১.২.১ ড্রাই লগ (Daily Drying Log) — জবের পেজে "Dry Log" ট্যাব
+
+পানির ক্ষতির পর প্রতিদিন কোন রুম কতটা শুকাল তার রেকর্ড; শেষে ইন্স্যুরেন্সের জন্য রিপোর্ট। **একটা জবে একটাই ড্রাই লগ** — সব ফ্লোর, সব রুম, সব দিন এক লগে।
+
+| ফিচার | বিবরণ | ডাটা | API |
+| --- | --- | --- | --- |
+| শুরু করা | যে জবে লগ নেই সেখানে "Start Dry Log" → জব থেকে ক্লায়েন্টের তথ্য অটো-ফিল | `dry_logs` | `POST /jobs/:id/dry-log` |
+| ক্লায়েন্টের তথ্য | Insured Name, Claim #, Home Phone, Policy #, Property Address, Lead Technician, Mitigation Start/End Date, **Drying Goal রেঞ্জ** (যেমন 10% – 14% WME) — সব এডিট করা যায় | `dry_logs` | `PATCH /dry-logs/:id` |
+| লেভেল ও রুম | "Add Level" (পরের অব্যবহৃত নাম সাজেস্ট করে: Basement → 1st Floor…), প্রতিটা লেভেলে "Add Room" — **সীমাহীন**। নাম এডিট, ডিলিট (কনফার্ম সহ)। রুম খোলা/বন্ধ করা যায় | `dry_log_levels`, `dry_log_rooms` | `POST/PATCH/DELETE .../levels`, `.../rooms` |
+| Equipment Installed | প্রতিটা রুমে, যেমন "1 LGR Dehumidifier, 2 Air Movers" | `dry_log_rooms.equipment` | ঐ |
+| পরিবেশের টেবিল (প্রতি রুমে) | Date, Outside Temp (°F), Outside RH (%), Inside Temp (°F), Inside RH (%), Inside GPP, Dehumidifier Status (লিস্ট বা নিজে লেখা)। "Add Row" — সীমাহীন; নতুন সারিতে পরের দিনের তারিখ বসে | `dry_log_environment_readings` | `.../environment` CRUD |
+| আর্দ্রতার টেবিল (প্রতি রুমে) | Date, Material / Surface, Moisture (% WME), Drying Status। **Drying Status টেকনিশিয়ান দেয়** — লিস্ট থেকে (High Moisture Detected, Active Drying, Progressing, Near Goal, Drying Goal Met, Target Achieved (Dry)) অথবা "Other" বেছে নিজে লেখে। লক্ষ্যের চেয়ে বেশি ভেজা হলে মান কমলা, লক্ষ্যে পৌঁছালে সবুজ | `dry_log_moisture_readings` | `.../moisture` CRUD |
+| অটো-সেভ | প্রতিটা পরিবর্তন নিজে থেকে সেভ ("All changes saved · সময় · কে")। এখন ব্রাউজারে (localStorage) — রিলোডেও থাকে | — | (ব্যাকএন্ডে প্রতিটা পরিবর্তন API-তে) |
+| ভার্সন হিস্ট্রি | "Save version" বা রিপোর্ট তৈরি করলে ভার্সন সেভ হয় (কোনো পরিবর্তন না থাকলে নতুন ভার্সন হয় না)। History-তে প্রতিটা ভার্সনের রিপোর্ট দেখা ও Restore (রিস্টোরের আগে বর্তমানটাও হিস্ট্রিতে থাকে) | `dry_log_versions` | `GET/POST /dry-logs/:id/versions`, `POST .../restore` |
+| 📄 Generate Dry Log Report | নমুনার মতো রিপোর্ট: হেডার (GOLDEN TOUCH RESTORATION — DAILY DRYING LOGS, লোগোর জায়গা), ক্লায়েন্টের তথ্য, তারপর লেভেল অনুযায়ী ("BASEMENT — INDIVIDUAL ROOM DRY LOGS") প্রতিটা রুম: Equipment + **রুমের নিজের দুটো টেবিল** (লেআউট A) | — | — |
+| Export to PDF | আসল PDF (US Letter), প্রতি পাতায় ফুটার ও পাতা নম্বর, একটা রুমের টেবিল পাতা ভেঙে যায় না | — | (ব্রাউজারে) |
+| Export to Word | আসল `.docx` | — | (ব্রাউজারে) |
+| Print Report | শুধু রিপোর্ট প্রিন্ট হয়, অ্যাপের বাকি অংশ না | — | — |
+| Email Report | To (অ্যাডজাস্টারের ইমেইল অটো-ফিল), Subject, Message। **এখন পাঠানো যায় না** — স্পষ্ট লেখা থাকে, "Download PDF to attach" বাটন আছে | — | `POST /dry-logs/:id/email` (ব্যাকএন্ডে) |
+
+কোড: `features/dry-log/`, `lib/dryLog.ts`, `lib/dryLogReport.ts`, `lib/dryLogExport.ts`, `constants/dryLog.ts`, `data/dryLogs.ts` (ডেমো: GTR-1037, ক্লায়েন্টের নমুনা রিপোর্টের ৩ ফ্লোর, ১৬ রুম, ৬ দিন)
+
 ### ১.৩ ক্লায়েন্ট ও ক্লেইম
 
 | ফিচার | বিবরণ | ডাটা | API |
@@ -186,7 +208,7 @@
 4. **সাবকন্ট্রাক্টর স্প্রেডশিট** — মেনুটাই দেখায় না (ক্লায়েন্ট বলেছে এটা শুধু অ্যাডমিন আর সাবকন্ট্রাক্টরের জন্য)
 5. **ভেহিকেল চেক** — চেক যোগ, টিক দেওয়া, এডিট করতে পারে; কিন্তু **Manage lists** (নতুন গাড়ি/ব্যক্তি/কলাম) আর **সারি ডিলিট** পারে না। নোটিফিকেশনও পায় না (শুধু অ্যাডমিন পায়)
 
-বাকি সব (ড্যাশবোর্ড, জব তৈরি/এডিট, ক্লায়েন্ট, এস্টিমেট, সাবকন্ট্রাক্টর পেমেন্ট, ফটো, ডকুমেন্ট, ক্যালেন্ডার, এক্সপোর্ট) অ্যাডমিনের মতোই।
+বাকি সব (ড্যাশবোর্ড, জব তৈরি/এডিট, ক্লায়েন্ট, এস্টিমেট, সাবকন্ট্রাক্টর পেমেন্ট, ফটো, ডকুমেন্ট, ক্যালেন্ডার, **ড্রাই লগ**, এক্সপোর্ট) অ্যাডমিনের মতোই।
 
 ---
 
@@ -203,6 +225,7 @@
 | (জবের ভেতরে) Field resources | ইকুইপমেন্ট / ম্যাটেরিয়াল / ভেহিকেল যোগ (রিসিট না) | `job_equipment`, `job_materials`, `job_vehicles` | `PUT /jobs/:id/resources` |
 | Schedule | নিজের আসন্ন ইভেন্ট | `calendar_events` যেখানে অ্যাসাইন করা | `GET /me/events` |
 | Photos | আগে জব আর ক্যাটাগরি বেছে নিয়ে ক্যামেরা দিয়ে আপলোড → মূল CRM-এর গ্যালারিতে যোগ হয় | `photos` (নিজের জবের) | `POST /photos` |
+| Dry Logs | নিজের অ্যাসাইন করা জবের তালিকা (লগ শুরু হয়েছে কিনা, কত রুম/রিডিং) → একটা বেছে নিলে পুরো ড্রাই লগ এডিটর (অ্যাডমিনের মতোই: লেভেল/রুম, টেবিল, রিপোর্ট, এক্সপোর্ট, হিস্ট্রি)। ফোনে চালানোর মতো করে বানানো | `dry_logs` (নিজের জবের) | `GET /me/jobs`, dry log API |
 | Vehicle Check | অফিসের মতোই ভেহিকেল চেক শিট: নতুন চেক যোগ, টিক/ক্রস, নোট। Manage lists ও ডিলিট নেই। ✗ দিলে অ্যাডমিন নোটিফিকেশন পায় | `vehicle_checks` | `GET/POST /vehicle-checks`, `PUT .../results/:itemId` |
 | Notifications | শিডিউল বদল, নতুন অ্যাসাইনমেন্ট, ছবির অনুরোধ (এখন হার্ডকোড করা) | `notifications` | `GET /me/notifications` |
 | Profile | নিজের তথ্য | `users` | `GET/PATCH /me` |

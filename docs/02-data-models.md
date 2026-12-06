@@ -237,6 +237,21 @@ pipeline_stages, custom_field_definitions, document_templates, settings  (কন
 
 "সমস্যা" = কোনো result `issue`। নতুন `issue` সেভ হলে অ্যাডমিনদের জন্য `notifications` তৈরি করুন।
 
+## ড্রাই লগ (`types/dryLog.ts`)
+
+একটা জবে একটাই (`unique(job_id)`)। ফ্রন্টএন্ডে পুরোটা একটা নেস্টেড অবজেক্ট; ব্যাকএন্ডে আলাদা টেবিল ভালো (রিপোর্ট ও সার্চের জন্য), অথবা `content` JSONB — দুটোই চলে।
+
+| টেবিল | ফিল্ড | নোট |
+| --- | --- | --- |
+| dry_logs | `job_id` (unique), `insured_name`, `claim_number`, `home_phone`, `policy_number`, `property_address`, `lead_technician`, `mitigation_start`, `mitigation_end` (date), `goal_min`, `goal_max` (decimal), `updated_at`, `updated_by` | তথ্য জব থেকে কপি হয় কিন্তু আলাদা এডিট করা যায় (রিপোর্ট যেমন ছিল তেমন থাকে) |
+| dry_log_levels | `dry_log_id`, `name`, `position` | Basement, 1st Floor… |
+| dry_log_rooms | `level_id`, `name`, `equipment`, `position` | |
+| dry_log_environment_readings | `room_id`, `date`, `outside_temp_f`, `outside_rh`, `inside_temp_f`, `inside_rh`, `inside_gpp` (decimal, nullable), `dehumidifier_status` | প্রতি রুমে আলাদা (ক্লায়েন্ট: প্রতিটা রুমের তাপমাত্রা আলাদা) |
+| dry_log_moisture_readings | `room_id`, `date`, `material`, `moisture_wme` (decimal, nullable), `drying_status` (text — লিস্ট বা নিজে লেখা) | |
+| dry_log_versions | `dry_log_id`, `saved_at`, `saved_by`, `note`, `content` JSONB (পুরো স্ন্যাপশট) | ফ্রন্টএন্ডে সর্বোচ্চ ৩০টা রাখে |
+
+ফ্রন্টএন্ডে রিডিং `string` (খালি ঘর রাখা যায়); ব্যাকএন্ডে nullable decimal।
+
 ## notifications (`types/notification.ts`)
 
 | ফিল্ড | নোট |

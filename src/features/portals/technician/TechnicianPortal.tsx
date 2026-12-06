@@ -6,9 +6,13 @@ import {
   Camera,
   Clock3,
   MapPin,
+  Droplets,
   Truck,
   User,
 } from "lucide-react"
+import type { DryLogsState } from "@/features/dry-log/useDryLogs"
+import { TechnicianDryLogs } from "@/features/portals/technician/TechnicianDryLogs"
+import type { Client } from "@/types/client"
 import { VehicleCheckSheet } from "@/features/vehicle-check/VehicleCheckSheet"
 import type { VehicleChecksState } from "@/features/vehicle-check/useVehicleChecks"
 import { PortalHeading } from "@/features/portals/shared/PortalHeading"
@@ -27,6 +31,7 @@ const technicianNav = [
   { label: "My Jobs", icon: <BriefcaseBusiness size={18} /> },
   { label: "Schedule", icon: <CalendarDays size={18} /> },
   { label: "Photos", icon: <Camera size={18} /> },
+  { label: "Dry Logs", icon: <Droplets size={18} /> },
   { label: "Vehicle Check", icon: <Truck size={18} /> },
   { label: "Notifications", icon: <Bell size={18} /> },
   { label: "Profile", icon: <User size={18} /> },
@@ -38,6 +43,9 @@ export function TechnicianPortal({
   photos,
   resources,
   vehicleChecks,
+  clients,
+  dryLogs,
+  onAudit,
   onSaveResource,
   onSwitchRole,
   onProgress,
@@ -49,6 +57,9 @@ export function TechnicianPortal({
   photos: PropertyPhoto[]
   resources: JobResourceRecord[]
   vehicleChecks: VehicleChecksState
+  clients: Client[]
+  dryLogs: DryLogsState
+  onAudit: (action: string, jobId: string) => void
   onSaveResource: (record: JobResourceRecord, action: string) => void
   onSwitchRole: () => void
   onProgress: (id: string, note: string) => void
@@ -153,6 +164,16 @@ export function TechnicianPortal({
               "Yesterday",
             ],
           ]}
+        />
+      )}
+      {active === "Dry Logs" && (
+        <TechnicianDryLogs
+          jobs={assigned}
+          clients={clients}
+          dryLogs={dryLogs}
+          userName="Jamie Foster"
+          onAudit={onAudit}
+          notify={notify}
         />
       )}
       {active === "Vehicle Check" && (
