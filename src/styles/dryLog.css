@@ -90,7 +90,7 @@
 
 .dry-report { padding: 34px 38px; color: #1f2937; border-radius: 6px; background: white; box-shadow: 0 6px 24px rgba(16,24,39,.08); }
 .dr-header { padding-bottom: 14px; display: flex; align-items: center; gap: 14px; border-bottom: 2px solid #bd8b2d; }
-.dr-logo { width: 56px; height: 56px; object-fit: contain; }
+.dr-logo { width: 84px; height: 84px; flex: 0 0 auto; object-fit: cover; border-radius: 8px; }
 .dr-logo-mark { width: 52px; height: 52px; flex: 0 0 auto; display: grid; place-items: center; color: #f3cf80; border-radius: 10px; background: #162135; }
 .dr-header h1 { margin: 0; color: #162135; font-size: 24px; font-weight: 800; letter-spacing: .02em; }
 .dr-header h2 { margin: 2px 0; color: #bd8b2d; font-size: 17px; font-weight: 800; letter-spacing: .06em; }

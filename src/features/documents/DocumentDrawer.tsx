@@ -1,4 +1,5 @@
 import { PenLine, Send, X } from "lucide-react"
+import { BrandLogo } from "@/components/ui/BrandLogo"
 import { DocumentStatusBadge } from "@/features/documents/DocumentStatusBadge"
 import type { VaultDocument } from "@/types/document"
 
@@ -40,9 +41,12 @@ export function DocumentDrawer({
         </div>
         <div className="drawer-content preview-surface">
           <div className="paper-preview document-paper">
-            <div className="paper-brand">
-              <strong>Golden Touch</strong>
-              <span>Restoration Specialist</span>
+            <div className="paper-brand-row">
+              <BrandLogo className="brand-logo-paper" />
+              <div className="paper-brand">
+                <strong>Golden Touch</strong>
+                <span>Restoration Specialist</span>
+              </div>
             </div>
             <h3>{document.template}</h3>
             <p>{document.content}</p>

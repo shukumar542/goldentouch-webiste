@@ -1,4 +1,5 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react"
+import { BrandLogo } from "@/components/ui/BrandLogo"
 import { FileSignature, X } from "lucide-react"
 import type { VaultDocument } from "@/types/document"
 
@@ -53,7 +54,7 @@ export function SigningPortal({
       <div className="signing-shell">
         <header>
           <div className="signing-brand">
-            <FileSignature size={21} />
+            <BrandLogo className="brand-logo-small" />
             <div>
               <strong>Golden Touch</strong>
               <span>Document signature portal</span>

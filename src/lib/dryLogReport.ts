@@ -1,3 +1,4 @@
+import { BRAND_LOGO_URL } from "@/constants/brand"
 import {
   formatGoal,
   formatLogDate,
@@ -6,12 +7,12 @@ import {
 } from "@/lib/dryLog"
 import type { DryLogContent } from "@/types/dryLog"
 
-/** Company details printed on every report. Set `logoUrl` once the client sends the logo (e.g. "/logo.png" in public/). */
+/** Company details printed on every report (logo: public/logo.jpg). */
 export const REPORT_COMPANY = {
   name: "GOLDEN TOUCH RESTORATION",
   title: "DAILY DRYING LOGS",
   subtitle: "Comprehensive Structural Moisture Monitoring Report",
-  logoUrl: null as string | null,
+  logoUrl: BRAND_LOGO_URL as string | null,
 }
 
 export const ENV_HEADERS = [

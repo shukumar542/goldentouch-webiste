@@ -37,17 +37,17 @@ export async function exportDryLogPdf(report: ReportModel) {
   let y = margin
   if (REPORT_COMPANY.logoUrl) {
     try {
-      doc.addImage(await loadImage(REPORT_COMPANY.logoUrl), margin, y, 48, 48)
+      doc.addImage(await loadImage(REPORT_COMPANY.logoUrl), margin, y, 64, 64)
     } catch {
       /* logo missing: header still prints without it */
     }
   }
-  const textX = REPORT_COMPANY.logoUrl ? margin + 60 : margin
+  const textX = REPORT_COMPANY.logoUrl ? margin + 76 : margin
   doc.setTextColor(...NAVY)
-  doc.setFont("helvetica", "bold").setFontSize(17).text(REPORT_COMPANY.name, textX, y + 16)
-  doc.setTextColor(...GOLD).setFontSize(12).text(REPORT_COMPANY.title, textX, y + 33)
-  doc.setTextColor(100).setFont("helvetica", "normal").setFontSize(9).text(REPORT_COMPANY.subtitle, textX, y + 47)
-  y += 60
+  doc.setFont("helvetica", "bold").setFontSize(17).text(REPORT_COMPANY.name, textX, y + 24)
+  doc.setTextColor(...GOLD).setFontSize(12).text(REPORT_COMPANY.title, textX, y + 41)
+  doc.setTextColor(100).setFont("helvetica", "normal").setFontSize(9).text(REPORT_COMPANY.subtitle, textX, y + 55)
+  y += 70
   doc.setDrawColor(...GOLD).setLineWidth(1.5).line(margin, y, pageWidth - margin, y)
 
   // Client details, two pairs per row
@@ -119,6 +119,7 @@ export async function exportDryLogDocx(report: ReportModel) {
     AlignmentType,
     BorderStyle,
     Document,
+    ImageRun,
     Packer,
     Paragraph,
     ShadingType,
@@ -149,7 +150,19 @@ export async function exportDryLogDocx(report: ReportModel) {
   const text = (value: string, options: { bold?: boolean; size?: number; color?: string } = {}) =>
     new TextRun({ text: value, bold: options.bold, size: options.size, color: options.color })
 
+  let logo: Uint8Array | null = null
+  if (REPORT_COMPANY.logoUrl) {
+    try {
+      logo = new Uint8Array(await (await fetch(REPORT_COMPANY.logoUrl)).arrayBuffer())
+    } catch {
+      /* logo missing: header still prints without it */
+    }
+  }
+
   const children: (InstanceType<typeof Paragraph> | InstanceType<typeof Table>)[] = [
+    ...(logo
+      ? [new Paragraph({ spacing: { after: 80 }, children: [new ImageRun({ type: "jpg", data: logo, transformation: { width: 64, height: 64 } })] })]
+      : []),
     new Paragraph({ alignment: AlignmentType.LEFT, children: [text(REPORT_COMPANY.name, { bold: true, size: 34, color: "162135" })] }),
     new Paragraph({ children: [text(REPORT_COMPANY.title, { bold: true, size: 24, color: "BD8B2D" })] }),
     new Paragraph({ spacing: { after: 200 }, children: [text(REPORT_COMPANY.subtitle, { size: 18, color: "666666" })] }),

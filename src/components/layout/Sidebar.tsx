@@ -1,4 +1,5 @@
-import { MoreHorizontal, ShieldCheck, X, Zap } from "lucide-react"
+import { MoreHorizontal, ShieldCheck, X } from "lucide-react"
+import { BrandLogo } from "@/components/ui/BrandLogo"
 import { canSeeNavItem, navItems } from "@/components/layout/navigation"
 import type { DemoRole } from "@/types/auth"
 
@@ -28,9 +29,7 @@ export function Sidebar({
       )}
       <aside className={`sidebar ${open ? "open" : ""}`}>
         <div className="brand">
-          <div className="brand-mark">
-            <Zap size={21} fill="currentColor" />
-          </div>
+          <BrandLogo className="brand-logo-sidebar" />
           <div>
             <strong>Golden Touch</strong>
             <span>Restoration Specialist</span>

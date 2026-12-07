@@ -1,4 +1,5 @@
 import { Printer, ShieldCheck, X } from "lucide-react"
+import { BrandLogo } from "@/components/ui/BrandLogo"
 import { formatCurrency } from "@/lib/format"
 import type { Job } from "@/types/job"
 
@@ -34,9 +35,12 @@ export function ReportPreview({
         </div>
         <div className="management-report">
           <header>
-            <div>
-              <strong>Golden Touch</strong>
-              <span>Restoration Specialist</span>
+            <div className="report-brand">
+              <BrandLogo className="brand-logo-paper" />
+              <div>
+                <strong>Golden Touch</strong>
+                <span>Restoration Specialist</span>
+              </div>
             </div>
             <div>
               <h1>Management Job Summary</h1>

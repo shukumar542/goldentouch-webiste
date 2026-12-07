@@ -49,7 +49,7 @@ docs/                   Role-wise feature list and backend guide (Bangla)
 - Vehicle-check problem notifications live only in memory (`App.tsx` → `notifications`).
 - Excel downloads are real `.xlsx` files built in the browser (`src/lib/excel.ts`, loaded on demand).
 - Dry logs auto-save to `localStorage` (`useDryLogs`, key `gtr.dryLogs.v1`) — the only data that survives a reload. PDF (jspdf) and Word (docx) are built in the browser and loaded on demand; "Email Report" does not send.
-- Report logo: set `REPORT_COMPANY.logoUrl` in `src/lib/dryLogReport.ts` once the client's logo is in `public/`.
+- Client logo: `public/logo.jpg`, referenced once via `BRAND_LOGO_URL` (`src/constants/brand.ts`) and rendered by `BrandLogo`; the dry log report, PDF and Word export use it too. Replace the file to change the logo everywhere.
 
 ## Conventions
 

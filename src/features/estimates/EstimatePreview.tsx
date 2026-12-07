@@ -1,4 +1,5 @@
 import { Pencil, X } from "lucide-react"
+import { BrandLogo } from "@/components/ui/BrandLogo"
 import { formatCurrency } from "@/lib/format"
 import type { Estimate } from "@/types/estimate"
 
@@ -33,9 +34,12 @@ export function EstimatePreview({
         </div>
         <div className="drawer-content preview-surface">
           <div className="paper-preview">
-            <div className="paper-brand">
-              <strong>Golden Touch</strong>
-              <span>Restoration Specialist</span>
+            <div className="paper-brand-row">
+              <BrandLogo className="brand-logo-paper" />
+              <div className="paper-brand">
+                <strong>Golden Touch</strong>
+                <span>Restoration Specialist</span>
+              </div>
             </div>
             <div className="paper-title">
               <span>ESTIMATE</span>

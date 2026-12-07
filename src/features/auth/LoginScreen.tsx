@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from "react"
+import { BrandLogo } from "@/components/ui/BrandLogo"
 import {
   ArrowRight,
   Check,
@@ -7,7 +8,6 @@ import {
   LockKeyhole,
   Mail,
   ShieldCheck,
-  Zap,
 } from "lucide-react"
 import { demoAccounts } from "@/features/auth/demoAccounts"
 import type { DemoRole } from "@/types/auth"
@@ -48,9 +48,7 @@ export function LoginScreen({
       <section className="login-story">
         <div className="login-story-overlay" />
         <div className="login-story-brand">
-          <div className="login-logo">
-            <Zap size={22} fill="currentColor" />
-          </div>
+          <BrandLogo className="brand-logo-login" />
           <div>
             <strong>Golden Touch</strong>
             <span>Restoration Specialist</span>
@@ -85,9 +83,7 @@ export function LoginScreen({
       </section>
       <main className="login-main">
         <div className="login-mobile-brand">
-          <div className="login-logo">
-            <Zap size={20} fill="currentColor" />
-          </div>
+          <BrandLogo className="brand-logo-login" />
           <div>
             <strong>Golden Touch</strong>
             <span>Restoration Specialist</span>

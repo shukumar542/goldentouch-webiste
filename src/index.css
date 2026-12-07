@@ -742,3 +742,12 @@ td strong { display: block; color: #344054; font-size: 11px; } td small { displa
   .module-features { align-items: center; flex-direction: column; gap: 8px; }
   .toast { right: 12px; bottom: 12px; left: 12px; }
 }
+
+/* Client logo badge (BrandLogo) */
+.brand-logo { flex: 0 0 auto; display: block; object-fit: cover; border-radius: 10px; background: #808080; }
+.brand-logo-sidebar { width: 46px; height: 46px; }
+.brand-logo-login { width: 56px; height: 56px; border-radius: 12px; }
+.brand-logo-small { width: 40px; height: 40px; border-radius: 8px; }
+.brand-logo-paper { width: 54px; height: 54px; }
+.paper-brand-row, .report-brand { display: flex; align-items: center; gap: 12px; }
+.report-brand > div { display: flex; flex-direction: column; }

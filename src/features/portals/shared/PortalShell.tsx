@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react"
-import { Bell, ChevronRight, Home, LogOut, Menu, X } from "lucide-react"
+import { BrandLogo } from "@/components/ui/BrandLogo"
+import { Bell, ChevronRight, LogOut, Menu, X } from "lucide-react"
 
 export function PortalShell({
   role,
@@ -34,9 +35,7 @@ export function PortalShell({
       )}
       <aside className={`portal-sidebar ${menuOpen ? "open" : ""}`}>
         <div className="portal-brand">
-          <div className="brand-mark">
-            <Home size={18} />
-          </div>
+          <BrandLogo className="brand-logo-sidebar" />
           <div>
             <strong>Golden Touch</strong>
             <span>{role} portal</span>
