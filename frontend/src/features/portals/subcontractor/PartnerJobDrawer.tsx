@@ -10,14 +10,16 @@ export function PartnerJobDrawer({
   job,
   subcontractor,
   onClose,
-  notify,
+  onProgress,
 }: {
   job: Job
   subcontractor: Subcontractor
   onClose: () => void
-  notify: (message: string) => void
+  /** Saves the note to the job's activity; resolves to true on success. */
+  onProgress: (note: string) => Promise<boolean>
 }) {
   const [note, setNote] = useState("")
+  const [sending, setSending] = useState(false)
   const amounts = getTierTotals(subcontractor)
   return (
     <div className="portal-drawer-layer">
@@ -61,15 +63,15 @@ export function PartnerJobDrawer({
             />
             <button
               className="button primary"
-              disabled={!note}
-              onClick={() => {
-                notify(
-                  "Subcontractor progress update added to the job activity",
-                )
-                onClose()
+              disabled={!note.trim() || sending}
+              onClick={async () => {
+                setSending(true)
+                const saved = await onProgress(note.trim())
+                setSending(false)
+                if (saved) onClose()
               }}
             >
-              <Send size={15} /> Submit Update
+              <Send size={15} /> {sending ? "Sending…" : "Submit Update"}
             </button>
           </div>
         </div>

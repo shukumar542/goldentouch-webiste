@@ -55,6 +55,7 @@ export type ApiClient = {
   adjusterPhone: string
   adjusterEmail: string
   notes: string
+  customFields?: Record<string, string>
   updatedAt: string
 }
 
@@ -81,6 +82,8 @@ export type ApiEstimate = {
   recipient: string
   status: string
   updatedAt: string
+  lineItems?: { description: string; quantity: number; unit: string; unitPrice: number; total: number }[]
+  customFields?: Record<string, string>
 }
 
 export type ApiSubcontractor = {

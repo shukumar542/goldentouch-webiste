@@ -176,7 +176,10 @@ documentsRouter.patch("/:id/status", authorize(...STAFF), async (req, res) => {
   res.json({ data: toDto(doc) })
 })
 
-/** Creates a signing link (valid 14 days) and "emails" it — the email is logged until a provider is set up. */
+/**
+ * Creates a signing link (valid 14 days) and emails it. Sending again creates a new link.
+ * meta.emailSent says whether the mail server accepted it (false when SMTP is not configured).
+ */
 documentsRouter.post("/:id/send", authorize(...STAFF), async (req, res) => {
   const user = currentUser(req)
   const { recipient } = z.object({ recipient: z.string().trim().email().optional() }).parse(req.body ?? {})
@@ -193,12 +196,12 @@ documentsRouter.post("/:id/send", authorize(...STAFF), async (req, res) => {
       include,
     })
   })
-  await sendMail({
+  const emailSent = await sendMail({
     to: doc.recipient,
     subject: `Please sign: ${doc.name}`,
-    text: `Hello ${doc.job.client.name},\n\nGolden Touch Restoration has sent you "${doc.name}" to review and sign:\n${env.APP_URL}/sign?token=${token}\n\nThe link is valid for 14 days.`,
+    text: `Hello ${doc.job.client.name},\n\nGolden Touch Restoration has sent you "${doc.name}" to review and sign:\n${env.APP_URL}/sign?token=${token}\n\nThe link is valid for 14 days.\n\nGolden Touch Restoration`,
   })
-  res.json({ data: toDto(doc), meta: { emailSent: false } })
+  res.json({ data: toDto(doc), meta: { emailSent, emailConfigured: env.mailEnabled } })
 })
 
 /** The client opened the document in the portal: Sent → Viewed. */

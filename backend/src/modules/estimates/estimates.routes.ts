@@ -1,6 +1,7 @@
 import { Router } from "express"
 import { z } from "zod"
 import type { Prisma } from "../../generated/prisma/client.js"
+import { env } from "../../config/env.js"
 import { currentUser } from "../../middleware/authenticate.js"
 import { authorize, STAFF } from "../../middleware/authorize.js"
 import { sendMail } from "../../lib/mailer.js"
@@ -34,6 +35,7 @@ const toDto = (e: EstimateWithRelations) => ({
   recipient: e.recipient,
   status: e.status,
   sentAt: e.sentAt,
+  customFields: (e.customFields ?? {}) as Record<string, string>,
   lineItems: e.lineItems.map((line) => ({
     id: line.id,
     description: line.description,
@@ -63,6 +65,8 @@ const updateSchema = z
     paid: money$,
     recipient: z.string().trim().max(200),
     status: z.enum(ESTIMATE_STATUSES),
+    /** Values for Settings → Custom fields (Estimate), keyed by field id. */
+    customFields: z.record(z.string(), z.string().max(2000)),
     /** Replaces all line items; when given, `amount` becomes their sum. */
     lineItems: z.array(lineSchema).max(200),
   })
@@ -136,6 +140,7 @@ estimatesRouter.post("/", async (req, res) => {
         paid: input.paid ?? 0,
         recipient: input.recipient ?? "",
         status: input.status ?? "Draft",
+        customFields: input.customFields ?? {},
         createdById: user.id,
         lineItems: { create: (input.lineItems ?? []).map((line, position) => ({ ...line, position })) },
       },
@@ -175,6 +180,7 @@ estimatesRouter.patch("/:id", async (req, res) => {
         paid: input.paid,
         recipient: input.recipient,
         status: input.status,
+        customFields: input.customFields,
       },
       include,
     })
@@ -193,13 +199,40 @@ estimatesRouter.patch("/:id", async (req, res) => {
   res.json({ data: toDto(estimate) })
 })
 
-/** Email is not wired yet: the message is logged and the status moves to "Sent to Client/Insurance". */
+const usd = (value: number) =>
+  `$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+
+/** Plain-text estimate for the email body. */
+function estimateText(e: ReturnType<typeof toDto>) {
+  return [
+    `Estimate ${e.code}`,
+    `Client: ${e.client.name}`,
+    `Job: ${e.jobNumber}`,
+    `Date: ${e.date ?? ""}`,
+    "",
+    "Scope of work:",
+    e.scope || "-",
+    ...(e.lineItems.length
+      ? ["", "Items:", ...e.lineItems.map((line) => `- ${line.description}: ${line.quantity} ${line.unit} x ${usd(line.unitPrice)} = ${usd(line.total)}`)]
+      : []),
+    "",
+    `Total estimate: ${usd(e.amount)}`,
+  ].join("\n")
+}
+
+/**
+ * Emails the estimate and moves the status to "Sent to Client/Insurance".
+ * meta.emailSent says whether the mail server accepted it (false when SMTP is not configured).
+ */
 estimatesRouter.post("/:id/send", async (req, res) => {
   const existing = await findEstimate(String(req.params.id))
   const input = z
-    .object({ recipient: z.string().trim().min(1).max(200), subject: z.string().trim().max(200).default(""), message: z.string().max(10_000).default("") })
+    .object({
+      recipient: z.string().trim().email("Enter a valid recipient email").max(200),
+      subject: z.string().trim().max(200).default(""),
+      message: z.string().max(10_000).default(""),
+    })
     .parse(req.body ?? {})
-  await sendMail({ to: input.recipient, subject: input.subject || `Estimate ${existing.code}`, text: input.message })
   const user = currentUser(req)
   const estimate = await prisma.$transaction(async (tx) => {
     const updated = await tx.estimate.update({
@@ -217,5 +250,12 @@ estimatesRouter.post("/:id/send", async (req, res) => {
     })
     return updated
   })
-  res.json({ data: toDto(estimate), meta: { emailSent: false } })
+  const dto = toDto(estimate)
+  const message = input.message.trim()
+  const emailSent = await sendMail({
+    to: input.recipient,
+    subject: input.subject || `Estimate ${dto.code} from Golden Touch Restoration`,
+    text: `${message ? `${message}\n\n` : ""}${estimateText(dto)}\n\nGolden Touch Restoration`,
+  })
+  res.json({ data: dto, meta: { emailSent, emailConfigured: env.mailEnabled } })
 })

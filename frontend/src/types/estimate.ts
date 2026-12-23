@@ -11,4 +11,15 @@ export type Estimate = {
   recipient: string
   status: EstimateStatus
   updated: string
+  /** Saved line items; the amount is their total. */
+  lineItems?: EstimateLineItem[]
+  /** Values for Settings → Custom fields (Estimate), keyed by field id. */
+  customFields?: Record<string, string>
+}
+
+export type EstimateLineItem = {
+  description: string
+  quantity: number
+  unit: string
+  unitPrice: number
 }

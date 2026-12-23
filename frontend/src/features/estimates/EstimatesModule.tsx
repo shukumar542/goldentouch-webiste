@@ -10,6 +10,8 @@ import { formatCurrency } from "@/lib/format"
 import type { Client } from "@/types/client"
 import type { Estimate, EstimateStatus } from "@/types/estimate"
 import type { Job } from "@/types/job"
+import type { CustomFieldDefinition } from "@/types/settings"
+import { plural } from "@/lib/plural"
 
 export function EstimatesModule({
   estimates,
@@ -17,14 +19,19 @@ export function EstimatesModule({
   clients,
   query,
   onSave,
+  emailEnabled,
+  customFields,
   onSend,
 }: {
+  customFields: CustomFieldDefinition[]
   estimates: Estimate[]
   jobs: Job[]
   clients: Client[]
   query: string
   onSave: (estimate: Estimate, isNew: boolean) => void
-  onSend: (id: string) => void
+  emailEnabled: boolean
+  /** Resolves to true when the server accepted the send. */
+  onSend: (id: string, mail: { recipient: string; subject: string; message: string }) => Promise<boolean>
 }) {
   const [status, setStatus] = useState<EstimateStatus | "All statuses">(
     "All statuses",
@@ -66,7 +73,7 @@ export function EstimatesModule({
         <div>
           <span>Total sent value</span>
           <strong>{formatCurrency(total)}</strong>
-          <small>{estimates.length} estimates</small>
+          <small>{plural(estimates.length, "estimate")}</small>
         </div>
         <div>
           <span>Total collected</span>
@@ -88,7 +95,7 @@ export function EstimatesModule({
         <div className="data-toolbar">
           <div>
             <h2>Estimate register</h2>
-            <p>{filtered.length} records shown</p>
+            <p>{plural(filtered.length, "record")} shown</p>
           </div>
           <label className="compact-filter">
             <Filter size={15} />
@@ -183,6 +190,7 @@ export function EstimatesModule({
           jobs={jobs}
           clients={clients}
           isNew={!estimates.some((item) => item.id === editing.id)}
+          customFields={customFields}
           onClose={() => setEditing(null)}
           onSave={(estimate, isNew) => {
             onSave(estimate, isNew)
@@ -206,9 +214,14 @@ export function EstimatesModule({
         <SendEstimateModal
           estimate={sending}
           onClose={() => setSending(null)}
-          onSend={() => {
-            onSend(sending.id)
-            setSending(null)
+          defaultRecipient={
+            /\S+@\S+\.\S+/.test(sending.recipient)
+              ? sending.recipient
+              : clients.find((client) => client.name === sending.client)?.email ?? ""
+          }
+          emailEnabled={emailEnabled}
+          onSend={async (mail) => {
+            if (await onSend(sending.id, mail)) setSending(null)
           }}
         />
       )}

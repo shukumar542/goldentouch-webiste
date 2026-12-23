@@ -15,7 +15,7 @@
 | --- | --- | --- | --- | --- |
 | লগইন | ইমেইল + পাসওয়ার্ড + রোল সিলেক্ট, "remember me"। এখন শুধু ফরম্যাট চেক হয় (ভ্যালিড ইমেইল, পাসওয়ার্ড ≥ ৬ অক্ষর) — আসল যাচাই হয় না। ব্যাকএন্ডে রোল ইউজার রেকর্ড থেকে আসবে, লগইন ফর্ম থেকে না | `users` | `POST /auth/login` | `features/auth/LoginScreen.tsx` |
 | লগইনের পর রোল অনুযায়ী ভিউ | Admin/Office → CRM, বাকিরা → নিজের পোর্টাল | `users.role` | `GET /auth/me` | `App.tsx` |
-| রোল সুইচার | যেকোনো রোলে জাম্প করা যায় — **শুধু ডেমোর জন্য, প্রোডাকশনে বাদ দিতে হবে** | — | — | `features/auth/RoleChooser.tsx` |
+| ডেমো অ্যাকাউন্ট | লগইন পেজে ডেমো অ্যাকাউন্টের বাটন — **প্রোডাকশনে বাদ দিতে হবে** | — | — | `features/auth/demoAccounts.tsx` |
 | লগআউট | — | — | `POST /auth/logout` | — |
 
 ---
@@ -33,7 +33,7 @@
 | টেবিল ভিউ | সব জব টেবিলে, "Select all" বাল্ক সিলেক্ট | `jobs` | `GET /jobs` |
 | ক্যালেন্ডার ভিউ | শিডিউল তারিখ অনুযায়ী জব | `jobs` | `GET /jobs?from=&to=` |
 | সার্চ ও ফিল্টার | জব আইডি, ক্লায়েন্ট, ঠিকানা, ক্লেইম নম্বর দিয়ে সার্চ; ফিল্টার: স্টেজ, জব টাইপ, ইন্স্যুরেন্স কোম্পানি, পেমেন্ট অবস্থা (Paid / Partial / Pending — `paid` বনাম `estimate` থেকে হিসাব), সাবকন্ট্রাক্টর, প্রায়োরিটি | `jobs` | `GET /jobs?q=&stage=&type=&carrier=&payment=&subcontractorId=&priority=` |
-| নতুন জব তৈরি | ক্লায়েন্ট ও প্রপার্টি ("Quick add client" সহ), জব টাইপ, প্রায়োরিটি, শুরুর স্টেজ, ইন্স্যুরেন্স কোম্পানি, ক্লেইম নম্বর, স্কোপ, এস্টিমেট অ্যামাউন্ট, শুরুর তারিখ, প্রজেক্ট ম্যানেজার, টেকনিশিয়ান, সাবকন্ট্রাক্টর | `jobs`, `clients` | `POST /jobs`, `POST /clients` |
+| নতুন জব তৈরি | ক্লায়েন্ট ও প্রপার্টি ("Use an existing client" দিয়ে আগের ক্লায়েন্টের তথ্য বসানো যায়, নতুন নাম দিলে নতুন ক্লায়েন্ট তৈরি হয়), জব টাইপ, প্রায়োরিটি, শুরুর স্টেজ, ইন্স্যুরেন্স কোম্পানি, ক্লেইম নম্বর, স্কোপ, এস্টিমেট অ্যামাউন্ট, শুরুর তারিখ, প্রজেক্ট ম্যানেজার, টেকনিশিয়ান, সাবকন্ট্রাক্টর | `jobs`, `clients` | `POST /jobs`, `POST /clients` |
 | Excel এক্সপোর্ট | ফিল্টার করা জবগুলো Excel-এ | `jobs` | `GET /jobs/export.xlsx?...` |
 | ম্যানেজমেন্ট রিপোর্ট | "Management Job Summary" — প্রিন্ট / PDF | `jobs` | `GET /reports/job-summary.pdf` |
 
@@ -74,7 +74,7 @@
 | Export to PDF | আসল PDF (US Letter), প্রতি পাতায় ফুটার ও পাতা নম্বর, একটা রুমের টেবিল পাতা ভেঙে যায় না | — | (ব্রাউজারে) |
 | Export to Word | আসল `.docx` | — | (ব্রাউজারে) |
 | Print Report | শুধু রিপোর্ট প্রিন্ট হয়, অ্যাপের বাকি অংশ না | — | — |
-| Email Report | To (অ্যাডজাস্টারের ইমেইল অটো-ফিল), Subject, Message। **এখন পাঠানো যায় না** — স্পষ্ট লেখা থাকে, "Download PDF to attach" বাটন আছে | — | `POST /dry-logs/:id/email` (ব্যাকএন্ডে) |
+| Email Report | To (অ্যাডজাস্টারের ইমেইল অটো-ফিল), Subject, Message → রিপোর্টের PDF attach করে পাঠানো হয় | — | `POST /dry-logs/:job/email` |
 
 কোড: `features/dry-log/`, `lib/dryLog.ts`, `lib/dryLogReport.ts`, `lib/dryLogExport.ts`, `constants/dryLog.ts`, `data/dryLogs.ts` (ডেমো: GTR-1037, ক্লায়েন্টের নমুনা রিপোর্টের ৩ ফ্লোর, ১৬ রুম, ৬ দিন)
 
@@ -95,7 +95,7 @@
 | এস্টিমেট রেজিস্টার | সব এস্টিমেট, স্ট্যাটাস ব্যাজ সহ | `estimates` | `GET /estimates` |
 | এস্টিমেট এডিটর | লিংকড জব, ক্লায়েন্ট, তারিখ, লাইন আইটেম, পেমেন্ট স্ট্যাটাস, কালেক্টেড অ্যামাউন্ট; "Save Draft" | `estimates`, `estimate_line_items` | `POST /estimates`, `PATCH /estimates/:id` |
 | প্রিভিউ | প্রিন্টযোগ্য "Restoration estimate" | `estimates` | `GET /estimates/:id/pdf` |
-| সেন্ড | রিসিপিয়েন্ট, সাবজেক্ট, মেসেজ → পাঠানো (এখন সিমুলেটেড) | `estimates` | `POST /estimates/:id/send` |
+| সেন্ড | রিসিপিয়েন্ট, সাবজেক্ট, মেসেজ → ইমেইলে পাঠানো (মেসেজ, স্কোপ, লাইন আইটেম, মোট) | `estimates` | `POST /estimates/:id/send` |
 
 স্ট্যাটাস: `Draft` → `Sent to Client/Insurance` → `Pending Payment` → `Partially Paid` / `Paid in Full`
 
@@ -158,7 +158,7 @@
 | --- | --- | --- | --- |
 | মাস / সপ্তাহ / দিন / ক্রু ভিউ | ক্রু ভিউতে টেকনিশিয়ান অনুযায়ী সাজানো | `calendar_events` | `GET /events?from=&to=` |
 | ইভেন্ট তৈরি / এডিট | টাইটেল, লিংকড জব, তারিখ, শুরু-শেষ সময়, টাইপ (Inspection/Restoration/Follow-up/Other), PM, টেকনিশিয়ান, সাবকন্ট্রাক্টর, অ্যাডজাস্টার, নোট | `calendar_events` | `POST /events`, `PATCH /events/:id` |
-| নোটিফিকেশন | অ্যাসাইন করা লোকদের জানানো (এখন সিমুলেটেড) | `notifications` | `POST /events/:id/notify` |
+| নোটিফিকেশন | অ্যাসাইন করা টেকনিশিয়ানদের অ্যাপের ভেতরে নোটিফিকেশন (SMS এখনো নেই) | `notifications` | `POST /events/:id/notify` |
 
 কোড: `features/calendar/`
 
@@ -227,7 +227,7 @@
 | Photos | আগে জব আর ক্যাটাগরি বেছে নিয়ে ক্যামেরা দিয়ে আপলোড → মূল CRM-এর গ্যালারিতে যোগ হয় | `photos` (নিজের জবের) | `POST /photos` |
 | Dry Logs | নিজের অ্যাসাইন করা জবের তালিকা (লগ শুরু হয়েছে কিনা, কত রুম/রিডিং) → একটা বেছে নিলে পুরো ড্রাই লগ এডিটর (অ্যাডমিনের মতোই: লেভেল/রুম, টেবিল, রিপোর্ট, এক্সপোর্ট, হিস্ট্রি)। ফোনে চালানোর মতো করে বানানো | `dry_logs` (নিজের জবের) | `GET /me/jobs`, dry log API |
 | Vehicle Check | অফিসের মতোই ভেহিকেল চেক শিট: নতুন চেক যোগ, টিক/ক্রস, নোট। Manage lists ও ডিলিট নেই। ✗ দিলে অ্যাডমিন নোটিফিকেশন পায় | `vehicle_checks` | `GET/POST /vehicle-checks`, `PUT .../results/:itemId` |
-| Notifications | শিডিউল বদল, নতুন অ্যাসাইনমেন্ট, ছবির অনুরোধ (এখন হার্ডকোড করা) | `notifications` | `GET /me/notifications` |
+| Notifications | ডাটাবেসের আসল নোটিফিকেশন (শিডিউল, অ্যাসাইনমেন্ট); পেজ খুললে read হয় | `notifications` | `GET /me/notifications` |
 | Profile | নিজের তথ্য | `users` | `GET/PATCH /me` |
 
 ---

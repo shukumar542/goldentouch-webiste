@@ -20,6 +20,7 @@ export function toClientDto(client: Client & { _count?: { jobs: number } }) {
     adjusterPhone: client.adjusterPhone,
     adjusterEmail: client.adjusterEmail,
     notes: client.notes,
+    customFields: (client.customFields ?? {}) as Record<string, string>,
     ...(client._count && { jobCount: client._count.jobs }),
     createdAt: client.createdAt,
     updatedAt: client.updatedAt,

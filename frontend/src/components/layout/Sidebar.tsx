@@ -12,8 +12,14 @@ export function Sidebar({
   onRole,
   onClose,
   onSelect,
+  awaitingSignature,
+  connectionProblem,
 }: {
   role: DemoRole
+  /** Documents sent and not yet signed, shown next to Document Vault. */
+  awaitingSignature: number
+  /** The last data load failed. */
+  connectionProblem: boolean
   userName: string
   userInitials: string
   active: string
@@ -54,7 +60,9 @@ export function Sidebar({
                 >
                   <Icon size={18} />
                   <span>{label}</span>
-                  {label === "Document Vault & E-Sign" && <em>7</em>}
+                  {label === "Document Vault & E-Sign" && awaitingSignature > 0 && (
+                    <em title="Documents waiting for a signature">{awaitingSignature}</em>
+                  )}
                 </button>
                 {children
                   .filter((child) => canSeeNavItem(child, role))
@@ -75,8 +83,12 @@ export function Sidebar({
           <div className="help-icon">
             <ShieldCheck size={18} />
           </div>
-          <strong>Operations healthy</strong>
-          <span>All systems are up to date.</span>
+          <strong>{connectionProblem ? "Connection problem" : "Connected"}</strong>
+          <span>
+            {connectionProblem
+              ? "Some data could not be loaded. Reload the page to try again."
+              : "Changes are saved to the server automatically."}
+          </span>
           <button onClick={onRole}>Sign out</button>
         </div>
         <div className="sidebar-user">

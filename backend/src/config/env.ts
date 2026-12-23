@@ -9,6 +9,13 @@ const envSchema = z.object({
   CORS_ORIGIN: z.string().default("http://localhost:5173"),
   APP_URL: z.string().url().default("http://localhost:5173"),
   BCRYPT_ROUNDS: z.coerce.number().int().min(8).max(15).default(12),
+  // Email: leave SMTP_HOST empty to only log messages instead of sending them.
+  SMTP_HOST: z.string().trim().default(""),
+  SMTP_PORT: z.coerce.number().int().positive().default(465),
+  SMTP_USER: z.string().trim().default(""),
+  // Google shows App Passwords in groups of four; the spaces are not part of it.
+  SMTP_PASS: z.string().default("").transform((value) => value.replace(/\s+/g, "")),
+  MAIL_FROM: z.string().trim().default(""),
 })
 
 const parsed = envSchema.safeParse(process.env)
@@ -22,4 +29,5 @@ export const env = {
   ...parsed.data,
   corsOrigins: parsed.data.CORS_ORIGIN.split(",").map((origin) => origin.trim()).filter(Boolean),
   isProduction: parsed.data.NODE_ENV === "production",
+  mailEnabled: Boolean(parsed.data.SMTP_HOST && parsed.data.SMTP_USER && parsed.data.SMTP_PASS),
 }

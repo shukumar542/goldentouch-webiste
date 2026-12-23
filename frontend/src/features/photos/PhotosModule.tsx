@@ -17,6 +17,7 @@ import { PhotoUploadModal } from "@/features/photos/PhotoUploadModal"
 import { downloadPhotosZip } from "@/lib/photoZip"
 import type { Job } from "@/types/job"
 import type { PhotoCategory, PropertyPhoto } from "@/types/photo"
+import { plural } from "@/lib/plural"
 
 export function PhotosModule({
   photos,
@@ -109,7 +110,7 @@ export function PhotosModule({
         <div className="data-toolbar">
           <div>
             <h2>Media gallery</h2>
-            <p>{filtered.length} photos across connected jobs</p>
+            <p>{plural(filtered.length, "photo")} across connected jobs</p>
           </div>
           <div className="gallery-tools">
             {selected.length > 0 && <span>{selected.length} selected</span>}

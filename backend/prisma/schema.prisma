@@ -98,6 +98,8 @@ model Client {
   adjusterPhone  String   @default("") @map("adjuster_phone")
   adjusterEmail  String   @default("") @map("adjuster_email")
   notes          String   @default("")
+  /// Values for custom fields defined in Settings (recordType "Client"), keyed by field id.
+  customFields   Json     @default("{}") @map("custom_fields")
   createdById    String?  @map("created_by") @db.Uuid
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
@@ -303,6 +305,8 @@ model Estimate {
   /// Draft | Sent to Client/Insurance | Pending Payment | Partially Paid | Paid in Full
   status      String    @default("Draft")
   sentAt      DateTime? @map("sent_at")
+  /// Values for custom fields defined in Settings (recordType "Estimate"), keyed by field id.
+  customFields Json     @default("{}") @map("custom_fields")
   createdById String?   @map("created_by") @db.Uuid
   createdAt   DateTime  @default(now()) @map("created_at")
   updatedAt   DateTime  @updatedAt @map("updated_at")

@@ -10,6 +10,7 @@ import {
 } from "lucide-react"
 import { SettingsTitle } from "@/features/settings/SettingsTitle"
 import type { Job } from "@/types/job"
+import { plural } from "@/lib/plural"
 
 export function PipelineSettings({
   stages,
@@ -76,7 +77,7 @@ export function PipelineSettings({
                 value={stage}
                 onChange={(event) => rename(index, event.target.value)}
               />
-              <em>{count} jobs</em>
+              <em>{plural(count, "job")}</em>
               <button disabled={index === 0} onClick={() => move(index, -1)}>
                 <ChevronUp size={15} />
               </button>

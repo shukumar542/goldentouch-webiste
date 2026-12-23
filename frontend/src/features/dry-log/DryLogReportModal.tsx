@@ -3,7 +3,8 @@ import { createPortal } from "react-dom"
 import { ArrowLeft, FileDown, FileText, Mail, Printer } from "lucide-react"
 import { DryLogReport } from "@/features/dry-log/DryLogReport"
 import { EmailReportDialog } from "@/features/dry-log/EmailReportDialog"
-import { exportDryLogDocx, exportDryLogPdf } from "@/lib/dryLogExport"
+import type { EmailResult } from "@/api/useCrmData"
+import { buildDryLogPdf, exportDryLogDocx, exportDryLogPdf } from "@/lib/dryLogExport"
 import type { ReportModel } from "@/lib/dryLogReport"
 
 /** Full-screen report preview with Export PDF / Word, Print and Email. */
@@ -11,6 +12,8 @@ export function DryLogReportModal({
   report,
   caption,
   emailTo,
+  emailEnabled,
+  onEmail,
   onClose,
   notify,
 }: {
@@ -18,6 +21,13 @@ export function DryLogReportModal({
   /** e.g. "Current version" or "Version saved Dec 18, 2:30 PM". */
   caption: string
   emailTo: string
+  emailEnabled: boolean
+  /** Sends the report PDF by email from the server. */
+  onEmail: (
+    mail: { to: string; subject: string; message: string },
+    pdf: Blob,
+    fileName: string,
+  ) => Promise<EmailResult | null>
   onClose: () => void
   notify: (message: string) => void
 }) {
@@ -71,9 +81,23 @@ export function DryLogReportModal({
         <EmailReportDialog
           defaultTo={emailTo}
           subject={`Daily Drying Logs — ${report.details[0][1]} — Claim ${report.details[1][1]}`}
+          emailEnabled={emailEnabled}
           onDownloadPdf={pdf}
+          onSend={async (mail) => {
+            let file: Blob
+            try {
+              file = await buildDryLogPdf(report)
+            } catch {
+              notify("Could not create the PDF. Please try again.")
+              return false
+            }
+            const result = await onEmail(mail, file, `${report.fileBase}.pdf`)
+            if (result === "sent") notify(`Dry log report emailed to ${mail.to}`)
+            else if (result === "failed") notify("The email could not be delivered. Please try again.")
+            else if (result) notify("Email is not set up on the server.")
+            return result === "sent"
+          }}
           onClose={() => setEmailOpen(false)}
-          notify={notify}
         />
       )}
     </div>,

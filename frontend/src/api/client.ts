@@ -23,6 +23,8 @@ export const tokenStore = {
     tokenStore.clear()
     ;(remember ? window.localStorage : window.sessionStorage).setItem(TOKEN_KEY, token)
   },
+  /** Swaps in a new token, kept where the old one was ("remember me" or this tab only). */
+  replace: (token: string) => tokenStore.set(token, window.localStorage.getItem(TOKEN_KEY) !== null),
   clear: () => {
     window.localStorage.removeItem(TOKEN_KEY)
     window.sessionStorage.removeItem(TOKEN_KEY)
@@ -66,6 +68,9 @@ type Page<T> = { data: T[]; meta: { page: number; totalPages: number; total: num
 export const api = {
   get: <T>(path: string, auth = true) => request<Data<T>>("GET", path, { auth }).then((r) => r.data),
   post: <T>(path: string, body?: unknown, auth = true) => request<Data<T>>("POST", path, { body: body ?? {}, auth }).then((r) => r?.data),
+  /** POST that also returns the response's meta (e.g. { emailSent }). */
+  postFull: <T, M = Record<string, unknown>>(path: string, body?: unknown) =>
+    request<{ data: T; meta?: M }>("POST", path, { body: body ?? {} }),
   put: <T>(path: string, body: unknown) => request<Data<T>>("PUT", path, { body }).then((r) => r.data),
   patch: <T>(path: string, body: unknown) => request<Data<T>>("PATCH", path, { body }).then((r) => r.data),
   del: (path: string) => request<void>("DELETE", path),

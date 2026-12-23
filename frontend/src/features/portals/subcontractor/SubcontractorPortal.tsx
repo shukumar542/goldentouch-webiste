@@ -25,6 +25,7 @@ import type { Job } from "@/types/job"
 import type { PropertyPhoto } from "@/types/photo"
 import type { Subcontractor } from "@/types/subcontractor"
 import type { AppNotification } from "@/types/notification"
+import { plural } from "@/lib/plural"
 
 const subcontractorNav = [
   { label: "Assigned Jobs", icon: <BriefcaseBusiness size={18} /> },
@@ -42,6 +43,8 @@ export function SubcontractorPortal({
   photos,
   sheet,
   onSwitchRole,
+  onChangePassword,
+  onProgress,
   notifications,
   onReadNotifications,
   notify,
@@ -53,6 +56,9 @@ export function SubcontractorPortal({
   photos: PropertyPhoto[]
   sheet: SubcontractorSheetState
   onSwitchRole: () => void
+  onChangePassword: (current: string, next: string) => Promise<boolean>
+  /** Adds a work-progress note to the job's activity. */
+  onProgress: (jobId: string, note: string) => Promise<boolean>
   notifications: AppNotification[]
   onReadNotifications: () => void
   notify: (message: string) => void
@@ -85,7 +91,7 @@ export function SubcontractorPortal({
           <PortalHeading
             eyebrow="Authorized assignments"
             title="Assigned jobs"
-            description={`${assigned.length} jobs visible to ${subcontractor.name}`}
+            description={`${plural(assigned.length, "job")} visible to ${subcontractor.name}`}
           />
           <div className="permission-banner">
             <ShieldCheck size={16} />
@@ -255,6 +261,7 @@ export function SubcontractorPortal({
           phone={subcontractor.phone}
           email={subcontractor.email}
           onSwitchRole={onSwitchRole}
+          onChangePassword={onChangePassword}
         />
       )}
       {selected && (
@@ -262,7 +269,7 @@ export function SubcontractorPortal({
           job={selected}
           subcontractor={subcontractor}
           onClose={() => setSelected(null)}
-          notify={notify}
+          onProgress={(note) => onProgress(selected.id, note)}
         />
       )}
     </PortalShell>

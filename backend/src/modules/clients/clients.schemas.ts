@@ -28,6 +28,8 @@ export const updateClientSchema = z
     adjusterPhone: text(40),
     adjusterEmail: optionalEmail,
     notes: text(5000),
+    /** Values for Settings → Custom fields (Client), keyed by field id. */
+    customFields: z.record(z.string(), z.string().max(2000)),
   })
   .partial()
 

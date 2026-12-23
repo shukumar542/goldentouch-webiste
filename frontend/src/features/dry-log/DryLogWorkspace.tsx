@@ -97,7 +97,7 @@ export function DryLogWorkspace({
         <div className="dl-save-state">
           <CheckCircle2 size={15} />
           <span>
-            {dryLogs.storageOk ? "All changes saved" : "Could not save in this browser"} ·{" "}
+            {dryLogs.storageOk ? "All changes saved" : "Not saved yet, retrying (check your connection)"} ·{" "}
             {timeLabel(log.updatedAt)} by {log.updatedBy}
           </span>
         </div>
@@ -171,6 +171,12 @@ export function DryLogWorkspace({
           report={buildReport(preview.content)}
           caption={preview.caption}
           emailTo={client?.adjusterEmail ?? ""}
+          emailEnabled={dryLogs.emailEnabled}
+          onEmail={async (mail, pdf, fileName) => {
+            const result = await dryLogs.emailReport(job.id, mail, pdf, fileName)
+            if (result === "sent") onAudit("Dry log report emailed")
+            return result
+          }}
           onClose={() => setPreview(null)}
           notify={notify}
         />

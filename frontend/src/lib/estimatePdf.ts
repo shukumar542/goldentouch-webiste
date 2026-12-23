@@ -79,6 +79,27 @@ export async function downloadEstimatePdf(
   doc.text(scope, margin, y + 16)
   y += 16 + scope.length * 13
 
+  // Line items
+  if (estimate.lineItems?.length) {
+    autoTable(doc, {
+      startY: y + 8,
+      head: [["Item", "Qty", "Unit", "Unit price", "Total"]],
+      body: estimate.lineItems.map((item) => [
+        item.description,
+        String(item.quantity),
+        item.unit || "",
+        formatCurrencyPrecise(item.unitPrice),
+        formatCurrencyPrecise(item.quantity * item.unitPrice),
+      ]),
+      theme: "grid",
+      headStyles: { fillColor: [244, 246, 249], textColor: 60, fontSize: 9 },
+      styles: { fontSize: 9, cellPadding: 6, lineColor: [225, 228, 233] },
+      columnStyles: { 1: { halign: "right", cellWidth: 45 }, 2: { cellWidth: 55 }, 3: { halign: "right", cellWidth: 85 }, 4: { halign: "right", cellWidth: 90 } },
+      margin: { left: margin, right: margin },
+    })
+    y = lastY() + 6
+  }
+
   // Totals
   const balance = Math.max(estimate.amount - estimate.paid, 0)
   autoTable(doc, {

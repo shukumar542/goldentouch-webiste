@@ -115,8 +115,8 @@ export function SigningPortal({
               <FileSignature size={16} /> Submit Signature
             </button>
             <p className="signature-disclaimer">
-              For remote signing, use Send: the client gets a secure link
-              (email delivery is not connected yet).
+              For remote signing, use Send: the client gets a secure signing
+              link by email.
             </p>
           </div>
         </main>

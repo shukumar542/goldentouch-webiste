@@ -58,7 +58,7 @@ src/
   app.ts                Express app: helmet, cors, json, logging, /health, /api/v1, errors
   routes.ts             Mounts module routers
   config/env.ts         Validated environment variables
-  lib/                  prisma, logger, jwt, password, mailer (logs only), storage (uploads), receiptReader (simulated OCR)
+  lib/                  prisma, logger, jwt, password, mailer (SMTP via nodemailer, logs when SMTP_* is empty), storage (uploads), receiptReader (simulated OCR)
   middleware/           authenticate, authorize, errorHandler, rateLimit
   modules/<name>/       *.routes.ts (HTTP + zod parsing) → *.service.ts (logic, DB) → *.serializer.ts (response shape);
                         smaller modules keep all three in the routes file
@@ -91,6 +91,8 @@ All paths are under `/api/v1` except `/health` and `/files/...`.
 | GET / PATCH | `/auth/me` | all |
 | POST | `/auth/change-password`, `/auth/logout`, `/auth/logout-all` | all |
 | GET / POST | `/sign/:token` — e-sign link from the email | public |
+| GET | `/status` — `{ email }`: is email set up | signed in |
+| POST | `/dry-logs/:job/email` — to, subject, message, fileName, pdfBase64 (report PDF attached) | A O T (own jobs) |
 | GET | `/me/jobs` | T🔒 S🔒 C🔒 |
 | GET · POST `/read` | `/me/notifications` | all |
 | GET / POST · GET / PATCH `/:id` | `/users` | A |
@@ -131,7 +133,7 @@ All paths are under `/api/v1` except `/health` and `/files/...`.
 
 ## Not connected yet
 
-- **Email / SMS:** `src/lib/mailer.ts` writes messages (password-reset links, e-sign links, estimates) to the server log instead of sending. Connect SMTP / SendGrid / SES there.
+- **SMS** is not connected. **Email** goes out through SMTP when `SMTP_HOST`, `SMTP_USER` and `SMTP_PASS` are set (see `.env.example`; for Gmail use an App Password). The server checks the SMTP login at startup ("Email: SMTP login OK"). Emails: password reset, e-sign link, estimate, dry log report (PDF attached). Without `SMTP_*` they are written to the server log.
 - **OCR:** `src/lib/receiptReader.ts` returns simulated lines for subcontractor receipts; admin job receipts get one line to fill in. Replace with a document-AI call and keep the return shape.
 - **File storage** is local disk; swap `src/lib/storage.ts` for S3/R2 in production.
 - Progress notes are stored in the audit log.

@@ -71,7 +71,7 @@ src/
 
 ## Not connected yet (shown honestly in the UI)
 
-- Email / SMS: `backend/src/lib/mailer.ts` logs messages (reset links, signing links, estimates) instead of sending.
+- SMS. Email is connected through SMTP (`backend/src/lib/mailer.ts`, `SMTP_*` in `backend/.env`; Gmail for testing now, the client's mail later). Without `SMTP_*` messages are only logged. Send routes return `meta.emailSent`, and `GET /status` tells the UI whether email is set up.
 - OCR: `backend/src/lib/receiptReader.ts` simulates reading subcontractor receipts; admin job receipts get one line to fill in by hand.
 - Version 2 (agreed with the client): OCR, CompanyCam / Giraffe360, SMS, cloud file storage.
 

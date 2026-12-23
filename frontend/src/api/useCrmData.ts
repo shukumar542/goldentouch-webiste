@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { api, errorMessage } from "@/api/client"
+import { api, errorMessage, tokenStore } from "@/api/client"
 import * as A from "@/api/adapters"
 import type * as Api from "@/api/types"
 import type { CalendarEvent } from "@/types/calendar"
@@ -14,6 +14,11 @@ import type { AuditEntry, CustomFieldDefinition } from "@/types/settings"
 import type { Subcontractor } from "@/types/subcontractor"
 
 type DirectoryUser = { id: string; name: string; role: Api.ApiRole }
+type EmailMeta = { emailSent?: boolean; emailConfigured?: boolean }
+/** What happened to an email the server was asked to send. */
+export type EmailResult = "sent" | "failed" | "not-configured"
+const emailResult = (meta: EmailMeta | undefined): EmailResult =>
+  meta?.emailSent ? "sent" : meta?.emailConfigured ? "failed" : "not-configured"
 const UUID = /^[0-9a-f-]{36}$/i
 const none = (value: string | undefined) => !value || value === "Unassigned"
 
@@ -49,6 +54,8 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
   const [documents, setDocuments] = useState<VaultDocument[]>([])
   const [templates, setTemplates] = useState<DocumentTemplate[]>([])
   const [directory, setDirectory] = useState<DirectoryUser[]>([])
+  const [emailEnabled, setEmailEnabled] = useState(false)
+  const [companyContact, setCompanyContact] = useState<{ companyName: string; email: string; phone: string } | null>(null)
   const [events, setEvents] = useState<CalendarEvent[]>([])
   const [jobResources, setJobResources] = useState<JobResourceRecord[]>([])
   const [pipelineStages, setPipelineStages] = useState<string[]>([])
@@ -101,6 +108,7 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
     audit: async () => {
       if (role === "admin") setAuditEntries((await api.get<Api.ApiAuditLog[]>("/audit-logs?limit=200")).map(A.toAudit))
     },
+    status: async () => setEmailEnabled((await api.get<{ email: boolean }>("/status")).email),
     notifications: async () => setNotifications((await api.get<Api.ApiNotification[]>("/me/notifications")).map(A.toNotification)),
   }
 
@@ -109,7 +117,7 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
     setLoading(true)
     setLoadError("")
     try {
-      const common = [load.jobs(), load.stages(), load.notifications()]
+      const common = [load.jobs(), load.stages(), load.notifications(), load.status().catch(() => undefined)]
       if (staff) {
         await Promise.all([
           ...common,
@@ -131,7 +139,12 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
         const [me] = await Promise.all([api.get<Api.ApiSubcontractor>("/subcontractors/me"), ...common, load.events(), load.photos()])
         setCurrentSubcontractor(A.toSubcontractor(me))
       } else if (role === "client") {
-        const [me] = await Promise.all([api.get<Api.ApiClient>(`/clients/${user.client?.id}`), ...common, load.documents()])
+        const [me] = await Promise.all([
+          api.get<Api.ApiClient>(`/clients/${user.client?.id}`),
+          ...common,
+          load.documents(),
+          api.get<{ companyName: string; email: string; phone: string }>("/settings/contact").then(setCompanyContact).catch(() => undefined),
+        ])
         setCurrentClient(A.toClient(me))
       }
     } catch (error) {
@@ -286,11 +299,15 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
         ["estimates", "jobs"],
       ),
 
-    sendEstimate: (id: string) =>
-      run(async () => {
-        const estimate = estimates.find((e) => e.id === id)
-        await api.post(`/estimates/${id}/send`, { recipient: estimate?.recipient || estimate?.client || "client" })
-      }, ["estimates"]),
+    /** Resolves to what happened to the email, or null when the request failed. */
+    sendEstimate: async (id: string, mail: { recipient: string; subject: string; message: string }) => {
+      let result = null as EmailResult | null
+      const ok = await run(async () => {
+        const response = await api.postFull<Api.ApiEstimate, EmailMeta>(`/estimates/${id}/send`, mail)
+        result = emailResult(response.meta)
+      }, ["estimates"])
+      return ok ? result : null
+    },
 
     saveSubcontractor: (updated: Subcontractor) =>
       run(async () => {
@@ -329,15 +346,20 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
       return ok ? created : null
     },
 
-    setDocumentStatus: (id: string, status: DocumentStatus) =>
-      run(async () => {
+    /** "Sent" emails a new signing link (also for a document already sent). */
+    setDocumentStatus: async (id: string, status: DocumentStatus) => {
+      let result = null as EmailResult | null
+      const ok = await run(async () => {
         const doc = documents.find((d) => d.id === id)
-        if (status === "Sent" && doc?.status === "Draft") {
-          await api.post(`/documents/${id}/send`, /\S+@\S+\.\S+/.test(doc.recipient) ? { recipient: doc.recipient } : {})
+        if (status === "Sent") {
+          const body = doc && /\S+@\S+\.\S+/.test(doc.recipient) ? { recipient: doc.recipient } : {}
+          result = emailResult((await api.postFull<Api.ApiDocument, EmailMeta>(`/documents/${id}/send`, body)).meta)
         } else {
           await api.patch(`/documents/${id}/status`, { status })
         }
-      }, ["documents"]),
+      }, ["documents"])
+      return { ok, email: result }
+    },
 
     /** Creates the template when it has no id yet, otherwise edits it. */
     saveTemplate: (template: Pick<DocumentTemplate, "id" | "name" | "body">) =>
@@ -346,6 +368,23 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
         if (template.id) await api.patch(`/document-templates/${template.id}`, body)
         else await api.post("/document-templates", body)
       }, ["templates"]),
+
+    /** Saves the signed-in user's phone (a client's is on their client record). */
+    updateMyPhone: (phone: string) =>
+      run(async () => {
+        if (role === "client" && user?.client?.id) {
+          setCurrentClient(A.toClient(await api.patch<Api.ApiClient>(`/clients/${user.client.id}`, { phone })))
+        } else {
+          await api.patch("/auth/me", { phone: phone || null })
+        }
+      }),
+
+    /** Changes the password; other devices are signed out and this one keeps working with a new token. */
+    changePassword: (currentPassword: string, newPassword: string) =>
+      run(async () => {
+        const { token } = await api.post<{ token: string }>("/auth/change-password", { currentPassword, newPassword })
+        tokenStore.replace(token)
+      }),
 
     viewDocument: (id: string) => run(() => api.post(`/documents/${id}/view`), ["documents"]),
 
@@ -413,6 +452,8 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
     documents,
     templates,
     directory,
+    emailEnabled,
+    companyContact,
     events,
     jobResources,
     pipelineStages,

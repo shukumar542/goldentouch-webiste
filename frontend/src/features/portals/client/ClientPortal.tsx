@@ -31,6 +31,10 @@ export function ClientPortal({
   jobs,
   documents,
   onSwitchRole,
+  onChangePassword,
+  onSavePhone,
+  stages,
+  contact,
   notifications,
   onReadNotifications,
   onSign,
@@ -39,10 +43,23 @@ export function ClientPortal({
   jobs: Job[]
   documents: VaultDocument[]
   onSwitchRole: () => void
+  onChangePassword: (current: string, next: string) => Promise<boolean>
+  onSavePhone: (phone: string) => Promise<boolean>
+  /** Pipeline stages in order, to show how far the project has come. */
+  stages: string[]
+  /** Office contact details from Settings → System. */
+  contact: { companyName: string; email: string; phone: string } | null
   notifications: AppNotification[]
   onReadNotifications: () => void
   onSign: (id: string, status: DocumentStatus, signatureImage?: string | null) => void
 }) {
+  /** 1–4 filled steps (Intake → Approved → In progress → Complete) from the stage's place in the pipeline. */
+  const progressSteps = (stage: string) => {
+    const index = stages.indexOf(stage)
+    if (index < 0 || stages.length < 2) return 1
+    if (index === stages.length - 1) return 4
+    return 1 + Math.min(2, Math.round((index / (stages.length - 1)) * 3))
+  }
   const [active, setActive] = useState("Documents")
   const [signing, setSigning] = useState<VaultDocument | null>(null)
   const ownJobs = jobs.filter((job) => job.client === client.name)
@@ -131,10 +148,9 @@ export function ClientPortal({
                 ]}
               />
               <div className="client-progress">
-                <span />
-                <span />
-                <span />
-                <span />
+                {[0, 1, 2, 3].map((step) => (
+                  <span key={step} className={step < progressSteps(job.stage) ? "done" : ""} />
+                ))}
                 <small>Intake</small>
                 <small>Approved</small>
                 <small>In progress</small>
@@ -148,24 +164,33 @@ export function ClientPortal({
         <>
           <PortalHeading
             eyebrow="Project support"
-            title="Contact Golden Touch"
+            title={`Contact ${contact?.companyName || "Golden Touch"}`}
             description="Reach the project team with questions about your restoration."
           />
           <div className="contact-options">
-            <a href="tel:+14045550100">
-              <Phone size={20} />
-              <div>
-                <strong>Call our office</strong>
-                <span>(404) 555-0100</span>
-              </div>
-            </a>
-            <a href="mailto:projects@goldentouch.example.com">
-              <Send size={20} />
-              <div>
-                <strong>Email project support</strong>
-                <span>projects@goldentouch.example.com</span>
-              </div>
-            </a>
+            {contact?.phone && (
+              <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>
+                <Phone size={20} />
+                <div>
+                  <strong>Call our office</strong>
+                  <span>{contact.phone}</span>
+                </div>
+              </a>
+            )}
+            {contact?.email && (
+              <a href={`mailto:${contact.email}`}>
+                <Send size={20} />
+                <div>
+                  <strong>Email project support</strong>
+                  <span>{contact.email}</span>
+                </div>
+              </a>
+            )}
+            {!contact?.phone && !contact?.email && (
+              <p className="portal-empty">
+                Contact details have not been added yet. Your project manager will reach out to you.
+              </p>
+            )}
           </div>
         </>
       )}
@@ -176,6 +201,8 @@ export function ClientPortal({
           phone={client.phone}
           email={client.email}
           onSwitchRole={onSwitchRole}
+          onChangePassword={onChangePassword}
+          onSavePhone={onSavePhone}
         />
       )}
       {signing && (

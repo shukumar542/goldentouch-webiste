@@ -9,20 +9,28 @@ import {
 } from "lucide-react"
 import { ModuleHeader } from "@/components/ui/ModuleHeader"
 import { ModuleStat } from "@/components/ui/ModuleStat"
+import { Pagination, usePagination } from "@/components/ui/Pagination"
 import { ClientDrawer } from "@/features/clients/ClientDrawer"
 import { ClientModal } from "@/features/clients/ClientModal"
 import type { Client } from "@/types/client"
 import type { Job } from "@/types/job"
+import type { CustomFieldDefinition } from "@/types/settings"
+import { plural } from "@/lib/plural"
 
 export function ClientsModule({
   clients,
   jobs,
   query,
+  finalStage,
+  customFields,
   onSave,
 }: {
+  customFields: CustomFieldDefinition[]
   clients: Client[]
   jobs: Job[]
   query: string
+  /** The last pipeline stage (e.g. "Completed / Paid"); jobs there are closed. */
+  finalStage: string
   onSave: (client: Client, isNew: boolean) => void
 }) {
   const [selected, setSelected] = useState<Client | null>(null)
@@ -58,6 +66,14 @@ export function ClientsModule({
     notes: "",
     lastActivity: "Just now",
   }
+  const activeJobs = jobs.filter((job) => job.stage !== finalStage)
+  const openClaims = new Set(activeJobs.map((job) => job.claim).filter((claim) => claim && claim !== "Claim not entered"))
+  const openCarriers = new Set(activeJobs.map((job) => job.carrier).filter(Boolean))
+  const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000
+  const recent = (iso?: string) => !!iso && new Date(iso).getTime() >= weekAgo
+  const clientsUpdated = clients.filter((client) => recent(client.updatedAt)).length
+  const jobsUpdated = jobs.filter((job) => recent(job.updatedAt)).length
+  const paging = usePagination(filtered, 10)
   return (
     <>
       <ModuleHeader
@@ -72,28 +88,26 @@ export function ClientsModule({
           icon={<Users size={18} />}
           label="Total clients"
           value={clients.length.toString()}
-          note={`${jobs.filter((job) => job.stage !== "Completed / Paid").length} active jobs`}
+          note={`${activeJobs.length} active job${activeJobs.length === 1 ? "" : "s"}`}
         />
         <ModuleStat
           icon={<ShieldCheck size={18} />}
           label="Open claims"
-          value={jobs
-            .filter((job) => job.stage !== "Completed / Paid")
-            .length.toString()}
-          note="Across multiple carriers"
+          value={openClaims.size.toString()}
+          note={`Across ${openCarriers.size} carrier${openCarriers.size === 1 ? "" : "s"}`}
         />
         <ModuleStat
           icon={<CalendarDays size={18} />}
           label="Activity this week"
-          value="18"
-          note="Updates and communications"
+          value={(clientsUpdated + jobsUpdated).toString()}
+          note={`${clientsUpdated} client and ${jobsUpdated} job record${jobsUpdated === 1 ? "" : "s"} updated in 7 days`}
         />
       </div>
       <section className="data-panel">
         <div className="data-toolbar">
           <div>
             <h2>Client directory</h2>
-            <p>{filtered.length} records shown</p>
+            <p>{plural(filtered.length, "record")} shown</p>
           </div>
           <label className="compact-filter">
             <Filter size={15} />
@@ -124,7 +138,7 @@ export function ClientsModule({
               </tr>
             </thead>
             <tbody>
-              {filtered.map((client) => {
+              {paging.rows.map((client) => {
                 const linked = jobs.filter((job) => job.client === client.name)
                 return (
                   <tr key={client.id} onClick={() => setSelected(client)}>
@@ -170,25 +184,20 @@ export function ClientsModule({
             </tbody>
           </table>
         </div>
-        <div className="pagination">
-          <span>
-            Showing 1–{filtered.length} of {filtered.length}
-          </span>
-          <div>
-            <button disabled>
-              <ChevronLeft size={16} />
-            </button>
-            <button className="active">1</button>
-            <button disabled>
-              <ChevronRight size={16} />
-            </button>
-          </div>
-        </div>
+        <Pagination
+          page={paging.page}
+          pages={paging.pages}
+          from={paging.from}
+          to={paging.to}
+          total={paging.total}
+          onPage={paging.setPage}
+        />
       </section>
       {selected && (
         <ClientDrawer
           client={selected}
           jobs={jobs.filter((job) => job.client === selected.name)}
+          customFields={customFields}
           onClose={() => setSelected(null)}
           onEdit={() => {
             setEditing(selected)
@@ -200,6 +209,7 @@ export function ClientsModule({
         <ClientModal
           client={editing}
           isNew={!clients.some((client) => client.id === editing.id)}
+          customFields={customFields}
           onClose={() => setEditing(null)}
           onSave={(client, isNew) => {
             onSave(client, isNew)

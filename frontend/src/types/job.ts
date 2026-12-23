@@ -27,5 +27,7 @@ export type Job = {
   technicians: string
   description: string
   updated: string
+  /** ISO time of the last change, for "this week" counts. */
+  updatedAt?: string
   customFields?: Record<string, string>
 }

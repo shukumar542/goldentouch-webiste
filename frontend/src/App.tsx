@@ -44,8 +44,10 @@ import { VehicleCheckSheet } from "@/features/vehicle-check/VehicleCheckSheet"
 import type { DemoRole } from "@/types/auth"
 import type { Job, JobType, Stage, ViewMode } from "@/types/job"
 import type { AuditEntry } from "@/types/settings"
-import { displayDay, today } from "@/lib/calendarDates"
+import { dayFromDisplay, displayDay, today } from "@/lib/calendarDates"
+import { downloadExcel, isoToDate, type ExcelColumn } from "@/lib/excel"
 import type { PeopleOptions } from "@/types/people"
+import { plural } from "@/lib/plural"
 
 /** Public pages opened from emails: /reset-password?token=… and /sign?token=… */
 const publicPage = (() => {
@@ -296,54 +298,55 @@ function App() {
     setDetailTab("Overview")
   }
 
-  const exportFilteredJobs = () => {
-    const headers = [
-      "Job Number",
-      "Client",
-      "Property Address",
-      "Claim Number",
-      "Insurance Carrier",
-      "Job Type",
-      "Current Stage",
-      "Estimate",
-      "Paid",
-      "Subcontractor",
-      "Subcontractor Remaining",
-      "Payment Status",
-      "Scheduled Date",
+  /** Real .xlsx of the given jobs (the filtered list, or the rows ticked in the table). */
+  const exportJobs = async (list: Job[], label: string) => {
+    const columns: ExcelColumn[] = [
+      { header: "Job Number", width: 12 },
+      { header: "Client", width: 22 },
+      { header: "Property Address", width: 34 },
+      { header: "Claim Number", width: 16 },
+      { header: "Insurance Carrier", width: 18 },
+      { header: "Job Type", width: 10 },
+      { header: "Priority", width: 10 },
+      { header: "Current Stage", width: 24 },
+      { header: "Estimate", width: 13, format: "$#,##0.00" },
+      { header: "Paid", width: 13, format: "$#,##0.00" },
+      { header: "Payment Status", width: 14 },
+      { header: "Subcontractor", width: 20 },
+      { header: "Subcontractor Remaining", width: 14, format: "$#,##0.00" },
+      { header: "Project Manager", width: 18 },
+      { header: "Technicians", width: 24 },
+      { header: "Scheduled Date", width: 14, format: "mmm d, yyyy" },
     ]
-    const rows = filteredJobs.map((job) => [
-      job.id,
-      job.client,
-      job.address,
-      job.claim,
-      job.carrier,
-      job.type,
-      job.stage,
-      job.estimate,
-      job.paid,
-      job.subcontractor,
-      job.subOutstanding,
-      job.paid >= job.estimate ? "Paid" : job.paid > 0 ? "Partial" : "Pending",
-      job.scheduled,
-    ])
-    const csv = [headers, ...rows]
-      .map((row) =>
-        row
-          .map((value) => `"${String(value).replaceAll('"', '""')}"`)
-          .join(","),
-      )
-      .join("\n")
-    const url = URL.createObjectURL(
-      new Blob([csv], { type: "text/csv;charset=utf-8" }),
-    )
-    const anchor = document.createElement("a")
-    anchor.href = url
-    anchor.download = "golden-touch-filtered-jobs.csv"
-    anchor.click()
-    URL.revokeObjectURL(url)
-    showToast(`${filteredJobs.length} filtered jobs exported for Excel`)
+    const rows = list.map((job) => {
+      const scheduled = dayFromDisplay(job.scheduled)
+      return [
+        job.id,
+        job.client,
+        job.address,
+        job.claim,
+        job.carrier,
+        job.type,
+        job.priority,
+        job.stage,
+        job.estimate,
+        job.paid,
+        job.paid >= job.estimate && job.estimate > 0 ? "Paid" : job.paid > 0 ? "Partial" : "Pending",
+        job.subcontractor,
+        job.subOutstanding,
+        job.manager,
+        job.technicians,
+        scheduled ? isoToDate(scheduled) : null,
+      ]
+    })
+    try {
+      await downloadExcel(`golden-touch-jobs-${today()}.xlsx`, columns, rows)
+      showToast(`${list.length} ${label} exported to Excel`)
+    } catch {
+      showToast("Could not create the Excel file. Please try again.")
+    }
   }
+  const exportFilteredJobs = () => void exportJobs(filteredJobs, "filtered jobs")
 
   const portalToast = toast && (
     <div className="toast">
@@ -407,6 +410,16 @@ function App() {
             if (await crm.saveResource(record, action)) showToast(action)
           }}
           onSwitchRole={signOut}
+          onChangePassword={async (current, next) => {
+            const ok = await crm.changePassword(current, next)
+            if (ok) showToast("Password changed. Other devices were signed out.")
+            return ok
+          }}
+          onSavePhone={async (phone) => {
+            const ok = await crm.updateMyPhone(phone)
+            if (ok) showToast("Phone number saved")
+            return ok
+          }}
           notifications={notifications}
           onReadNotifications={crm.readNotifications}
           onProgress={async (id, note) => {
@@ -449,7 +462,17 @@ function App() {
           events={events}
           photos={photos}
           sheet={subcontractorSheet}
+          onProgress={async (id, note) => {
+            const ok = await crm.addProgress(id, note)
+            if (ok) showToast(`Progress update added to ${id}`)
+            return ok
+          }}
           onSwitchRole={signOut}
+          onChangePassword={async (current, next) => {
+            const ok = await crm.changePassword(current, next)
+            if (ok) showToast("Password changed. Other devices were signed out.")
+            return ok
+          }}
           notifications={notifications}
           onReadNotifications={crm.readNotifications}
           notify={showToast}
@@ -482,8 +505,20 @@ function App() {
         <ClientPortal
           client={crm.currentClient}
           jobs={jobs}
+          stages={pipelineStages}
+          contact={crm.companyContact}
           documents={documents}
           onSwitchRole={signOut}
+          onChangePassword={async (current, next) => {
+            const ok = await crm.changePassword(current, next)
+            if (ok) showToast("Password changed. Other devices were signed out.")
+            return ok
+          }}
+          onSavePhone={async (phone) => {
+            const ok = await crm.updateMyPhone(phone)
+            if (ok) showToast("Phone number saved")
+            return ok
+          }}
           notifications={notifications}
           onReadNotifications={crm.readNotifications}
           onSign={async (id, status, signatureImage) => {
@@ -510,6 +545,10 @@ function App() {
         active={activeNav}
         open={sidebarOpen}
         onRole={signOut}
+        awaitingSignature={
+          documents.filter((document) => ["Sent", "Viewed"].includes(document.status)).length
+        }
+        connectionProblem={Boolean(crm.loadError)}
         onClose={() => setSidebarOpen(false)}
         onSelect={(label) => {
           setActiveNav(label)
@@ -577,6 +616,7 @@ function App() {
                 }
                 onBack={() => setSelectedJob(null)}
                 people={people}
+                client={clients.find((client) => client.name === selectedJob.client)}
                 onOpenModule={(module) => {
                   setQuery(selectedJob.id)
                   setSelectedJob(null)
@@ -660,7 +700,7 @@ function App() {
                     <div>
                       <h2>Job pipeline</h2>
                       <p>
-                        {filteredJobs.length} of {jobs.length} jobs shown
+                        {filteredJobs.length} of {plural(jobs.length, "job")} shown
                       </p>
                     </div>
                     <div className="toolbar-right">
@@ -812,6 +852,7 @@ function App() {
                       jobs={filteredJobs}
                       onOpen={openJob}
                       onMove={moveJob}
+                      onExportSelected={(list) => void exportJobs(list, "selected jobs")}
                     />
                   )}
                   {view === "calendar" && (
@@ -830,6 +871,8 @@ function App() {
               clients={clients}
               jobs={jobs}
               query={query}
+              finalStage={finalStage}
+              customFields={customFields}
               onSave={async (client, isNew) => {
                 if (await crm.saveClient(client, isNew)) {
                   showToast(
@@ -849,12 +892,15 @@ function App() {
                   showToast(isNew ? "Estimate draft created" : "Estimate updated")
                 }
               }}
-              onSend={async (id) => {
-                if (await crm.sendEstimate(id)) {
-                  showToast(
-                    "Estimate marked as sent (email delivery is not connected yet)",
-                  )
-                }
+              emailEnabled={crm.emailEnabled}
+              customFields={customFields}
+              onSend={async (id, mail) => {
+                const result = await crm.sendEstimate(id, mail)
+                if (result === "sent") showToast(`Estimate ${id} emailed to ${mail.recipient}`)
+                else if (result === "failed")
+                  showToast(`Estimate ${id} marked as sent, but the email could not be delivered. Try sending again.`)
+                else if (result) showToast(`Estimate ${id} marked as sent (email is not set up)`)
+                return result !== null
               }}
             />
           ) : activeNav === "Subcontractors" ? (
@@ -954,12 +1000,16 @@ function App() {
                 return saved
               }}
               onStatus={async (id, status) => {
-                const ok = await crm.setDocumentStatus(id, status)
+                const { ok, email } = await crm.setDocumentStatus(id, status)
                 if (ok) {
                   showToast(
-                    status === "Sent"
-                      ? "Signing link created (email delivery is not connected yet)"
-                      : `Document marked as ${status}`,
+                    status !== "Sent"
+                      ? `Document marked as ${status}`
+                      : email === "sent"
+                        ? "Signing link emailed to the client"
+                        : email === "failed"
+                          ? "Signing link created, but the email could not be delivered. Try sending again."
+                          : "Signing link created (email is not set up)",
                   )
                 }
                 return ok

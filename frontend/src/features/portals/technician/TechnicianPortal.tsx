@@ -20,7 +20,7 @@ import { PortalNotifications } from "@/features/portals/shared/PortalNotificatio
 import { PortalProfile } from "@/features/portals/shared/PortalProfile"
 import { PortalShell } from "@/features/portals/shared/PortalShell"
 import { PortalSchedule } from "@/features/portals/technician/PortalSchedule"
-import { today } from "@/lib/calendarDates"
+import { minutesOf, shortDate, today } from "@/lib/calendarDates"
 import { TechnicianJobDrawer } from "@/features/portals/technician/TechnicianJobDrawer"
 import { TechnicianPhotos } from "@/features/portals/technician/TechnicianPhotos"
 import type { CalendarEvent } from "@/types/calendar"
@@ -50,6 +50,8 @@ export function TechnicianPortal({
   onAudit,
   onSaveResource,
   onSwitchRole,
+  onChangePassword,
+  onSavePhone,
   notifications,
   onReadNotifications,
   onProgress,
@@ -67,6 +69,8 @@ export function TechnicianPortal({
   onAudit: (action: string, jobId: string) => void
   onSaveResource: (record: JobResourceRecord, action: string) => void
   onSwitchRole: () => void
+  onChangePassword: (current: string, next: string) => Promise<boolean>
+  onSavePhone: (phone: string) => Promise<boolean>
   notifications: AppNotification[]
   onReadNotifications: () => void
   onProgress: (id: string, note: string) => void
@@ -80,7 +84,15 @@ export function TechnicianPortal({
   // The server only returns this technician's jobs and events.
   const assigned = jobs
   const schedule = events
-  const upcomingCount = events.filter((event) => event.date >= today()).length
+  const now = today()
+  const upcoming = events
+    .filter((event) => event.date >= now)
+    .sort((a, b) => a.date.localeCompare(b.date) || minutesOf(a.start) - minutesOf(b.start))
+  const upcomingCount = upcoming.length
+  const next = upcoming[0]
+  const hour = new Date().getHours()
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening"
+  const firstName = user.name.split(" ")[0]
   return (
     <PortalShell
       role="Technician"
@@ -98,14 +110,27 @@ export function TechnicianPortal({
         <>
           <PortalHeading
             eyebrow="Field assignments"
-            title="Good morning, Jamie"
-            description={`${assigned.length} assigned jobs · ${upcomingCount} upcoming schedule items`}
+            title={`${greeting}, ${firstName}`}
+            description={`${assigned.length} assigned job${assigned.length === 1 ? "" : "s"} · ${upcomingCount} upcoming schedule item${upcomingCount === 1 ? "" : "s"}`}
           />
           <div className="field-alert">
             <Clock3 size={17} />
             <div>
-              <strong>Next arrival · 9:00 AM</strong>
-              <span>GTR-1047 at 1197 Arbor Creek Way</span>
+              {next ? (
+                <>
+                  <strong>
+                    Next arrival · {next.date === now ? "Today" : shortDate(next.date)}, {next.start}
+                  </strong>
+                  <span>
+                    {next.jobId} at {next.address}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <strong>No upcoming visits</strong>
+                  <span>New assignments appear here and in your schedule.</span>
+                </>
+              )}
             </div>
             <button onClick={() => setActive("Schedule")}>View schedule</button>
           </div>
@@ -194,6 +219,8 @@ export function TechnicianPortal({
           phone={user.phone}
           email={user.email}
           onSwitchRole={onSwitchRole}
+          onChangePassword={onChangePassword}
+          onSavePhone={onSavePhone}
         />
       )}
       {selected && (

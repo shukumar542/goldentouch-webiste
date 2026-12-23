@@ -1,17 +1,21 @@
 import { useState } from "react"
 import { Check, X } from "lucide-react"
+import { CustomFieldInputs, missingCustomFields } from "@/components/ui/CustomFieldInputs"
 import { FormTitle } from "@/components/ui/FormTitle"
 import type { Client } from "@/types/client"
+import type { CustomFieldDefinition } from "@/types/settings"
 import { insuranceCarriers } from "@/data/insuranceCarriers"
 
 export function ClientModal({
   client,
   isNew,
+  customFields = [],
   onClose,
   onSave,
 }: {
   client: Client
   isNew: boolean
+  customFields?: CustomFieldDefinition[]
   onClose: () => void
   onSave: (client: Client, isNew: boolean) => void
 }) {
@@ -22,6 +26,8 @@ export function ClientModal({
   const save = () => {
     if (!draft.name || !draft.phone || !draft.address)
       return setError("Name, primary phone, and property address are required.")
+    const missing = missingCustomFields(customFields, "Client", draft.customFields)
+    if (missing.length) return setError(`Required: ${missing.join(", ")}.`)
     onSave(draft, isNew)
   }
   return (
@@ -159,6 +165,23 @@ export function ClientModal({
                 onChange={(e) => update("adjusterEmail", e.target.value)}
               />
             </label>
+          </div>
+          <FormTitle title="Notes and other details" text="Internal notes and your custom client fields." />
+          <div className="form-grid">
+            <label className="span-2">
+              Notes
+              <textarea
+                rows={3}
+                value={draft.notes}
+                onChange={(e) => update("notes", e.target.value)}
+              />
+            </label>
+            <CustomFieldInputs
+              fields={customFields}
+              recordType="Client"
+              values={draft.customFields}
+              onChange={(customFields) => setDraft((current) => ({ ...current, customFields }))}
+            />
           </div>
         </div>
         <div className="modal-footer">

@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Download, Pencil, X } from "lucide-react"
 import { BrandLogo } from "@/components/ui/BrandLogo"
 import { downloadEstimatePdf } from "@/lib/estimatePdf"
-import { formatCurrency } from "@/lib/format"
+import { formatCurrency, formatCurrencyPrecise } from "@/lib/format"
 import type { Estimate } from "@/types/estimate"
 import type { Job } from "@/types/job"
 
@@ -80,6 +80,30 @@ export function EstimatePreview({
               <span>Scope of work</span>
               <p>{estimate.scope}</p>
             </div>
+            {(estimate.lineItems?.length ?? 0) > 0 && (
+              <table className="paper-items">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Unit price</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {estimate.lineItems!.map((item, index) => (
+                    <tr key={index}>
+                      <td>{item.description}</td>
+                      <td>
+                        {item.quantity} {item.unit}
+                      </td>
+                      <td>{formatCurrencyPrecise(item.unitPrice)}</td>
+                      <td>{formatCurrencyPrecise(item.quantity * item.unitPrice)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
             <div className="paper-total">
               <span>Total estimate</span>
               <strong>{formatCurrency(estimate.amount)}</strong>

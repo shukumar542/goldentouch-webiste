@@ -1,4 +1,5 @@
 import { Router } from "express"
+import { env } from "./config/env.js"
 import { authenticate } from "./middleware/authenticate.js"
 import { auditRouter } from "./modules/audit/audit.routes.js"
 import { authRouter } from "./modules/auth/auth.routes.js"
@@ -27,6 +28,10 @@ apiRouter.use("/auth", authRouter)
 apiRouter.use("/sign", publicSignRouter)
 
 apiRouter.use(authenticate)
+/** Which outside services are connected, so the UI can word its messages honestly. */
+apiRouter.get("/status", (_req, res) => {
+  res.json({ data: { email: env.mailEnabled } })
+})
 apiRouter.use("/me/notifications", notificationsRouter)
 apiRouter.use("/me", meRouter)
 apiRouter.use("/users", usersRouter)

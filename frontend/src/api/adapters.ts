@@ -90,6 +90,7 @@ export function toJob(job: Api.ApiJob): Job {
     technicians: job.technicians.map((t) => t.name).join(", ") || "Unassigned",
     description: job.description,
     updated: relativeTime(job.updatedAt),
+    updatedAt: job.updatedAt,
     customFields: job.customFields,
   }
 }
@@ -113,6 +114,8 @@ export function toClient(client: Api.ApiClient): Client {
     adjusterEmail: client.adjusterEmail,
     notes: client.notes,
     lastActivity: relativeTime(client.updatedAt),
+    updatedAt: client.updatedAt,
+    customFields: client.customFields ?? {},
   }
 }
 
@@ -133,6 +136,7 @@ export const fromClient = (client: Client) => ({
   adjusterPhone: client.adjusterPhone,
   adjusterEmail: client.adjusterEmail,
   notes: client.notes,
+  customFields: client.customFields ?? {},
 })
 
 /** A minimal Client built from a job (technicians cannot read client records). */
@@ -167,6 +171,8 @@ export const toEstimate = (e: Api.ApiEstimate): Estimate => ({
   recipient: e.recipient,
   status: e.status as EstimateStatus,
   updated: relativeTime(e.updatedAt),
+  lineItems: (e.lineItems ?? []).map(({ description, quantity, unit, unitPrice }) => ({ description, quantity, unit, unitPrice })),
+  customFields: e.customFields ?? {},
 })
 
 export const fromEstimate = (e: Estimate) => ({
@@ -177,6 +183,13 @@ export const fromEstimate = (e: Estimate) => ({
   paid: e.paid,
   recipient: e.recipient,
   status: e.status,
+  customFields: e.customFields ?? {},
+  // When items are sent the server sets the amount to their total.
+  ...(e.lineItems?.length && {
+    lineItems: e.lineItems
+      .filter((item) => item.description.trim())
+      .map((item) => ({ ...item, description: item.description.trim(), unit: item.unit.trim() })),
+  }),
 })
 
 export const toSubcontractor = (s: Api.ApiSubcontractor): Subcontractor => ({

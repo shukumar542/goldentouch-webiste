@@ -1,11 +1,13 @@
 import { Router } from "express"
 import { z } from "zod"
 import type { Prisma } from "../../generated/prisma/client.js"
+import { env } from "../../config/env.js"
 import { currentUser } from "../../middleware/authenticate.js"
 import { authorize, STAFF } from "../../middleware/authorize.js"
+import { sendMail } from "../../lib/mailer.js"
 import { prisma } from "../../lib/prisma.js"
 import type { AuthUser } from "../../types/express.js"
-import { conflict, notFound } from "../../utils/AppError.js"
+import { badRequest, conflict, notFound } from "../../utils/AppError.js"
 import { formatJobNumber, parseJobNumber } from "../../utils/format.js"
 import { recordAudit } from "../audit/audit.service.js"
 import { jobScope } from "../jobs/jobs.scope.js"
@@ -135,4 +137,42 @@ dryLogsRouter.post("/:job/versions/:versionId/restore", async (req, res) => {
   })
   await trimVersions(log.id)
   res.json({ data: toDto(await findLog(user, log.job.id)) })
+})
+
+/**
+ * Emails the dry log report. The PDF is built in the browser and sent here as base64,
+ * so the attachment is exactly what the user previewed.
+ */
+dryLogsRouter.post("/:job/email", async (req, res) => {
+  const user = currentUser(req)
+  const log = await findLog(user, String(req.params.job))
+  const input = z
+    .object({
+      to: z.string().trim().email("Enter a valid email address").max(200),
+      subject: z.string().trim().min(1).max(200),
+      message: z.string().max(10_000).default(""),
+      fileName: z.string().trim().min(1).max(150).regex(/\.pdf$/i, "The attachment must be a PDF"),
+      // ~2 MB PDF as base64
+      pdfBase64: z.string().min(100).max(2_800_000),
+    })
+    .parse(req.body)
+  const pdf = Buffer.from(input.pdfBase64, "base64")
+  if (pdf.subarray(0, 5).toString() !== "%PDF-") throw badRequest("The attachment is not a PDF")
+  const emailSent = await sendMail({
+    to: input.to,
+    subject: input.subject,
+    text: input.message,
+    attachments: [{ filename: input.fileName.replace(/[\\/:*?"<>|]+/g, "-"), content: pdf, contentType: "application/pdf" }],
+  })
+  if (emailSent) {
+    await recordAudit(prisma, {
+      userId: user.id,
+      action: "Dry log report emailed",
+      category: "Dry log",
+      recordType: "Job",
+      recordId: log.job.id,
+      after: { to: input.to },
+    })
+  }
+  res.json({ data: { sent: emailSent }, meta: { emailSent, emailConfigured: env.mailEnabled } })
 })

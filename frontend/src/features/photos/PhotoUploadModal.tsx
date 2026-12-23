@@ -3,6 +3,7 @@ import { Check, Upload, X } from "lucide-react"
 import { photoCategories } from "@/data/photos"
 import type { Job } from "@/types/job"
 import type { PhotoCategory, PropertyPhoto } from "@/types/photo"
+import { plural } from "@/lib/plural"
 
 export function PhotoUploadModal({
   jobs,
@@ -56,7 +57,7 @@ export function PhotoUploadModal({
               {files.length
                 ? files.length === 1
                   ? files[0].name
-                  : `${files.length} photos selected`
+                  : `${plural(files.length, "photo")} selected`
                 : "Choose photos"}
             </strong>
             <span>

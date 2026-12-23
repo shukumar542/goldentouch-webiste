@@ -5,15 +5,18 @@ import { TimelineItem } from "@/components/ui/TimelineItem"
 import { formatCurrency } from "@/lib/format"
 import type { Client } from "@/types/client"
 import type { Job } from "@/types/job"
+import type { CustomFieldDefinition } from "@/types/settings"
 
 export function ClientDrawer({
   client,
   jobs,
+  customFields = [],
   onClose,
   onEdit,
 }: {
   client: Client
   jobs: Job[]
+  customFields?: CustomFieldDefinition[]
   onClose: () => void
   onEdit: () => void
 }) {
@@ -69,16 +72,28 @@ export function ClientDrawer({
         </div>
         <div className="drawer-content">
           {tab === "Profile" && (
-            <InfoSection
-              title="Client profile"
-              rows={[
-                ["Primary phone", client.phone],
-                ["Alternate phone", client.alternatePhone || "Not provided"],
-                ["Email address", client.email],
-                ["Damaged property", client.address],
-                ["Billing address", client.billingAddress],
-              ]}
-            />
+            <>
+              <InfoSection
+                title="Client profile"
+                rows={[
+                  ["Primary phone", client.phone],
+                  ["Alternate phone", client.alternatePhone || "Not provided"],
+                  ["Email address", client.email],
+                  ["Damaged property", client.address],
+                  ["Billing address", client.billingAddress],
+                ]}
+              />
+              {customFields.some((field) => field.recordType === "Client") && (
+                <div className="spaced-info">
+                  <InfoSection
+                    title="Other details"
+                    rows={customFields
+                      .filter((field) => field.recordType === "Client")
+                      .map((field) => [field.label, client.customFields?.[field.id] || "Not provided"])}
+                  />
+                </div>
+              )}
+            </>
           )}
           {tab === "Insurance & Adjuster" && (
             <>

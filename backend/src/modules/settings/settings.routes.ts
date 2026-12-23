@@ -12,6 +12,7 @@ export const settingsRouter = Router()
 const SYSTEM_DEFAULTS = {
   companyName: "Golden Touch Restoration Specialist",
   primaryEmail: "",
+  phone: "",
   currency: "USD",
   dateFormat: "MMM D, YYYY",
 }
@@ -62,8 +63,15 @@ settingsRouter.put("/custom-fields", authorize("admin"), async (req, res) => {
 const systemSchema = z.object({
   companyName: z.string().trim().min(1).max(120),
   primaryEmail: z.union([z.string().trim().email(), z.literal("")]),
+  phone: z.string().trim().max(40).default(""),
   currency: z.string().trim().min(3).max(3),
   dateFormat: z.string().trim().min(1).max(30),
+})
+
+/** Company name, email and phone for everyone signed in (the client portal's Contact page). */
+settingsRouter.get("/contact", async (_req, res) => {
+  const system = { ...SYSTEM_DEFAULTS, ...(await getSetting<Partial<typeof SYSTEM_DEFAULTS>>("system", {})) }
+  res.json({ data: { companyName: system.companyName, email: system.primaryEmail, phone: system.phone } })
 })
 
 settingsRouter.get("/system", authorize("admin"), async (_req, res) => {

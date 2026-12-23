@@ -3,7 +3,7 @@ import { Save } from "lucide-react"
 import { api, errorMessage } from "@/api/client"
 import { SettingsTitle } from "@/features/settings/SettingsTitle"
 
-type System = { companyName: string; primaryEmail: string; currency: string; dateFormat: string }
+type System = { companyName: string; primaryEmail: string; phone: string; currency: string; dateFormat: string }
 
 /** Company profile, saved on the server (/settings/system). */
 export function SystemSettings({
@@ -11,7 +11,7 @@ export function SystemSettings({
 }: {
   notify: (message: string) => void
 }) {
-  const [form, setForm] = useState<System>({ companyName: "", primaryEmail: "", currency: "USD", dateFormat: "MMM D, YYYY" })
+  const [form, setForm] = useState<System>({ companyName: "", primaryEmail: "", phone: "", currency: "USD", dateFormat: "MMM D, YYYY" })
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
@@ -47,6 +47,10 @@ export function SystemSettings({
           <input type="email" value={form.primaryEmail} onChange={(event) => set("primaryEmail", event.target.value)} />
         </label>
         <label>
+          Office phone
+          <input value={form.phone ?? ""} onChange={(event) => set("phone", event.target.value)} placeholder="(404) 555-0100" />
+        </label>
+        <label>
           Date format
           <select value={form.dateFormat} onChange={(event) => set("dateFormat", event.target.value)}>
             <option>MMM D, YYYY</option>
@@ -61,7 +65,7 @@ export function SystemSettings({
           </select>
         </label>
       </div>
-      <p className="settings-note">Email and SMS notifications are not connected yet; notifications appear in the app.</p>
+      <p className="settings-note">Email is used for password resets, signing links, estimates and dry log reports. SMS is not connected yet; schedule notifications appear in the app.</p>
       <button className="button primary" disabled={saving || !form.companyName} onClick={save}>
         <Save size={15} /> {saving ? "Saving…" : "Save Settings"}
       </button>

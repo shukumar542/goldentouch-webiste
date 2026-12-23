@@ -16,4 +16,8 @@ export type Client = {
   adjusterEmail: string
   notes: string
   lastActivity: string
+  /** ISO time of the last change, for "this week" counts. */
+  updatedAt?: string
+  /** Values for Settings → Custom fields (Client), keyed by field id. */
+  customFields?: Record<string, string>
 }

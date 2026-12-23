@@ -23,6 +23,11 @@ const loadImage = async (url: string) => {
 
 /** Builds a real PDF (US Letter) of the dry log report and downloads it. */
 export async function exportDryLogPdf(report: ReportModel) {
+  downloadBlob(await buildDryLogPdf(report), `${report.fileBase}.pdf`)
+}
+
+/** Builds the dry log report PDF (US Letter) without downloading it, e.g. to email it. */
+export async function buildDryLogPdf(report: ReportModel) {
   const [{ jsPDF }, { default: autoTable }] = await Promise.all([
     import("jspdf"),
     import("jspdf-autotable"),
@@ -110,7 +115,7 @@ export async function exportDryLogPdf(report: ReportModel) {
     doc.text(`${REPORT_COMPANY.name} — ${REPORT_COMPANY.title}`, margin, pageHeight - 20)
     doc.text(`Page ${page} of ${pages}`, pageWidth - margin, pageHeight - 20, { align: "right" })
   }
-  doc.save(`${report.fileBase}.pdf`)
+  return doc.output("blob")
 }
 
 /** Builds a real Word (.docx) document of the dry log report and downloads it. */

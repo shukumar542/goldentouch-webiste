@@ -12,6 +12,7 @@ import { downloadJobSummaryPdf } from "@/lib/jobSummaryPdf"
 import { PersonSelect } from "@/components/ui/PersonSelect"
 import { TechnicianPicker } from "@/components/ui/TechnicianPicker"
 import { NO_PEOPLE, type PeopleOptions } from "@/types/people"
+import type { Client } from "@/types/client"
 import { InfoSection } from "@/components/ui/InfoSection"
 import { TimelineItem } from "@/components/ui/TimelineItem"
 import { ResourcesCostsTab } from "@/features/resources/ResourcesCostsTab"
@@ -52,6 +53,7 @@ export function JobDetailsPage({
   onUploadReceipts,
   onOpenModule,
   people = NO_PEOPLE,
+  client,
   notify,
 }: {
   job: Job
@@ -74,6 +76,8 @@ export function JobDetailsPage({
   /** Opens Property Photos or Document Vault filtered to this job. */
   onOpenModule?: (module: "Property Photos" | "Document Vault & E-Sign") => void
   people?: PeopleOptions
+  /** The job's client record, for insurance and adjuster details. */
+  client?: Client
   notify: (message: string) => void
 }) {
   const [draft, setDraft] = useState(job)
@@ -327,6 +331,16 @@ export function JobDetailsPage({
                 ["Outstanding", formatCurrency(draft.estimate - draft.paid)],
               ]}
             />
+            <InfoSection
+              title="Insurance & adjuster"
+              rows={[
+                ["Policy number", client?.policy || "Not provided"],
+                ["Deductible", client ? formatCurrency(client.deductible) : "Not provided"],
+                ["Adjuster", client?.adjuster || "Not assigned"],
+                ["Adjuster phone", client?.adjusterPhone || "Not provided"],
+                ["Adjuster email", client?.adjusterEmail || "Not provided"],
+              ]}
+            />
           </div>
         )}
         {tab === "Materials Used" && (
@@ -415,8 +429,8 @@ export function JobDetailsPage({
               ))
             ) : (
               <TimelineItem
-                title="Job record created"
-                meta={`Marcus Reed · ${draft.updated}`}
+                title="No activity recorded yet"
+                meta={`Last updated ${draft.updated}`}
               />
             )}
           </div>

@@ -1,10 +1,12 @@
 import { createApp } from "./app.js"
 import { env } from "./config/env.js"
 import { logger } from "./lib/logger.js"
+import { verifyMailer } from "./lib/mailer.js"
 import { prisma } from "./lib/prisma.js"
 
 const server = createApp().listen(env.PORT, () => {
   logger.info(`API ready on http://localhost:${env.PORT} (health: /health, api: /api/v1)`)
+  void verifyMailer()
 })
 
 async function shutdown(signal: string) {

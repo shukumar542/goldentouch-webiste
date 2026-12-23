@@ -1,28 +1,43 @@
 import { useState } from "react"
 import { Mail, X } from "lucide-react"
 
+type ReportMail = { to: string; subject: string; message: string }
+
 /**
- * Email form for the dry log report. Sending needs the backend, so for now it
- * only explains that and offers the PDF to attach manually.
+ * Email form for the dry log report. When email is set up on the server the
+ * PDF is attached and sent; otherwise it explains that and offers the PDF.
  */
 export function EmailReportDialog({
   defaultTo,
   subject: defaultSubject,
+  emailEnabled,
   onDownloadPdf,
+  onSend,
   onClose,
-  notify,
 }: {
   defaultTo: string
   subject: string
+  emailEnabled: boolean
   onDownloadPdf: () => void
+  /** Resolves to true when the email went out (the dialog then closes). */
+  onSend: (mail: ReportMail) => Promise<boolean>
   onClose: () => void
-  notify: (message: string) => void
 }) {
   const [to, setTo] = useState(defaultTo)
   const [subject, setSubject] = useState(defaultSubject)
   const [message, setMessage] = useState(
     "Hello,\n\nPlease find attached the daily drying logs for this claim.\n\nRegards,\nGolden Touch Restoration",
   )
+  const [error, setError] = useState("")
+  const [sending, setSending] = useState(false)
+  const send = async () => {
+    if (!/^\S+@\S+\.\S+$/.test(to.trim())) return setError("Enter the recipient's email address.")
+    setError("")
+    setSending(true)
+    const sent = await onSend({ to: to.trim(), subject, message })
+    setSending(false)
+    if (sent) onClose()
+  }
   return (
     <div className="modal-layer dl-top-layer">
       <button className="modal-scrim" aria-label="Close email dialog" onClick={onClose} />
@@ -31,17 +46,20 @@ export function EmailReportDialog({
           <div>
             <span className="eyebrow">Email report</span>
             <h2>Email dry log report</h2>
-            <p>The PDF report is attached automatically once email sending is connected.</p>
+            <p>The PDF report is attached to the email.</p>
           </div>
           <button className="icon-button" aria-label="Close" onClick={onClose}>
             <X size={20} />
           </button>
         </div>
         <div className="modal-body dl-email-body">
-          <div className="prototype-notice">
-            Email sending will work after the backend is connected. For now, download the PDF and
-            attach it to an email yourself.
-          </div>
+          {!emailEnabled && (
+            <div className="prototype-notice">
+              Email is not set up on the server yet. Download the PDF and attach it to an email
+              yourself.
+            </div>
+          )}
+          {error && <div className="form-alert">{error}</div>}
           <label className="dl-field">
             <span>To</span>
             <input type="email" value={to} onChange={(event) => setTo(event.target.value)} />
@@ -56,16 +74,14 @@ export function EmailReportDialog({
           </label>
           <div className="dl-email-actions">
             <button className="button secondary" onClick={onDownloadPdf}>
-              Download PDF to attach
+              Download PDF
             </button>
             <button
               className="button primary"
-              onClick={() => {
-                notify("Not sent: email sending needs the backend. Download the PDF to send it manually.")
-                onClose()
-              }}
+              disabled={!emailEnabled || sending}
+              onClick={send}
             >
-              <Mail size={15} /> Send email
+              <Mail size={15} /> {sending ? "Sending…" : "Send email"}
             </button>
           </div>
         </div>

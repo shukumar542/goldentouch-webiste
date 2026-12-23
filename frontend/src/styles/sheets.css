@@ -170,3 +170,29 @@ a.receipt-file:hover { color: #8b641f; text-decoration: underline; }
 .portal-topbar .notifications-menu { position: relative; margin-left: auto; }
 .portal-topbar .notifications-popover { right: 0; left: auto; }
 .portal-notifications article.unread { border-color: #e6cf9c; background: #fffaf0; }
+
+/* Toasts stay above every layer, including the full-screen dry log report (120) and its dialogs (130). */
+body .toast { z-index: 200; }
+
+/* Estimate line items with a unit column */
+.line-items.with-unit .line-item { grid-template-columns: minmax(180px, 1fr) 70px 80px 105px 95px 28px; }
+.paper-items { width: 100%; margin: 18px 0 4px; border-collapse: collapse; font-size: 12px; }
+.paper-items th { padding: 7px 6px; color: #7c8797; border-bottom: 1px solid #d7dce3; font-size: 10px; text-align: left; text-transform: uppercase; }
+.paper-items td { padding: 8px 6px; color: #344054; border-bottom: 1px solid #edf0f3; }
+.paper-items th:not(:first-child), .paper-items td:not(:first-child) { text-align: right; white-space: nowrap; }
+
+/* Job table bulk actions */
+.bulk-bar { padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); background: #fbf6ea; }
+.bulk-bar strong { margin-right: auto; color: #5f4614; font-size: 13px; }
+.bulk-bar select { height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: white; font-size: 12px; }
+
+/* Client project progress: filled steps follow the job's stage */
+.client-progress > span, .client-progress > span:last-of-type { background: #e0e4e9; }
+.client-progress > span.done { background: #bd8b2d; }
+
+/* Portal profile: edit phone, change password */
+.profile-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-form { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.profile-form label { display: flex; flex-direction: column; gap: 5px; color: #4c596e; font-size: 12px; font-weight: 600; }
+.profile-form input { height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+.profile-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
