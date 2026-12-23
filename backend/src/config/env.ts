@@ -16,8 +16,10 @@ const envSchema = z.object({
   // Google shows App Passwords in groups of four; the spaces are not part of it.
   SMTP_PASS: z.string().default("").transform((value) => value.replace(/\s+/g, "")),
   MAIL_FROM: z.string().trim().default(""),
-  // Files: with a Vercel Blob token uploads go to Blob storage, otherwise to backend/uploads/.
+  // Files: on Vercel uploads go to Blob storage, otherwise to backend/uploads/.
+  // Older stores use BLOB_READ_WRITE_TOKEN; newer (private) stores use BLOB_STORE_ID with Vercel's OIDC token.
   BLOB_READ_WRITE_TOKEN: z.string().trim().default(""),
+  BLOB_STORE_ID: z.string().trim().default(""),
   BLOB_ACCESS: z.enum(["private", "public"]).default("private"),
 })
 
@@ -32,6 +34,6 @@ export const env = {
   ...parsed.data,
   corsOrigins: parsed.data.CORS_ORIGIN.split(",").map((origin) => origin.trim()).filter(Boolean),
   isProduction: parsed.data.NODE_ENV === "production",
-  blobEnabled: Boolean(parsed.data.BLOB_READ_WRITE_TOKEN),
+  blobEnabled: Boolean(parsed.data.BLOB_READ_WRITE_TOKEN || parsed.data.BLOB_STORE_ID),
   mailEnabled: Boolean(parsed.data.SMTP_HOST && parsed.data.SMTP_USER && parsed.data.SMTP_PASS),
 }

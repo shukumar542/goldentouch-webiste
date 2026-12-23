@@ -10,7 +10,7 @@ import { badRequest } from "../utils/AppError.js"
 
 /**
  * File storage for uploads (photos, receipts).
- * - With BLOB_READ_WRITE_TOKEN set (Vercel): files go to Vercel Blob, private by default.
+ * - On Vercel (BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN set): files go to Vercel Blob, private by default.
  * - Without it (local development): files go to backend/uploads/.
  * Either way files are served only through short-lived signed URLs
  * (GET /files/:key?exp=&sig=), because <img> tags cannot send the Authorization header.
