@@ -1,8 +1,14 @@
 /**
- * Thin fetch wrapper for the backend (/api/v1, proxied by Vite to backend/).
+ * Thin fetch wrapper for the backend. Locally /api/v1 is proxied by Vite to backend/;
+ * in production VITE_API_URL points at the deployed backend (e.g. https://….vercel.app).
  * Stores the JWT in localStorage and reports 401s so the app can sign out.
  */
-const BASE = "/api/v1"
+const API_ORIGIN = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "")
+const BASE = `${API_ORIGIN}/api/v1`
+
+/** Backend file links ("/files/…?sig=") made absolute when the backend is on another domain. */
+export const fileUrl = (url: string | null | undefined) =>
+  url && url.startsWith("/files/") ? `${API_ORIGIN}${url}` : (url ?? undefined)
 const TOKEN_KEY = "gtr.token"
 
 export class ApiError extends Error {

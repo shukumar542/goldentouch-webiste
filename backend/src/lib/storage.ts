@@ -1,18 +1,24 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto"
 import { mkdir, unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
+import { Readable } from "node:stream"
+import type { Response } from "express"
 import multer from "multer"
+import { del, get, put } from "@vercel/blob"
 import { env } from "../config/env.js"
 import { badRequest } from "../utils/AppError.js"
 
 /**
- * Local-disk file storage in backend/uploads/. Files are served only through
- * short-lived signed URLs (GET /files/:key?exp=&sig=), because <img> tags cannot
- * send the Authorization header. Swap this module for S3/R2 later; keep the API.
+ * File storage for uploads (photos, receipts).
+ * - With BLOB_READ_WRITE_TOKEN set (Vercel): files go to Vercel Blob, private by default.
+ * - Without it (local development): files go to backend/uploads/.
+ * Either way files are served only through short-lived signed URLs
+ * (GET /files/:key?exp=&sig=), because <img> tags cannot send the Authorization header.
  */
 export const UPLOAD_DIR = path.resolve("uploads")
 const URL_TTL_SECONDS = 60 * 60 // 1 hour
-const MAX_BYTES = 15 * 1024 * 1024
+/** Vercel functions accept request bodies up to 4.5 MB; the frontend shrinks photos before upload. */
+const MAX_BYTES = env.blobEnabled ? 4 * 1024 * 1024 : 15 * 1024 * 1024
 
 const ALLOWED: Record<string, string> = {
   "image/jpeg": ".jpg",
@@ -23,7 +29,7 @@ const ALLOWED: Record<string, string> = {
   "application/pdf": ".pdf",
 }
 
-/** multer in memory; at most 20 files of 15 MB, images or PDF only. */
+/** multer in memory; images or PDF only. */
 export const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: MAX_BYTES, files: 20 },
@@ -36,6 +42,10 @@ export const upload = multer({
 /** Saves an uploaded file and returns its storage key (e.g. "photos/2026/ab12….jpg"). */
 export async function saveFile(folder: string, file: Express.Multer.File) {
   const key = `${folder}/${new Date().getFullYear()}/${randomBytes(16).toString("hex")}${ALLOWED[file.mimetype] ?? ""}`
+  if (env.blobEnabled) {
+    await put(key, file.buffer, { access: env.BLOB_ACCESS, contentType: file.mimetype, addRandomSuffix: false })
+    return key
+  }
   const target = path.join(UPLOAD_DIR, key)
   await mkdir(path.dirname(target), { recursive: true })
   await writeFile(target, file.buffer)
@@ -44,6 +54,10 @@ export async function saveFile(folder: string, file: Express.Multer.File) {
 
 export async function deleteFile(key: string | null | undefined) {
   if (!key) return
+  if (env.blobEnabled) {
+    await del(key).catch(() => undefined)
+    return
+  }
   await unlink(path.join(UPLOAD_DIR, key)).catch(() => undefined)
 }
 
@@ -68,4 +82,21 @@ export function verifySignature(key: string, exp: string, sig: string) {
 export function filePath(key: string) {
   const resolved = path.resolve(UPLOAD_DIR, key)
   return resolved.startsWith(UPLOAD_DIR + path.sep) ? resolved : null
+}
+
+/** Streams a stored file to the response; resolves to false when it does not exist. */
+export async function sendStoredFile(key: string, res: Response) {
+  if (!/^[\w-]+\/\d{4}\/[a-f0-9]{32}\.\w+$/.test(key)) return false
+  if (env.blobEnabled) {
+    const blob = await get(key, { access: env.BLOB_ACCESS }).catch(() => null)
+    if (!blob || blob.statusCode !== 200) return false
+    res.setHeader("Content-Type", blob.headers.get("content-type") ?? "application/octet-stream")
+    Readable.fromWeb(blob.stream as import("node:stream/web").ReadableStream).pipe(res)
+    return true
+  }
+  const target = filePath(key)
+  if (!target) return false
+  return new Promise<boolean>((resolve) => {
+    res.sendFile(target, (err) => resolve(!err))
+  })
 }

@@ -32,6 +32,19 @@ npm run dev               # http://localhost:5000  (health: /health)
 | `npm run db:reset` | Erase the database and re-run migrations — then run `db:seed` again |
 | `npm run db:studio` | Browse the database |
 
+## Deploy on Vercel
+
+Two Vercel projects from the same GitHub repo: **backend** (Root Directory `backend`) and **frontend** (Root Directory `frontend`).
+
+- `backend/api/index.js` exports the Express app as one serverless function; `vercel.json` sends every path to it.
+- `npm run vercel-build` (`scripts/vercel-build.mjs`): `prisma generate` → `prisma migrate deploy` → optional seed (`SEED_DEMO_DATA=true`) → `tsc`.
+- Database: Neon (Vercel → Storage). Migrations use `DATABASE_URL_UNPOOLED` when present, the app uses `DATABASE_URL`.
+- Files: Vercel Blob (Storage → Blob). With `BLOB_READ_WRITE_TOKEN` set, uploads are stored as private blobs and served through the signed `/files/...` URLs. Request bodies are limited to 4.5 MB on Vercel, so the frontend shrinks photos and uploads one file per request.
+
+Backend environment variables: `DATABASE_URL` (+ `DATABASE_URL_UNPOOLED`, added by Neon), `BLOB_READ_WRITE_TOKEN` (added by Blob), `JWT_SECRET` (new, 48+ random characters), `APP_URL` and `CORS_ORIGIN` (the frontend address), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `SEED_PASSWORD`, and for the first deploy only `SEED_DEMO_DATA=true`.
+
+Frontend environment variable: `VITE_API_URL` = the backend address (no trailing slash). `frontend/vercel.json` serves `index.html` for every path so `/sign?token=` and `/reset-password` links work.
+
 ## Demo logins (after seeding)
 
 Password for all: `Password123!` (`SEED_PASSWORD` in `.env`).

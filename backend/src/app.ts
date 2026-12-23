@@ -13,6 +13,8 @@ export function createApp() {
   const app = express()
 
   app.disable("x-powered-by")
+  // Behind Vercel's proxy: use the X-Forwarded-For client address (rate limits, logs).
+  app.set("trust proxy", 1)
   // Uploaded images are shown by the frontend (another origin in development).
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }))
   app.use(cors({ origin: env.corsOrigins }))

@@ -69,6 +69,10 @@ src/
 - Screens keep using `src/types`; `api/adapters.ts` converts. Add new API calls to `useCrmData` (or the feature hook) rather than inside components.
 - Public pages: `/reset-password?token=` and `/sign?token=` (e-sign link) render before login.
 
+## Deploy
+
+Vercel, two projects from this repo (Root Directory `backend` / `frontend`): Neon Postgres, Vercel Blob for uploads, `VITE_API_URL` in the frontend. Steps and variables: `backend/README.md` → "Deploy on Vercel".
+
 ## Not connected yet (shown honestly in the UI)
 
 - SMS. Email is connected through SMTP (`backend/src/lib/mailer.ts`, `SMTP_*` in `backend/.env`; Gmail for testing now, the client's mail later). Without `SMTP_*` messages are only logged. Send routes return `meta.emailSent`, and `GET /status` tells the UI whether email is set up.

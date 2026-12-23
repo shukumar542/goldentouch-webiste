@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { api, errorMessage, tokenStore } from "@/api/client"
 import * as A from "@/api/adapters"
+import { uploadEach } from "@/lib/uploadFiles"
 import type * as Api from "@/api/types"
 import type { CalendarEvent } from "@/types/calendar"
 import type { Client } from "@/types/client"
@@ -281,10 +282,16 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
 
     uploadReceipts: (jobId: string, files: File[]) =>
       run(async () => {
-        const form = new FormData()
-        files.forEach((file) => form.append("files", file))
-        const saved = A.toResource(await api.upload<Api.ApiResource>(`/job-resources/${jobId}/receipts`, form))
-        setJobResources((current) => [...current.filter((r) => r.jobId !== saved.jobId), saved])
+        const results = await uploadEach(files, (file) => {
+          const form = new FormData()
+          form.append("files", file)
+          return api.upload<Api.ApiResource>(`/job-resources/${jobId}/receipts`, form)
+        })
+        const latest = results[results.length - 1]
+        if (latest) {
+          const saved = A.toResource(latest)
+          setJobResources((current) => [...current.filter((r) => r.jobId !== saved.jobId), saved])
+        }
       }),
 
     saveClient: (client: Client, isNew: boolean) =>
@@ -326,12 +333,14 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
 
     uploadPhotos: (jobId: string, category: PhotoCategory, caption: string, files: File[]) =>
       run(async () => {
-        const form = new FormData()
-        form.append("job", jobId)
-        form.append("category", category)
-        form.append("caption", caption)
-        files.forEach((file) => form.append("files", file))
-        await api.upload("/photos", form)
+        await uploadEach(files, (file) => {
+          const form = new FormData()
+          form.append("job", jobId)
+          form.append("category", category)
+          form.append("caption", caption)
+          form.append("files", file)
+          return api.upload("/photos", form)
+        })
       }, ["photos"]),
 
     deletePhoto: (id: string) => run(() => api.del(`/photos/${id}`), ["photos"]),

@@ -17,6 +17,7 @@ import type { AuditEntry, CustomFieldDefinition } from "@/types/settings"
 import type { Subcontractor } from "@/types/subcontractor"
 import type { SubcontractorPurchase, SubcontractorReceipt } from "@/types/subcontractorSheet"
 import type * as Api from "./types"
+import { fileUrl } from "@/api/client"
 
 // ─── Roles ───────────────────────────────────────────────────
 
@@ -209,7 +210,7 @@ export const toPhoto = (p: Api.ApiPhoto): PropertyPhoto => ({
   jobId: p.jobNumber,
   client: p.client,
   category: p.category as PhotoCategory,
-  url: p.url ?? "",
+  url: fileUrl(p.url) ?? "",
   caption: p.caption,
   uploaded: relativeTime(p.createdAt),
   author: p.author,
@@ -276,7 +277,7 @@ export const toResource = (r: Api.ApiResource): JobResourceRecord => ({
     store: receipt.store,
     date: displayDate(receipt.date),
     status: receipt.status as "Processing" | "Ready for review" | "Saved",
-    previewUrl: receipt.previewUrl ?? undefined,
+    previewUrl: fileUrl(receipt.previewUrl),
     fileType: receipt.fileType ?? undefined,
     lines: receipt.lines,
   })),
@@ -335,7 +336,7 @@ export const toSheet = (sheet: Api.ApiSheet): { receipts: SubcontractorReceipt[]
       store: r.store,
       purchaseDate: r.purchaseDate,
       status: r.status,
-      previewUrl: r.previewUrl ?? undefined,
+      previewUrl: fileUrl(r.previewUrl),
     })),
     purchases: sheet.purchases.map((p) => ({
       id: p.id,

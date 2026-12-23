@@ -4,6 +4,7 @@ import { toSheet } from "@/api/adapters"
 import type { ApiSheet } from "@/api/types"
 import type { Subcontractor } from "@/types/subcontractor"
 import type { SubcontractorPurchase, SubcontractorReceipt } from "@/types/subcontractorSheet"
+import { uploadEach } from "@/lib/uploadFiles"
 
 /**
  * Subcontractor purchase spreadsheet, backed by /subcontractor-sheet.
@@ -34,15 +35,19 @@ export function useSubcontractorSheet({ enabled, onError }: { enabled: boolean; 
       status: "Reading",
     }))
     setReceipts((current) => [...placeholders, ...current])
-    const form = new FormData()
-    form.append("subcontractor", subcontractor.id)
-    files.forEach((file) => form.append("files", file))
-    api
-      .upload<ApiSheet>("/subcontractor-sheet/receipts", form)
-      .then((result) => {
-        const added = toSheet(result)
-        setReceipts((current) => [...added.receipts, ...current.filter((r) => !placeholders.includes(r))])
-        setPurchases((current) => [...added.purchases, ...current])
+    uploadEach(files, (file) => {
+      const form = new FormData()
+      form.append("subcontractor", subcontractor.id)
+      form.append("files", file)
+      return api.upload<ApiSheet>("/subcontractor-sheet/receipts", form)
+    })
+      .then((results) => {
+        const added = results.map(toSheet)
+        setReceipts((current) => [
+          ...added.flatMap((sheet) => sheet.receipts),
+          ...current.filter((r) => !placeholders.includes(r)),
+        ])
+        setPurchases((current) => [...added.flatMap((sheet) => sheet.purchases), ...current])
       })
       .catch((error) => {
         setReceipts((current) => current.filter((r) => !placeholders.includes(r)))
