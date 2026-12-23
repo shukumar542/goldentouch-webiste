@@ -1,0 +1,19 @@
+import { defineConfig } from "prisma/config"
+
+// Prisma CLI does not read .env by itself; load it if present (Node >= 20.12).
+try {
+  process.loadEnvFile(".env")
+} catch {
+  /* no .env file: rely on real environment variables */
+}
+
+export default defineConfig({
+  schema: "prisma/schema.prisma",
+  migrations: {
+    path: "prisma/migrations",
+    seed: "tsx prisma/seed.ts",
+  },
+  datasource: {
+    url: process.env.DATABASE_URL ?? "",
+  },
+})

@@ -1,0 +1,3845 @@
+{
+  "stages": [
+    "Lead / Intake",
+    "Inspection Scheduled",
+    "Estimate Sent",
+    "Insurance Approval Pending",
+    "Work Scheduled",
+    "In Progress",
+    "Sub-Contractor Assigned",
+    "Invoiced",
+    "Completed / Paid"
+  ],
+  "clients": [
+    {
+      "id": "CL-2401",
+      "name": "Sarah Mitchell",
+      "phone": "(404) 555-0182",
+      "alternatePhone": "",
+      "email": "sarah.mitchell@example.com",
+      "address": "4821 Brookhaven Dr, Atlanta, GA",
+      "billingAddress": "4821 Brookhaven Dr, Atlanta, GA",
+      "carrier": "State Farm",
+      "policy": "HO-44-884219",
+      "claim": "SF-884219-GA",
+      "deductible": 2500,
+      "coverage": 350000,
+      "adjuster": "Dana Collins",
+      "adjusterPhone": "(404) 555-1100",
+      "adjusterEmail": "dana.collins@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Today, 9:42 AM"
+    },
+    {
+      "id": "CL-2402",
+      "name": "Daniel Brooks",
+      "phone": "(678) 555-0144",
+      "alternatePhone": "",
+      "email": "daniel.brooks@example.com",
+      "address": "1197 Arbor Creek Way, Marietta, GA",
+      "billingAddress": "1197 Arbor Creek Way, Marietta, GA",
+      "carrier": "Allstate",
+      "policy": "HO-72-392104",
+      "claim": "ALL-392104",
+      "deductible": 1000,
+      "coverage": 500000,
+      "adjuster": "Evan Shaw",
+      "adjusterPhone": "(404) 555-1101",
+      "adjusterEmail": "evan.shaw@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Today, 8:15 AM"
+    },
+    {
+      "id": "CL-2403",
+      "name": "Monica Hayes",
+      "phone": "(770) 555-0128",
+      "alternatePhone": "",
+      "email": "monica.hayes@example.com",
+      "address": "832 Ponce De Leon Pl, Decatur, GA",
+      "billingAddress": "832 Ponce De Leon Pl, Decatur, GA",
+      "carrier": "Liberty Mutual",
+      "policy": "HO-19-1047832",
+      "claim": "LM-1047832",
+      "deductible": 1000,
+      "coverage": 350000,
+      "adjuster": "Lauren Whitaker",
+      "adjusterPhone": "(404) 555-1102",
+      "adjusterEmail": "lauren.whitaker@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Yesterday, 4:22 PM"
+    },
+    {
+      "id": "CL-2404",
+      "name": "Robert Kim",
+      "phone": "(404) 555-0107",
+      "alternatePhone": "",
+      "email": "robert.kim@example.com",
+      "address": "2164 Lenox Rd NE, Atlanta, GA",
+      "billingAddress": "2164 Lenox Rd NE, Atlanta, GA",
+      "carrier": "USAA",
+      "policy": "USAA-729104-P",
+      "claim": "USAA-729104",
+      "deductible": 2500,
+      "coverage": 500000,
+      "adjuster": "Michael Grant",
+      "adjusterPhone": "(404) 555-1103",
+      "adjusterEmail": "michael.grant@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Jun 14, 2:10 PM"
+    },
+    {
+      "id": "CL-2405",
+      "name": "Patricia Owens",
+      "phone": "(678) 555-0166",
+      "alternatePhone": "",
+      "email": "patricia.owens@example.com",
+      "address": "3910 Ashford Dunwoody Rd, Atlanta, GA",
+      "billingAddress": "3910 Ashford Dunwoody Rd, Atlanta, GA",
+      "carrier": "Farmers",
+      "policy": "FARM-660421-P",
+      "claim": "FARM-660421",
+      "deductible": 1000,
+      "coverage": 350000,
+      "adjuster": "Kendra Lewis",
+      "adjusterPhone": "(404) 555-1104",
+      "adjusterEmail": "kendra.lewis@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Jun 14, 11:30 AM"
+    },
+    {
+      "id": "CL-2406",
+      "name": "James Wilson",
+      "phone": "(770) 555-0119",
+      "alternatePhone": "",
+      "email": "james.wilson@example.com",
+      "address": "764 Willow Bend Ct, Roswell, GA",
+      "billingAddress": "764 Willow Bend Ct, Roswell, GA",
+      "carrier": "Travelers",
+      "policy": "TRV-992814-P",
+      "claim": "TRV-992814",
+      "deductible": 1000,
+      "coverage": 500000,
+      "adjuster": "Anthony Price",
+      "adjusterPhone": "(404) 555-1105",
+      "adjusterEmail": "anthony.price@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Today, 10:03 AM"
+    },
+    {
+      "id": "CL-2407",
+      "name": "Linda Martinez",
+      "phone": "(404) 555-0199",
+      "alternatePhone": "",
+      "email": "linda.martinez@example.com",
+      "address": "255 Glen Iris Dr NE, Atlanta, GA",
+      "billingAddress": "255 Glen Iris Dr NE, Atlanta, GA",
+      "carrier": "Progressive",
+      "policy": "PROG-551209-P",
+      "claim": "PROG-551209",
+      "deductible": 2500,
+      "coverage": 350000,
+      "adjuster": "Rachel Scott",
+      "adjusterPhone": "(404) 555-1106",
+      "adjusterEmail": "rachel.scott@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Today, 7:48 AM"
+    },
+    {
+      "id": "CL-2408",
+      "name": "Kevin Patel",
+      "phone": "(678) 555-0173",
+      "alternatePhone": "",
+      "email": "kevin.patel@example.com",
+      "address": "1408 Dresden Dr, Brookhaven, GA",
+      "billingAddress": "1408 Dresden Dr, Brookhaven, GA",
+      "carrier": "Amica",
+      "policy": "AMF-718245-P",
+      "claim": "AMF-718245",
+      "deductible": 1000,
+      "coverage": 500000,
+      "adjuster": "Nina Brooks",
+      "adjusterPhone": "(404) 555-1107",
+      "adjusterEmail": "nina.brooks@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Jun 13, 3:18 PM"
+    },
+    {
+      "id": "CL-2409",
+      "name": "Angela Carter",
+      "phone": "(770) 555-0188",
+      "alternatePhone": "",
+      "email": "angela.carter@example.com",
+      "address": "6025 River Run Cir, Sandy Springs, GA",
+      "billingAddress": "6025 River Run Cir, Sandy Springs, GA",
+      "carrier": "State Farm",
+      "policy": "HO-44-881240",
+      "claim": "SF-881240-GA",
+      "deductible": 1000,
+      "coverage": 350000,
+      "adjuster": "Dana Collins",
+      "adjusterPhone": "(404) 555-1108",
+      "adjusterEmail": "dana.collins@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Jun 13, 12:05 PM"
+    },
+    {
+      "id": "CL-2410",
+      "name": "Thomas Reed",
+      "phone": "(404) 555-0151",
+      "alternatePhone": "",
+      "email": "thomas.reed@example.com",
+      "address": "1777 Howell Mill Rd, Atlanta, GA",
+      "billingAddress": "1777 Howell Mill Rd, Atlanta, GA",
+      "carrier": "Allstate",
+      "policy": "HO-72-390872",
+      "claim": "ALL-390872",
+      "deductible": 2500,
+      "coverage": 500000,
+      "adjuster": "Evan Shaw",
+      "adjusterPhone": "(404) 555-1109",
+      "adjusterEmail": "evan.shaw@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Jun 12, 5:40 PM"
+    },
+    {
+      "id": "CL-2411",
+      "name": "Nicole Evans",
+      "phone": "(678) 555-0135",
+      "alternatePhone": "",
+      "email": "nicole.evans@example.com",
+      "address": "981 Canton St, Alpharetta, GA",
+      "billingAddress": "981 Canton St, Alpharetta, GA",
+      "carrier": "USAA",
+      "policy": "USAA-727190-P",
+      "claim": "USAA-727190",
+      "deductible": 1000,
+      "coverage": 350000,
+      "adjuster": "Michael Grant",
+      "adjusterPhone": "(404) 555-1110",
+      "adjusterEmail": "michael.grant@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Jun 12, 1:28 PM"
+    },
+    {
+      "id": "CL-2412",
+      "name": "George Bennett",
+      "phone": "(770) 555-0160",
+      "alternatePhone": "",
+      "email": "george.bennett@example.com",
+      "address": "445 Cherokee Ave SE, Atlanta, GA",
+      "billingAddress": "445 Cherokee Ave SE, Atlanta, GA",
+      "carrier": "Liberty Mutual",
+      "policy": "HO-19-1042119",
+      "claim": "LM-1042119",
+      "deductible": 1000,
+      "coverage": 500000,
+      "adjuster": "Lauren Whitaker",
+      "adjusterPhone": "(404) 555-1111",
+      "adjusterEmail": "lauren.whitaker@claims.example.com",
+      "notes": "Primary claim details verified with carrier.",
+      "lastActivity": "Jun 11, 9:12 AM"
+    }
+  ],
+  "subcontractors": [
+    {
+      "id": "SUB-101",
+      "name": "Peak Roofing",
+      "trade": "Roofing & Exteriors",
+      "phone": "(770) 555-0221",
+      "email": "dispatch@peakroofing.example.com",
+      "status": "Active",
+      "contractTotal": 28200,
+      "jobIds": [
+        "GTR-1047",
+        "GTR-1042",
+        "GTR-1038"
+      ],
+      "tiers": [
+        {
+          "label": "Upfront",
+          "percent": 33.3,
+          "paid": true,
+          "date": "Jun 4, 2025",
+          "notes": "ACH deposit"
+        },
+        {
+          "label": "Progress",
+          "percent": 33.3,
+          "paid": true,
+          "date": "Jun 12, 2025",
+          "notes": "Dry-in completed"
+        },
+        {
+          "label": "Completion",
+          "percent": 33.4,
+          "paid": false,
+          "date": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "SUB-102",
+      "name": "Southeast Demo Co.",
+      "trade": "Demolition",
+      "phone": "(404) 555-0238",
+      "email": "ops@sedemo.example.com",
+      "status": "Active",
+      "contractTotal": 49300,
+      "jobIds": [
+        "GTR-1046",
+        "GTR-1041"
+      ],
+      "tiers": [
+        {
+          "label": "Upfront",
+          "percent": 33.3,
+          "paid": true,
+          "date": "Jun 9, 2025",
+          "notes": "Mobilization"
+        },
+        {
+          "label": "Progress",
+          "percent": 33.3,
+          "paid": false,
+          "date": "",
+          "notes": ""
+        },
+        {
+          "label": "Completion",
+          "percent": 33.4,
+          "paid": false,
+          "date": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "SUB-103",
+      "name": "EnviroSafe ATL",
+      "trade": "Mold Remediation",
+      "phone": "(678) 555-0204",
+      "email": "team@envirosafe.example.com",
+      "status": "Active",
+      "contractTotal": 19834,
+      "jobIds": [
+        "GTR-1044",
+        "GTR-1040"
+      ],
+      "tiers": [
+        {
+          "label": "Upfront",
+          "percent": 33.3,
+          "paid": true,
+          "date": "Jun 8, 2025",
+          "notes": "Containment setup"
+        },
+        {
+          "label": "Progress",
+          "percent": 33.3,
+          "paid": true,
+          "date": "Jun 13, 2025",
+          "notes": "Clearance pending"
+        },
+        {
+          "label": "Completion",
+          "percent": 33.4,
+          "paid": false,
+          "date": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "SUB-104",
+      "name": "BlueLine Plumbing",
+      "trade": "Plumbing",
+      "phone": "(404) 555-0266",
+      "email": "service@blueline.example.com",
+      "status": "Active",
+      "contractTotal": 18000,
+      "jobIds": [
+        "GTR-1043",
+        "GTR-1037"
+      ],
+      "tiers": [
+        {
+          "label": "Upfront",
+          "percent": 33.3,
+          "paid": true,
+          "date": "Jun 3, 2025",
+          "notes": "Materials"
+        },
+        {
+          "label": "Progress",
+          "percent": 33.3,
+          "paid": false,
+          "date": "",
+          "notes": ""
+        },
+        {
+          "label": "Completion",
+          "percent": 33.4,
+          "paid": false,
+          "date": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "SUB-105",
+      "name": "Ace Flooring",
+      "trade": "Flooring",
+      "phone": "(770) 555-0281",
+      "email": "projects@aceflooring.example.com",
+      "status": "Active",
+      "contractTotal": 18600,
+      "jobIds": [
+        "GTR-1045",
+        "GTR-1039"
+      ],
+      "tiers": [
+        {
+          "label": "Upfront",
+          "percent": 33.3,
+          "paid": true,
+          "date": "Jun 5, 2025",
+          "notes": "Material order"
+        },
+        {
+          "label": "Progress",
+          "percent": 33.3,
+          "paid": false,
+          "date": "",
+          "notes": ""
+        },
+        {
+          "label": "Completion",
+          "percent": 33.4,
+          "paid": false,
+          "date": "",
+          "notes": ""
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "GTR-1048",
+      "client": "Sarah Mitchell",
+      "phone": "(404) 555-0182",
+      "address": "4821 Brookhaven Dr, Atlanta, GA",
+      "claim": "SF-884219-GA",
+      "carrier": "State Farm",
+      "type": "Water",
+      "priority": "Urgent",
+      "stage": "Lead / Intake",
+      "estimate": 18450,
+      "paid": 0,
+      "subcontractor": "Unassigned",
+      "subStatus": "Not assigned",
+      "subOutstanding": 0,
+      "days": 1,
+      "scheduled": "Jun 18, 2025",
+      "manager": "Marcus Reed",
+      "technicians": "Unassigned",
+      "description": "Emergency water extraction after second-floor supply line failure.",
+      "updated": "Today, 9:42 AM"
+    },
+    {
+      "id": "GTR-1047",
+      "client": "Daniel Brooks",
+      "phone": "(678) 555-0144",
+      "address": "1197 Arbor Creek Way, Marietta, GA",
+      "claim": "ALL-392104",
+      "carrier": "Allstate",
+      "type": "Storm",
+      "priority": "High",
+      "stage": "Inspection Scheduled",
+      "estimate": 12800,
+      "paid": 0,
+      "subcontractor": "Peak Roofing",
+      "subStatus": "Scope pending",
+      "subOutstanding": 0,
+      "days": 2,
+      "scheduled": "Jun 17, 2025",
+      "manager": "Elena Torres",
+      "technicians": "J. Foster",
+      "description": "Roof and interior water damage from severe wind event.",
+      "updated": "Today, 8:15 AM"
+    },
+    {
+      "id": "GTR-1046",
+      "client": "Monica Hayes",
+      "phone": "(770) 555-0128",
+      "address": "832 Ponce De Leon Pl, Decatur, GA",
+      "claim": "LM-1047832",
+      "carrier": "Liberty Mutual",
+      "type": "Fire",
+      "priority": "High",
+      "stage": "Estimate Sent",
+      "estimate": 76400,
+      "paid": 0,
+      "subcontractor": "Southeast Demo Co.",
+      "subStatus": "Proposal received",
+      "subOutstanding": 22500,
+      "days": 3,
+      "scheduled": "Jun 20, 2025",
+      "manager": "Marcus Reed",
+      "technicians": "D. Cole, A. Grant",
+      "description": "Kitchen fire with smoke migration throughout first floor.",
+      "updated": "Yesterday, 4:22 PM"
+    },
+    {
+      "id": "GTR-1045",
+      "client": "Robert Kim",
+      "phone": "(404) 555-0107",
+      "address": "2164 Lenox Rd NE, Atlanta, GA",
+      "claim": "USAA-729104",
+      "carrier": "USAA",
+      "type": "Water",
+      "priority": "Normal",
+      "stage": "Insurance Approval Pending",
+      "estimate": 32900,
+      "paid": 5000,
+      "subcontractor": "Ace Flooring",
+      "subStatus": "Deposit due",
+      "subOutstanding": 12400,
+      "days": 8,
+      "scheduled": "Jun 23, 2025",
+      "manager": "Elena Torres",
+      "technicians": "J. Foster, K. Price",
+      "description": "Hardwood and drywall replacement after dishwasher leak.",
+      "updated": "Jun 14, 2:10 PM"
+    },
+    {
+      "id": "GTR-1044",
+      "client": "Patricia Owens",
+      "phone": "(678) 555-0166",
+      "address": "3910 Ashford Dunwoody Rd, Atlanta, GA",
+      "claim": "FARM-660421",
+      "carrier": "Farmers",
+      "type": "Mold",
+      "priority": "Normal",
+      "stage": "Work Scheduled",
+      "estimate": 14850,
+      "paid": 3500,
+      "subcontractor": "EnviroSafe ATL",
+      "subStatus": "Tier 1 paid",
+      "subOutstanding": 6633,
+      "days": 4,
+      "scheduled": "Jun 19, 2025",
+      "manager": "Marcus Reed",
+      "technicians": "A. Grant",
+      "description": "Contained remediation in basement utility and storage areas.",
+      "updated": "Jun 14, 11:30 AM"
+    },
+    {
+      "id": "GTR-1043",
+      "client": "James Wilson",
+      "phone": "(770) 555-0119",
+      "address": "764 Willow Bend Ct, Roswell, GA",
+      "claim": "TRV-992814",
+      "carrier": "Travelers",
+      "type": "Water",
+      "priority": "High",
+      "stage": "In Progress",
+      "estimate": 42750,
+      "paid": 10000,
+      "subcontractor": "BlueLine Plumbing",
+      "subStatus": "Tier 1 paid",
+      "subOutstanding": 12000,
+      "days": 6,
+      "scheduled": "Jun 16, 2025",
+      "manager": "Elena Torres",
+      "technicians": "D. Cole, K. Price",
+      "description": "Main line break; mitigation complete and reconstruction underway.",
+      "updated": "Today, 10:03 AM"
+    },
+    {
+      "id": "GTR-1042",
+      "client": "Linda Martinez",
+      "phone": "(404) 555-0199",
+      "address": "255 Glen Iris Dr NE, Atlanta, GA",
+      "claim": "PROG-551209",
+      "carrier": "Progressive",
+      "type": "Storm",
+      "priority": "Normal",
+      "stage": "In Progress",
+      "estimate": 28600,
+      "paid": 8000,
+      "subcontractor": "Peak Roofing",
+      "subStatus": "Tier 2 due",
+      "subOutstanding": 9400,
+      "days": 9,
+      "scheduled": "Jun 15, 2025",
+      "manager": "Marcus Reed",
+      "technicians": "J. Foster, A. Grant",
+      "description": "Tree impact repair and water-damaged ceiling replacement.",
+      "updated": "Today, 7:48 AM"
+    },
+    {
+      "id": "GTR-1041",
+      "client": "Kevin Patel",
+      "phone": "(678) 555-0173",
+      "address": "1408 Dresden Dr, Brookhaven, GA",
+      "claim": "AMF-718245",
+      "carrier": "Amica",
+      "type": "Fire",
+      "priority": "High",
+      "stage": "Sub-Contractor Assigned",
+      "estimate": 93400,
+      "paid": 15000,
+      "subcontractor": "Southeast Demo Co.",
+      "subStatus": "Tier 1 paid",
+      "subOutstanding": 26800,
+      "days": 5,
+      "scheduled": "Jun 21, 2025",
+      "manager": "Elena Torres",
+      "technicians": "D. Cole, K. Price",
+      "description": "Garage fire reconstruction with smoke cleaning and electrical scope.",
+      "updated": "Jun 13, 3:18 PM"
+    },
+    {
+      "id": "GTR-1040",
+      "client": "Angela Carter",
+      "phone": "(770) 555-0188",
+      "address": "6025 River Run Cir, Sandy Springs, GA",
+      "claim": "SF-881240-GA",
+      "carrier": "State Farm",
+      "type": "Mold",
+      "priority": "Low",
+      "stage": "Sub-Contractor Assigned",
+      "estimate": 9700,
+      "paid": 3200,
+      "subcontractor": "EnviroSafe ATL",
+      "subStatus": "Tier 2 paid",
+      "subOutstanding": 3201,
+      "days": 7,
+      "scheduled": "Jun 22, 2025",
+      "manager": "Marcus Reed",
+      "technicians": "A. Grant",
+      "description": "Attic remediation and insulation replacement.",
+      "updated": "Jun 13, 12:05 PM"
+    },
+    {
+      "id": "GTR-1039",
+      "client": "Thomas Reed",
+      "phone": "(404) 555-0151",
+      "address": "1777 Howell Mill Rd, Atlanta, GA",
+      "claim": "ALL-390872",
+      "carrier": "Allstate",
+      "type": "Water",
+      "priority": "Normal",
+      "stage": "Invoiced",
+      "estimate": 21550,
+      "paid": 10550,
+      "subcontractor": "Ace Flooring",
+      "subStatus": "Paid in full",
+      "subOutstanding": 0,
+      "days": 4,
+      "scheduled": "Jun 10, 2025",
+      "manager": "Elena Torres",
+      "technicians": "J. Foster",
+      "description": "Condo bathroom leak restoration and finish repairs.",
+      "updated": "Jun 12, 5:40 PM"
+    },
+    {
+      "id": "GTR-1038",
+      "client": "Nicole Evans",
+      "phone": "(678) 555-0135",
+      "address": "981 Canton St, Alpharetta, GA",
+      "claim": "USAA-727190",
+      "carrier": "USAA",
+      "type": "Storm",
+      "priority": "Normal",
+      "stage": "Invoiced",
+      "estimate": 38200,
+      "paid": 30000,
+      "subcontractor": "Peak Roofing",
+      "subStatus": "Paid in full",
+      "subOutstanding": 0,
+      "days": 3,
+      "scheduled": "Jun 8, 2025",
+      "manager": "Marcus Reed",
+      "technicians": "D. Cole, K. Price",
+      "description": "Roof replacement and interior paint following hail damage.",
+      "updated": "Jun 12, 1:28 PM"
+    },
+    {
+      "id": "GTR-1037",
+      "client": "George Bennett",
+      "phone": "(770) 555-0160",
+      "address": "445 Cherokee Ave SE, Atlanta, GA",
+      "claim": "LM-1042119",
+      "carrier": "Liberty Mutual",
+      "type": "Water",
+      "priority": "Low",
+      "stage": "Completed / Paid",
+      "estimate": 16750,
+      "paid": 16750,
+      "subcontractor": "BlueLine Plumbing",
+      "subStatus": "Paid in full",
+      "subOutstanding": 0,
+      "days": 2,
+      "scheduled": "Jun 3, 2025",
+      "manager": "Elena Torres",
+      "technicians": "J. Foster, A. Grant",
+      "description": "Laundry room supply line restoration and flooring repair.",
+      "updated": "Jun 11, 9:12 AM"
+    }
+  ],
+  "estimates": [
+    {
+      "id": "EST-25-184",
+      "jobId": "GTR-1048",
+      "client": "Sarah Mitchell",
+      "date": "Jun 15, 2025",
+      "scope": "Emergency water extraction after second-floor supply line failure.",
+      "amount": 18450,
+      "paid": 0,
+      "recipient": "Sarah Mitchell",
+      "status": "Draft",
+      "updated": "Today, 9:42 AM"
+    },
+    {
+      "id": "EST-25-185",
+      "jobId": "GTR-1047",
+      "client": "Daniel Brooks",
+      "date": "Jun 14, 2025",
+      "scope": "Roof and interior water damage from severe wind event.",
+      "amount": 12800,
+      "paid": 0,
+      "recipient": "Evan Shaw",
+      "status": "Sent to Client/Insurance",
+      "updated": "Today, 8:15 AM"
+    },
+    {
+      "id": "EST-25-186",
+      "jobId": "GTR-1046",
+      "client": "Monica Hayes",
+      "date": "Jun 13, 2025",
+      "scope": "Kitchen fire with smoke migration throughout first floor.",
+      "amount": 76400,
+      "paid": 0,
+      "recipient": "Monica Hayes",
+      "status": "Pending Payment",
+      "updated": "Yesterday, 4:22 PM"
+    },
+    {
+      "id": "EST-25-187",
+      "jobId": "GTR-1045",
+      "client": "Robert Kim",
+      "date": "Jun 12, 2025",
+      "scope": "Hardwood and drywall replacement after dishwasher leak.",
+      "amount": 32900,
+      "paid": 5000,
+      "recipient": "Michael Grant",
+      "status": "Partially Paid",
+      "updated": "Jun 14, 2:10 PM"
+    },
+    {
+      "id": "EST-25-188",
+      "jobId": "GTR-1044",
+      "client": "Patricia Owens",
+      "date": "Jun 11, 2025",
+      "scope": "Contained remediation in basement utility and storage areas.",
+      "amount": 14850,
+      "paid": 3500,
+      "recipient": "Patricia Owens",
+      "status": "Pending Payment",
+      "updated": "Jun 14, 11:30 AM"
+    },
+    {
+      "id": "EST-25-189",
+      "jobId": "GTR-1043",
+      "client": "James Wilson",
+      "date": "Jun 10, 2025",
+      "scope": "Main line break; mitigation complete and reconstruction underway.",
+      "amount": 42750,
+      "paid": 10000,
+      "recipient": "Anthony Price",
+      "status": "Partially Paid",
+      "updated": "Today, 10:03 AM"
+    },
+    {
+      "id": "EST-25-190",
+      "jobId": "GTR-1042",
+      "client": "Linda Martinez",
+      "date": "Jun 9, 2025",
+      "scope": "Tree impact repair and water-damaged ceiling replacement.",
+      "amount": 28600,
+      "paid": 8000,
+      "recipient": "Linda Martinez",
+      "status": "Partially Paid",
+      "updated": "Today, 7:48 AM"
+    },
+    {
+      "id": "EST-25-191",
+      "jobId": "GTR-1041",
+      "client": "Kevin Patel",
+      "date": "Jun 8, 2025",
+      "scope": "Garage fire reconstruction with smoke cleaning and electrical scope.",
+      "amount": 93400,
+      "paid": 15000,
+      "recipient": "Nina Brooks",
+      "status": "Sent to Client/Insurance",
+      "updated": "Jun 13, 3:18 PM"
+    },
+    {
+      "id": "EST-25-192",
+      "jobId": "GTR-1040",
+      "client": "Angela Carter",
+      "date": "Jun 7, 2025",
+      "scope": "Attic remediation and insulation replacement.",
+      "amount": 9700,
+      "paid": 3200,
+      "recipient": "Angela Carter",
+      "status": "Partially Paid",
+      "updated": "Jun 13, 12:05 PM"
+    },
+    {
+      "id": "EST-25-193",
+      "jobId": "GTR-1039",
+      "client": "Thomas Reed",
+      "date": "Jun 6, 2025",
+      "scope": "Condo bathroom leak restoration and finish repairs.",
+      "amount": 21550,
+      "paid": 10550,
+      "recipient": "Evan Shaw",
+      "status": "Pending Payment",
+      "updated": "Jun 12, 5:40 PM"
+    },
+    {
+      "id": "EST-25-194",
+      "jobId": "GTR-1038",
+      "client": "Nicole Evans",
+      "date": "Jun 5, 2025",
+      "scope": "Roof replacement and interior paint following hail damage.",
+      "amount": 38200,
+      "paid": 30000,
+      "recipient": "Nicole Evans",
+      "status": "Partially Paid",
+      "updated": "Jun 12, 1:28 PM"
+    },
+    {
+      "id": "EST-25-195",
+      "jobId": "GTR-1037",
+      "client": "George Bennett",
+      "date": "Jun 4, 2025",
+      "scope": "Laundry room supply line restoration and flooring repair.",
+      "amount": 16750,
+      "paid": 16750,
+      "recipient": "Lauren Whitaker",
+      "status": "Paid in Full",
+      "updated": "Jun 11, 9:12 AM"
+    }
+  ],
+  "photos": [
+    {
+      "id": "PH-201",
+      "jobId": "GTR-1048",
+      "client": "Sarah Mitchell",
+      "category": "Initial Damage / Pre-Mitigation",
+      "url": "https://images.unsplash.com/photo-1444419988131-046ed4e5ffd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "caption": "Water-damaged flooring at hallway transition.",
+      "uploaded": "Today, 8:42 AM",
+      "author": "J. Foster"
+    },
+    {
+      "id": "PH-202",
+      "jobId": "GTR-1046",
+      "client": "Monica Hayes",
+      "category": "Initial Damage / Pre-Mitigation",
+      "url": "https://images.unsplash.com/photo-1677910819022-5f6945fa2200?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "caption": "Kitchen area before selective demolition.",
+      "uploaded": "Jun 15, 4:18 PM",
+      "author": "D. Cole"
+    },
+    {
+      "id": "PH-203",
+      "jobId": "GTR-1043",
+      "client": "James Wilson",
+      "category": "Work-in-Progress / Equipment Placement",
+      "url": "https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "caption": "Drywall removal and framing inspection.",
+      "uploaded": "Jun 15, 2:06 PM",
+      "author": "K. Price"
+    },
+    {
+      "id": "PH-204",
+      "jobId": "GTR-1044",
+      "client": "Patricia Owens",
+      "category": "Work-in-Progress / Equipment Placement",
+      "url": "https://images.unsplash.com/photo-1618832515490-e181c4794a45?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "caption": "Containment and work area protection installed.",
+      "uploaded": "Jun 14, 11:22 AM",
+      "author": "A. Grant"
+    },
+    {
+      "id": "PH-205",
+      "jobId": "GTR-1042",
+      "client": "Linda Martinez",
+      "category": "Work-in-Progress / Equipment Placement",
+      "url": "https://images.unsplash.com/photo-1718816281270-ed6ef8357859?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "caption": "Interior reconstruction in progress.",
+      "uploaded": "Jun 14, 9:05 AM",
+      "author": "J. Foster"
+    },
+    {
+      "id": "PH-206",
+      "jobId": "GTR-1039",
+      "client": "Thomas Reed",
+      "category": "Post-Restoration / Final Completion",
+      "url": "https://images.unsplash.com/photo-1656733911001-16912b79d2bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "caption": "Completed flooring and trim restoration.",
+      "uploaded": "Jun 12, 5:40 PM",
+      "author": "Elena Torres"
+    },
+    {
+      "id": "PH-207",
+      "jobId": "GTR-1038",
+      "client": "Nicole Evans",
+      "category": "Post-Restoration / Final Completion",
+      "url": "https://images.unsplash.com/photo-1652549884754-86bb2de48c69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "caption": "Final restored room after clearance.",
+      "uploaded": "Jun 12, 1:28 PM",
+      "author": "Marcus Reed"
+    },
+    {
+      "id": "PH-208",
+      "jobId": "GTR-1045",
+      "client": "Robert Kim",
+      "category": "Initial Damage / Pre-Mitigation",
+      "url": "https://images.unsplash.com/photo-1543525324-26e03b510586?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+      "caption": "Cabinet and finish damage documented.",
+      "uploaded": "Jun 11, 3:16 PM",
+      "author": "K. Price"
+    }
+  ],
+  "documentTemplates": [
+    {
+      "name": "Authorization of Work",
+      "fields": 3,
+      "updated": "Jun 12, 2025"
+    },
+    {
+      "name": "Service Agreement",
+      "fields": 4,
+      "updated": "Jun 10, 2025"
+    },
+    {
+      "name": "Direction to Pay",
+      "fields": 3,
+      "updated": "Jun 8, 2025"
+    },
+    {
+      "name": "Completion Certificate",
+      "fields": 2,
+      "updated": "Jun 4, 2025"
+    }
+  ],
+  "templateContent": {
+    "Authorization of Work": "I, {{Client_Name}}, authorize Golden Touch Restoration Specialist to perform restoration services at {{Property_Address}} in connection with claim {{Claim_Number}}.",
+    "Service Agreement": "This Service Agreement is between Golden Touch Restoration Specialist and {{Client_Name}} for work at {{Property_Address}}. The current estimate is {{Estimate_Total}}.",
+    "Direction to Pay": "{{Client_Name}} directs the insurance carrier to issue applicable claim payments for claim {{Claim_Number}} to Golden Touch Restoration Specialist.",
+    "Completion Certificate": "{{Client_Name}} acknowledges that the agreed restoration services at {{Property_Address}} have been completed to the documented scope."
+  },
+  "documents": [
+    {
+      "id": "DOC-310",
+      "name": "Authorization of Work — Sarah Mitchell",
+      "client": "Sarah Mitchell",
+      "jobId": "GTR-1048",
+      "template": "Authorization of Work",
+      "created": "Jun 16, 2025",
+      "sent": "Jun 16, 2025",
+      "recipient": "sarah.mitchell@example.com",
+      "status": "Viewed",
+      "content": "I, Sarah Mitchell, authorize Golden Touch Restoration Specialist to perform restoration services at 4821 Brookhaven Dr, Atlanta, GA in connection with claim SF-884219-GA.",
+      "updated": "Today, 10:14 AM"
+    },
+    {
+      "id": "DOC-309",
+      "name": "Service Agreement — Monica Hayes",
+      "client": "Monica Hayes",
+      "jobId": "GTR-1046",
+      "template": "Service Agreement",
+      "created": "Jun 15, 2025",
+      "sent": "Jun 15, 2025",
+      "recipient": "monica.hayes@example.com",
+      "status": "Sent",
+      "content": "This Service Agreement is between Golden Touch Restoration Specialist and Monica Hayes for work at 832 Ponce De Leon Pl, Decatur, GA. The current estimate is $76,400.",
+      "updated": "Yesterday, 4:22 PM"
+    },
+    {
+      "id": "DOC-308",
+      "name": "Direction to Pay — Robert Kim",
+      "client": "Robert Kim",
+      "jobId": "GTR-1045",
+      "template": "Direction to Pay",
+      "created": "Jun 14, 2025",
+      "sent": "Jun 14, 2025",
+      "recipient": "robert.kim@example.com",
+      "status": "Signed & Completed",
+      "content": "Robert Kim directs the insurance carrier to issue applicable claim payments for claim USAA-729104 to Golden Touch Restoration Specialist.",
+      "updated": "Jun 15, 9:03 AM"
+    },
+    {
+      "id": "DOC-307",
+      "name": "Completion Certificate — George Bennett",
+      "client": "George Bennett",
+      "jobId": "GTR-1037",
+      "template": "Completion Certificate",
+      "created": "Jun 11, 2025",
+      "sent": "Jun 11, 2025",
+      "recipient": "george.bennett@example.com",
+      "status": "Signed",
+      "content": "George Bennett acknowledges that the agreed restoration services at 445 Cherokee Ave SE, Atlanta, GA have been completed to the documented scope.",
+      "updated": "Jun 11, 4:44 PM"
+    },
+    {
+      "id": "DOC-306",
+      "name": "Service Agreement — James Wilson",
+      "client": "James Wilson",
+      "jobId": "GTR-1043",
+      "template": "Service Agreement",
+      "created": "Jun 10, 2025",
+      "sent": "",
+      "recipient": "james.wilson@example.com",
+      "status": "Draft",
+      "content": "This Service Agreement is between Golden Touch Restoration Specialist and James Wilson for work at 764 Willow Bend Ct, Roswell, GA. The current estimate is $42,750.",
+      "updated": "Jun 10, 2:20 PM"
+    }
+  ],
+  "events": [
+    {
+      "id": "EV-401",
+      "title": "Initial loss inspection",
+      "jobId": "GTR-1047",
+      "client": "Daniel Brooks",
+      "address": "1197 Arbor Creek Way, Marietta, GA",
+      "scope": "Inspect roof and interior storm damage.",
+      "date": 17,
+      "start": "9:00 AM",
+      "end": "10:30 AM",
+      "manager": "Elena Torres",
+      "technicians": "J. Foster",
+      "subcontractors": "Peak Roofing",
+      "adjuster": "Evan Shaw",
+      "notes": "Meet adjuster at property.",
+      "type": "Inspection",
+      "notification": "Simulated sent"
+    },
+    {
+      "id": "EV-402",
+      "title": "Emergency water mitigation",
+      "jobId": "GTR-1048",
+      "client": "Sarah Mitchell",
+      "address": "4821 Brookhaven Dr, Atlanta, GA",
+      "scope": "Extraction, moisture mapping, and equipment placement.",
+      "date": 18,
+      "start": "8:00 AM",
+      "end": "1:00 PM",
+      "manager": "Marcus Reed",
+      "technicians": "D. Cole, K. Price",
+      "subcontractors": "Unassigned",
+      "adjuster": "Dana Collins",
+      "notes": "Call client 30 minutes before arrival.",
+      "type": "Restoration",
+      "notification": "Simulated sent"
+    },
+    {
+      "id": "EV-403",
+      "title": "Mold containment setup",
+      "jobId": "GTR-1044",
+      "client": "Patricia Owens",
+      "address": "3910 Ashford Dunwoody Rd, Atlanta, GA",
+      "scope": "Set containment and begin controlled remediation.",
+      "date": 19,
+      "start": "8:30 AM",
+      "end": "4:00 PM",
+      "manager": "Marcus Reed",
+      "technicians": "A. Grant",
+      "subcontractors": "EnviroSafe ATL",
+      "adjuster": "Kendra Lewis",
+      "notes": "Clear storage items with owner.",
+      "type": "Restoration",
+      "notification": "Simulated sent"
+    },
+    {
+      "id": "EV-404",
+      "title": "Fire scope walkthrough",
+      "jobId": "GTR-1046",
+      "client": "Monica Hayes",
+      "address": "832 Ponce De Leon Pl, Decatur, GA",
+      "scope": "Review approved scope and demolition plan.",
+      "date": 20,
+      "start": "11:00 AM",
+      "end": "12:30 PM",
+      "manager": "Marcus Reed",
+      "technicians": "D. Cole, A. Grant",
+      "subcontractors": "Southeast Demo Co.",
+      "adjuster": "Lauren Whitaker",
+      "notes": "Bring latest estimate revision.",
+      "type": "Follow-up",
+      "notification": "Not sent"
+    },
+    {
+      "id": "EV-405",
+      "title": "Garage reconstruction start",
+      "jobId": "GTR-1041",
+      "client": "Kevin Patel",
+      "address": "1408 Dresden Dr, Brookhaven, GA",
+      "scope": "Begin framing and electrical rough-in.",
+      "date": 21,
+      "start": "7:30 AM",
+      "end": "4:30 PM",
+      "manager": "Elena Torres",
+      "technicians": "D. Cole, K. Price",
+      "subcontractors": "Southeast Demo Co.",
+      "adjuster": "Nina Brooks",
+      "notes": "Materials delivered Friday.",
+      "type": "Restoration",
+      "notification": "Simulated sent"
+    }
+  ],
+  "resources": [
+    {
+      "jobId": "GTR-1048",
+      "equipment": [
+        {
+          "id": "EQ-1",
+          "name": "Dehumidifier (LGR)",
+          "quantity": 2,
+          "daysUsed": 4,
+          "dailyCost": 80
+        },
+        {
+          "id": "EQ-2",
+          "name": "Air mover",
+          "quantity": 6,
+          "daysUsed": 4,
+          "dailyCost": 15
+        },
+        {
+          "id": "EQ-3",
+          "name": "Air scrubber",
+          "quantity": 1,
+          "daysUsed": 4,
+          "dailyCost": 65
+        }
+      ],
+      "materials": [
+        {
+          "id": "MT-1",
+          "category": "Rebuild",
+          "subCategory": "Baseboard",
+          "quantity": 48,
+          "unit": "ft",
+          "unitCost": 6.5
+        },
+        {
+          "id": "MT-2",
+          "category": "Rebuild",
+          "subCategory": "Drywall sheet",
+          "quantity": 12,
+          "unit": "sheets",
+          "unitCost": 41.5
+        },
+        {
+          "id": "MT-3",
+          "category": "Mitigation",
+          "subCategory": "Tape",
+          "quantity": 6,
+          "unit": "rolls",
+          "unitCost": 8
+        },
+        {
+          "id": "MT-4",
+          "category": "Mitigation",
+          "subCategory": "Antimicrobial",
+          "quantity": 3,
+          "unit": "gal",
+          "unitCost": 150.6666666667
+        }
+      ],
+      "vehicles": [
+        {
+          "id": "VH-1",
+          "name": "Ford Transit #2",
+          "daysUsed": 4,
+          "dailyCost": 75
+        },
+        {
+          "id": "VH-2",
+          "name": "Trailer T-1"
+        }
+      ],
+      "receipts": [
+        {
+          "id": "RC-0412",
+          "fileName": "HD-0412.jpg",
+          "store": "Home Depot",
+          "date": "Jun 16, 2025",
+          "status": "Saved",
+          "fileType": "image/jpeg",
+          "lines": [
+            {
+              "id": "RL-1",
+              "item": "2×4 lumber, 8 ft",
+              "store": "Home Depot",
+              "quantity": 20,
+              "unitPrice": 4.85,
+              "paidAmount": 97,
+              "pendingAmount": 0
+            },
+            {
+              "id": "RL-2",
+              "item": "Drywall screws, 5 lb",
+              "store": "Home Depot",
+              "quantity": 2,
+              "unitPrice": 24.6,
+              "paidAmount": 49.2,
+              "pendingAmount": 0
+            }
+          ]
+        },
+        {
+          "id": "RC-0413",
+          "fileName": "LOW-0413.jpg",
+          "store": "Lowe's",
+          "date": "Jun 16, 2025",
+          "status": "Saved",
+          "fileType": "image/jpeg",
+          "lines": [
+            {
+              "id": "RL-3",
+              "item": "Joint compound",
+              "store": "Lowe's",
+              "quantity": 4,
+              "unitPrice": 18.75,
+              "paidAmount": 75,
+              "pendingAmount": 0
+            },
+            {
+              "id": "RL-4",
+              "item": "Contractor trash bags",
+              "store": "Lowe's",
+              "quantity": 6,
+              "unitPrice": 52,
+              "paidAmount": 312,
+              "pendingAmount": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "jobId": "GTR-1043",
+      "equipment": [
+        {
+          "id": "EQ-4",
+          "name": "Dehumidifier (LGR)",
+          "quantity": 3,
+          "daysUsed": 6,
+          "dailyCost": 80
+        },
+        {
+          "id": "EQ-5",
+          "name": "Air mover",
+          "quantity": 8,
+          "daysUsed": 6,
+          "dailyCost": 15
+        }
+      ],
+      "materials": [
+        {
+          "id": "MT-5",
+          "category": "Rebuild",
+          "subCategory": "Drywall sheet",
+          "quantity": 18,
+          "unit": "sheets",
+          "unitCost": 41.5
+        },
+        {
+          "id": "MT-6",
+          "category": "Mitigation",
+          "subCategory": "Poly sheeting",
+          "quantity": 2,
+          "unit": "rolls",
+          "unitCost": 69
+        }
+      ],
+      "vehicles": [
+        {
+          "id": "VH-3",
+          "name": "Ford Transit #1"
+        }
+      ],
+      "receipts": []
+    }
+  ],
+  "customFields": [
+    {
+      "id": "cf-loss-date",
+      "label": "Date of Loss",
+      "type": "Date",
+      "required": true,
+      "recordType": "Job"
+    },
+    {
+      "id": "cf-source",
+      "label": "Referral Source",
+      "type": "Dropdown",
+      "required": false,
+      "recordType": "Job"
+    },
+    {
+      "id": "cf-cat",
+      "label": "Damage Category",
+      "type": "Text",
+      "required": false,
+      "recordType": "Job"
+    }
+  ],
+  "subcontractorReceipts": [
+    {
+      "id": "RC-1001",
+      "subcontractorId": "SUB-101",
+      "fileName": "ABC-Supply-2025-03-04.jpg",
+      "store": "ABC Supply",
+      "purchaseDate": "2025-03-04",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1002",
+      "subcontractorId": "SUB-101",
+      "fileName": "Home-Depot-2025-03-11.jpg",
+      "store": "Home Depot",
+      "purchaseDate": "2025-03-11",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1003",
+      "subcontractorId": "SUB-101",
+      "fileName": "QuikTrip-2025-03-26.jpg",
+      "store": "QuikTrip",
+      "purchaseDate": "2025-03-26",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1004",
+      "subcontractorId": "SUB-101",
+      "fileName": "Lowe-s-2025-04-02.jpg",
+      "store": "Lowe's",
+      "purchaseDate": "2025-04-02",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1005",
+      "subcontractorId": "SUB-101",
+      "fileName": "ABC-Supply-2025-04-09.jpg",
+      "store": "ABC Supply",
+      "purchaseDate": "2025-04-09",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1006",
+      "subcontractorId": "SUB-101",
+      "fileName": "Home-Depot-2025-04-22.jpg",
+      "store": "Home Depot",
+      "purchaseDate": "2025-04-22",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1007",
+      "subcontractorId": "SUB-101",
+      "fileName": "Beacon-Roofing-Supply-2025-05-06.jpg",
+      "store": "Beacon Roofing Supply",
+      "purchaseDate": "2025-05-06",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1008",
+      "subcontractorId": "SUB-101",
+      "fileName": "QuikTrip-2025-05-14.jpg",
+      "store": "QuikTrip",
+      "purchaseDate": "2025-05-14",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1009",
+      "subcontractorId": "SUB-101",
+      "fileName": "Lowe-s-2025-05-20.jpg",
+      "store": "Lowe's",
+      "purchaseDate": "2025-05-20",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1010",
+      "subcontractorId": "SUB-101",
+      "fileName": "ABC-Supply-2025-06-03.jpg",
+      "store": "ABC Supply",
+      "purchaseDate": "2025-06-03",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1011",
+      "subcontractorId": "SUB-101",
+      "fileName": "Home-Depot-2025-06-10.jpg",
+      "store": "Home Depot",
+      "purchaseDate": "2025-06-10",
+      "status": "Read"
+    },
+    {
+      "id": "RC-1012",
+      "subcontractorId": "SUB-101",
+      "fileName": "QuikTrip-2025-06-13.jpg",
+      "store": "QuikTrip",
+      "purchaseDate": "2025-06-13",
+      "status": "Read"
+    },
+    {
+      "id": "RC-2001",
+      "subcontractorId": "SUB-102",
+      "fileName": "Home-Depot-2025-04-15.jpg",
+      "store": "Home Depot",
+      "purchaseDate": "2025-04-15",
+      "status": "Read"
+    },
+    {
+      "id": "RC-2002",
+      "subcontractorId": "SUB-102",
+      "fileName": "Waste-Management-2025-05-28.jpg",
+      "store": "Waste Management",
+      "purchaseDate": "2025-05-28",
+      "status": "Read"
+    },
+    {
+      "id": "RC-2003",
+      "subcontractorId": "SUB-102",
+      "fileName": "Lowe-s-2025-06-09.jpg",
+      "store": "Lowe's",
+      "purchaseDate": "2025-06-09",
+      "status": "Read"
+    },
+    {
+      "id": "RC-3001",
+      "subcontractorId": "SUB-103",
+      "fileName": "Grainger-2025-04-08.jpg",
+      "store": "Grainger",
+      "purchaseDate": "2025-04-08",
+      "status": "Read"
+    },
+    {
+      "id": "RC-3002",
+      "subcontractorId": "SUB-103",
+      "fileName": "Sherwin-Williams-2025-05-30.jpg",
+      "store": "Sherwin-Williams",
+      "purchaseDate": "2025-05-30",
+      "status": "Read"
+    },
+    {
+      "id": "RC-3003",
+      "subcontractorId": "SUB-103",
+      "fileName": "Grainger-2025-06-11.jpg",
+      "store": "Grainger",
+      "purchaseDate": "2025-06-11",
+      "status": "Read"
+    },
+    {
+      "id": "RC-4001",
+      "subcontractorId": "SUB-104",
+      "fileName": "Ferguson-2025-03-19.jpg",
+      "store": "Ferguson",
+      "purchaseDate": "2025-03-19",
+      "status": "Read"
+    },
+    {
+      "id": "RC-4002",
+      "subcontractorId": "SUB-104",
+      "fileName": "Home-Depot-2025-06-05.jpg",
+      "store": "Home Depot",
+      "purchaseDate": "2025-06-05",
+      "status": "Read"
+    },
+    {
+      "id": "RC-5001",
+      "subcontractorId": "SUB-105",
+      "fileName": "Floor-Decor-2025-05-02.jpg",
+      "store": "Floor & Decor",
+      "purchaseDate": "2025-05-02",
+      "status": "Read"
+    },
+    {
+      "id": "RC-5002",
+      "subcontractorId": "SUB-105",
+      "fileName": "Floor-Decor-2025-06-12.jpg",
+      "store": "Floor & Decor",
+      "purchaseDate": "2025-06-12",
+      "status": "Read"
+    }
+  ],
+  "subcontractorPurchases": [
+    {
+      "id": "RC-1001-1",
+      "receiptId": "RC-1001",
+      "subcontractorId": "SUB-101",
+      "item": "Architectural shingles (bundle)",
+      "quantity": 30,
+      "unitPrice": 38.5,
+      "jobId": "GTR-1038"
+    },
+    {
+      "id": "RC-1001-2",
+      "receiptId": "RC-1001",
+      "subcontractorId": "SUB-101",
+      "item": "Roof underlayment roll",
+      "quantity": 4,
+      "unitPrice": 89,
+      "jobId": "GTR-1038"
+    },
+    {
+      "id": "RC-1002-1",
+      "receiptId": "RC-1002",
+      "subcontractorId": "SUB-101",
+      "item": "Roofing nails 50 lb",
+      "quantity": 2,
+      "unitPrice": 64.97,
+      "jobId": "GTR-1038"
+    },
+    {
+      "id": "RC-1002-2",
+      "receiptId": "RC-1002",
+      "subcontractorId": "SUB-101",
+      "item": "Drip edge 10 ft",
+      "quantity": 12,
+      "unitPrice": 8.48,
+      "jobId": "GTR-1038"
+    },
+    {
+      "id": "RC-1003-1",
+      "receiptId": "RC-1003",
+      "subcontractorId": "SUB-101",
+      "item": "Vehicle fuel",
+      "quantity": 1,
+      "unitPrice": 86.4,
+      "jobId": ""
+    },
+    {
+      "id": "RC-1004-1",
+      "receiptId": "RC-1004",
+      "subcontractorId": "SUB-101",
+      "item": "Roof sealant tube",
+      "quantity": 10,
+      "unitPrice": 9.98,
+      "jobId": "GTR-1042"
+    },
+    {
+      "id": "RC-1004-2",
+      "receiptId": "RC-1004",
+      "subcontractorId": "SUB-101",
+      "item": "Pipe boot flashing",
+      "quantity": 3,
+      "unitPrice": 14.25,
+      "jobId": "GTR-1042"
+    },
+    {
+      "id": "RC-1005-1",
+      "receiptId": "RC-1005",
+      "subcontractorId": "SUB-101",
+      "item": "Ridge cap shingles (bundle)",
+      "quantity": 6,
+      "unitPrice": 52.75,
+      "jobId": "GTR-1042"
+    },
+    {
+      "id": "RC-1005-2",
+      "receiptId": "RC-1005",
+      "subcontractorId": "SUB-101",
+      "item": "Ice & water shield roll",
+      "quantity": 3,
+      "unitPrice": 118,
+      "jobId": "GTR-1042"
+    },
+    {
+      "id": "RC-1006-1",
+      "receiptId": "RC-1006",
+      "subcontractorId": "SUB-101",
+      "item": "Tarp 20 x 30 ft",
+      "quantity": 4,
+      "unitPrice": 42.98,
+      "jobId": "GTR-1042"
+    },
+    {
+      "id": "RC-1006-2",
+      "receiptId": "RC-1006",
+      "subcontractorId": "SUB-101",
+      "item": "Bungee cords (pack)",
+      "quantity": 2,
+      "unitPrice": 12.97,
+      "jobId": ""
+    },
+    {
+      "id": "RC-1007-1",
+      "receiptId": "RC-1007",
+      "subcontractorId": "SUB-101",
+      "item": "Architectural shingles (bundle)",
+      "quantity": 24,
+      "unitPrice": 39.25,
+      "jobId": "GTR-1047"
+    },
+    {
+      "id": "RC-1007-2",
+      "receiptId": "RC-1007",
+      "subcontractorId": "SUB-101",
+      "item": "Starter strip shingles",
+      "quantity": 4,
+      "unitPrice": 46.5,
+      "jobId": "GTR-1047"
+    },
+    {
+      "id": "RC-1008-1",
+      "receiptId": "RC-1008",
+      "subcontractorId": "SUB-101",
+      "item": "Vehicle fuel",
+      "quantity": 1,
+      "unitPrice": 91.2,
+      "jobId": ""
+    },
+    {
+      "id": "RC-1009-1",
+      "receiptId": "RC-1009",
+      "subcontractorId": "SUB-101",
+      "item": "Plywood sheathing 7/16 in",
+      "quantity": 14,
+      "unitPrice": 24.98,
+      "jobId": "GTR-1047"
+    },
+    {
+      "id": "RC-1009-2",
+      "receiptId": "RC-1009",
+      "subcontractorId": "SUB-101",
+      "item": "Construction screws 5 lb",
+      "quantity": 2,
+      "unitPrice": 29.98,
+      "jobId": "GTR-1047"
+    },
+    {
+      "id": "RC-1010-1",
+      "receiptId": "RC-1010",
+      "subcontractorId": "SUB-101",
+      "item": "Roof vent",
+      "quantity": 4,
+      "unitPrice": 27.5,
+      "jobId": "GTR-1047"
+    },
+    {
+      "id": "RC-1010-2",
+      "receiptId": "RC-1010",
+      "subcontractorId": "SUB-101",
+      "item": "Step flashing (box)",
+      "quantity": 1,
+      "unitPrice": 74,
+      "jobId": "GTR-1047"
+    },
+    {
+      "id": "RC-1011-1",
+      "receiptId": "RC-1011",
+      "subcontractorId": "SUB-101",
+      "item": "Safety harness kit",
+      "quantity": 1,
+      "unitPrice": 149,
+      "jobId": ""
+    },
+    {
+      "id": "RC-1011-2",
+      "receiptId": "RC-1011",
+      "subcontractorId": "SUB-101",
+      "item": "Roof brackets (pair)",
+      "quantity": 4,
+      "unitPrice": 17.98,
+      "jobId": ""
+    },
+    {
+      "id": "RC-1012-1",
+      "receiptId": "RC-1012",
+      "subcontractorId": "SUB-101",
+      "item": "Vehicle fuel",
+      "quantity": 1,
+      "unitPrice": 88.65,
+      "jobId": ""
+    },
+    {
+      "id": "RC-2001-1",
+      "receiptId": "RC-2001",
+      "subcontractorId": "SUB-102",
+      "item": "Contractor bags (box)",
+      "quantity": 6,
+      "unitPrice": 24.97,
+      "jobId": "GTR-1041"
+    },
+    {
+      "id": "RC-2001-2",
+      "receiptId": "RC-2001",
+      "subcontractorId": "SUB-102",
+      "item": "Pry bar 36 in",
+      "quantity": 2,
+      "unitPrice": 34.98,
+      "jobId": ""
+    },
+    {
+      "id": "RC-2002-1",
+      "receiptId": "RC-2002",
+      "subcontractorId": "SUB-102",
+      "item": "Dumpster rental 20 yd",
+      "quantity": 1,
+      "unitPrice": 525,
+      "jobId": "GTR-1046"
+    },
+    {
+      "id": "RC-2003-1",
+      "receiptId": "RC-2003",
+      "subcontractorId": "SUB-102",
+      "item": "Reciprocating saw blades",
+      "quantity": 3,
+      "unitPrice": 21.98,
+      "jobId": "GTR-1046"
+    },
+    {
+      "id": "RC-2003-2",
+      "receiptId": "RC-2003",
+      "subcontractorId": "SUB-102",
+      "item": "Dust masks N95 (box)",
+      "quantity": 2,
+      "unitPrice": 27.48,
+      "jobId": "GTR-1046"
+    },
+    {
+      "id": "RC-3001-1",
+      "receiptId": "RC-3001",
+      "subcontractorId": "SUB-103",
+      "item": "HEPA filter",
+      "quantity": 4,
+      "unitPrice": 68.4,
+      "jobId": "GTR-1040"
+    },
+    {
+      "id": "RC-3001-2",
+      "receiptId": "RC-3001",
+      "subcontractorId": "SUB-103",
+      "item": "Tyvek suits (case)",
+      "quantity": 1,
+      "unitPrice": 112,
+      "jobId": "GTR-1040"
+    },
+    {
+      "id": "RC-3002-1",
+      "receiptId": "RC-3002",
+      "subcontractorId": "SUB-103",
+      "item": "Mold-resistant primer 5 gal",
+      "quantity": 2,
+      "unitPrice": 164.99,
+      "jobId": "GTR-1044"
+    },
+    {
+      "id": "RC-3003-1",
+      "receiptId": "RC-3003",
+      "subcontractorId": "SUB-103",
+      "item": "Antimicrobial spray 1 gal",
+      "quantity": 6,
+      "unitPrice": 38.75,
+      "jobId": "GTR-1044"
+    },
+    {
+      "id": "RC-3003-2",
+      "receiptId": "RC-3003",
+      "subcontractorId": "SUB-103",
+      "item": "Poly sheeting roll",
+      "quantity": 2,
+      "unitPrice": 54.2,
+      "jobId": "GTR-1044"
+    },
+    {
+      "id": "RC-4001-1",
+      "receiptId": "RC-4001",
+      "subcontractorId": "SUB-104",
+      "item": "PEX pipe 1/2 in x 100 ft",
+      "quantity": 2,
+      "unitPrice": 48.6,
+      "jobId": "GTR-1037"
+    },
+    {
+      "id": "RC-4001-2",
+      "receiptId": "RC-4001",
+      "subcontractorId": "SUB-104",
+      "item": "PEX crimp rings (bag)",
+      "quantity": 1,
+      "unitPrice": 19.95,
+      "jobId": "GTR-1037"
+    },
+    {
+      "id": "RC-4002-1",
+      "receiptId": "RC-4002",
+      "subcontractorId": "SUB-104",
+      "item": "Shut-off valve",
+      "quantity": 6,
+      "unitPrice": 12.48,
+      "jobId": "GTR-1043"
+    },
+    {
+      "id": "RC-4002-2",
+      "receiptId": "RC-4002",
+      "subcontractorId": "SUB-104",
+      "item": "Water heater flex line",
+      "quantity": 2,
+      "unitPrice": 16.97,
+      "jobId": "GTR-1043"
+    },
+    {
+      "id": "RC-5001-1",
+      "receiptId": "RC-5001",
+      "subcontractorId": "SUB-105",
+      "item": "Luxury vinyl plank (box)",
+      "quantity": 22,
+      "unitPrice": 45.99,
+      "jobId": "GTR-1039"
+    },
+    {
+      "id": "RC-5001-2",
+      "receiptId": "RC-5001",
+      "subcontractorId": "SUB-105",
+      "item": "Underlayment roll",
+      "quantity": 3,
+      "unitPrice": 32.5,
+      "jobId": "GTR-1039"
+    },
+    {
+      "id": "RC-5002-1",
+      "receiptId": "RC-5002",
+      "subcontractorId": "SUB-105",
+      "item": "Luxury vinyl plank (box)",
+      "quantity": 18,
+      "unitPrice": 45.99,
+      "jobId": "GTR-1045"
+    },
+    {
+      "id": "RC-5002-2",
+      "receiptId": "RC-5002",
+      "subcontractorId": "SUB-105",
+      "item": "Transition strip",
+      "quantity": 4,
+      "unitPrice": 21.98,
+      "jobId": "GTR-1045"
+    }
+  ],
+  "vehicles": [
+    "Dump Truck",
+    "Pick Up Truck",
+    "Regular Van",
+    "Sprinter Van",
+    "Regular SUV",
+    "Box Truck"
+  ],
+  "checkPeople": [
+    "Javaughn",
+    "Peter",
+    "Chris",
+    "Taniesha",
+    "Vick",
+    "Mark",
+    "Martel",
+    "Others"
+  ],
+  "checkItems": [
+    {
+      "id": "fuel",
+      "label": "Fuel level",
+      "frequency": "Daily"
+    },
+    {
+      "id": "tyres",
+      "label": "Tyre pressure and condition",
+      "frequency": "Daily"
+    },
+    {
+      "id": "lights",
+      "label": "Lights (headlights, brake lights, turn signals)",
+      "frequency": "Daily"
+    },
+    {
+      "id": "brakes",
+      "label": "Brake performance",
+      "frequency": "Daily"
+    },
+    {
+      "id": "wipers",
+      "label": "Wipers and washers",
+      "frequency": "Daily"
+    },
+    {
+      "id": "engine",
+      "label": "Engine bay",
+      "frequency": "Weekly"
+    },
+    {
+      "id": "battery",
+      "label": "Battery",
+      "frequency": "Weekly"
+    },
+    {
+      "id": "cleaning",
+      "label": "Cleaning",
+      "frequency": "Weekly"
+    },
+    {
+      "id": "glass",
+      "label": "Glass checking",
+      "frequency": "Weekly"
+    },
+    {
+      "id": "spare",
+      "label": "Spare tyre available",
+      "frequency": "Weekly"
+    },
+    {
+      "id": "mechanical",
+      "label": "Mechanical checks (brakes, hoses)",
+      "frequency": "Monthly"
+    }
+  ],
+  "vehicleChecks": [
+    {
+      "id": "VC-1009",
+      "date": "2025-06-13",
+      "vehicle": "Box Truck",
+      "checkedBy": "Peter",
+      "results": {
+        "fuel": "ok",
+        "tyres": "ok",
+        "lights": "ok",
+        "brakes": "issue",
+        "wipers": "ok"
+      },
+      "lastServiceDate": "",
+      "notes": "Brake pedal feels soft. Truck parked until inspected."
+    },
+    {
+      "id": "VC-1008",
+      "date": "2025-06-13",
+      "vehicle": "Pick Up Truck",
+      "checkedBy": "Javaughn",
+      "results": {
+        "fuel": "ok",
+        "tyres": "ok",
+        "lights": "ok",
+        "brakes": "ok",
+        "wipers": "ok"
+      },
+      "lastServiceDate": "",
+      "notes": ""
+    },
+    {
+      "id": "VC-1007",
+      "date": "2025-06-12",
+      "vehicle": "Sprinter Van",
+      "checkedBy": "Chris",
+      "results": {
+        "fuel": "ok",
+        "tyres": "ok",
+        "lights": "ok",
+        "brakes": "ok",
+        "wipers": "ok",
+        "engine": "ok",
+        "battery": "ok",
+        "cleaning": "ok",
+        "glass": "ok",
+        "spare": "ok"
+      },
+      "lastServiceDate": "",
+      "notes": "Weekly check done."
+    },
+    {
+      "id": "VC-1006",
+      "date": "2025-06-12",
+      "vehicle": "Regular Van",
+      "checkedBy": "Taniesha",
+      "results": {
+        "fuel": "ok",
+        "tyres": "issue",
+        "lights": "ok",
+        "brakes": "ok",
+        "wipers": "ok"
+      },
+      "lastServiceDate": "",
+      "notes": "Rear left tyre low. Refilled, needs re-check tomorrow."
+    },
+    {
+      "id": "VC-1005",
+      "date": "2025-06-11",
+      "vehicle": "Dump Truck",
+      "checkedBy": "Mark",
+      "results": {
+        "fuel": "ok",
+        "tyres": "ok",
+        "lights": "ok",
+        "brakes": "ok",
+        "wipers": "ok",
+        "engine": "ok",
+        "battery": "ok",
+        "cleaning": "ok",
+        "glass": "ok",
+        "spare": "ok",
+        "mechanical": "ok"
+      },
+      "lastServiceDate": "2025-05-28",
+      "notes": "Monthly check complete."
+    },
+    {
+      "id": "VC-1004",
+      "date": "2025-06-11",
+      "vehicle": "Regular SUV",
+      "checkedBy": "Vick",
+      "results": {
+        "fuel": "ok",
+        "tyres": "ok",
+        "lights": "ok",
+        "brakes": "ok",
+        "wipers": "ok"
+      },
+      "lastServiceDate": "",
+      "notes": ""
+    },
+    {
+      "id": "VC-1003",
+      "date": "2025-06-10",
+      "vehicle": "Pick Up Truck",
+      "checkedBy": "Martel",
+      "results": {
+        "fuel": "ok",
+        "tyres": "ok"
+      },
+      "lastServiceDate": "",
+      "notes": ""
+    }
+  ],
+  "dryLogs": [
+    {
+      "jobId": "GTR-1037",
+      "content": {
+        "info": {
+          "insuredName": "George Bennett",
+          "claimNumber": "LM-1042119",
+          "homePhone": "(770) 555-0160",
+          "policyNumber": "HO-19-1042119",
+          "propertyAddress": "445 Cherokee Ave SE, Atlanta, GA",
+          "leadTechnician": "Jamie Foster",
+          "mitigationStart": "2025-12-15",
+          "mitigationEnd": "2025-12-20",
+          "goalMin": "10",
+          "goalMax": "14"
+        },
+        "levels": [
+          {
+            "id": "seed-lvl-1",
+            "name": "Basement",
+            "rooms": [
+              {
+                "id": "seed-room-1-1",
+                "name": "Hallway",
+                "equipment": "1 LGR Dehumidifier, 2 Air Movers",
+                "environment": [
+                  {
+                    "id": "seed-room-1-1-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "66",
+                    "insideRh": "65",
+                    "insideGpp": "67",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-1-1-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "68",
+                    "insideRh": "55",
+                    "insideGpp": "60",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-1-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "69",
+                    "insideRh": "47",
+                    "insideGpp": "51",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-1-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "70",
+                    "insideRh": "41",
+                    "insideGpp": "45",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-1-1-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "69",
+                    "insideRh": "36",
+                    "insideGpp": "39",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-1-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "68",
+                    "insideRh": "33",
+                    "insideGpp": "35",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-1-1-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Drywall / Baseboard",
+                    "moisture": "28.5",
+                    "status": "High Moisture Detected"
+                  },
+                  {
+                    "id": "seed-room-1-1-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Drywall / Baseboard",
+                    "moisture": "23.0",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-1-1-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Drywall / Baseboard",
+                    "moisture": "18.2",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-1-1-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Drywall / Baseboard",
+                    "moisture": "14.8",
+                    "status": "Near Goal"
+                  },
+                  {
+                    "id": "seed-room-1-1-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Drywall / Baseboard",
+                    "moisture": "12.4",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-1-1-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Drywall / Baseboard",
+                    "moisture": "11.2",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-1-2",
+                "name": "Laundry Room",
+                "equipment": "1 Air Mover, 1 Dehumidifier Duct",
+                "environment": [
+                  {
+                    "id": "seed-room-1-2-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "65",
+                    "insideRh": "67",
+                    "insideGpp": "69",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-1-2-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "67",
+                    "insideRh": "57",
+                    "insideGpp": "62",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-2-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "68",
+                    "insideRh": "49",
+                    "insideGpp": "53",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-2-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "69",
+                    "insideRh": "43",
+                    "insideGpp": "47",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-1-2-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "68",
+                    "insideRh": "38",
+                    "insideGpp": "41",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-2-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "67",
+                    "insideRh": "35",
+                    "insideGpp": "37",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-1-2-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Concrete Floor / Drywall",
+                    "moisture": "32.0",
+                    "status": "Saturated Area"
+                  },
+                  {
+                    "id": "seed-room-1-2-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Concrete Floor / Drywall",
+                    "moisture": "25.4",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-1-2-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Concrete Floor / Drywall",
+                    "moisture": "19.8",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-1-2-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Concrete Floor / Drywall",
+                    "moisture": "15.2",
+                    "status": "Near Goal"
+                  },
+                  {
+                    "id": "seed-room-1-2-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Concrete Floor / Drywall",
+                    "moisture": "13.0",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-1-2-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Concrete Floor / Drywall",
+                    "moisture": "11.5",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-1-3",
+                "name": "Bathroom",
+                "equipment": "1 Compact Air Mover",
+                "environment": [
+                  {
+                    "id": "seed-room-1-3-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "67",
+                    "insideRh": "66",
+                    "insideGpp": "68",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-1-3-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "69",
+                    "insideRh": "56",
+                    "insideGpp": "61",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-3-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "70",
+                    "insideRh": "48",
+                    "insideGpp": "52",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-3-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "71",
+                    "insideRh": "42",
+                    "insideGpp": "46",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-1-3-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "70",
+                    "insideRh": "37",
+                    "insideGpp": "40",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-3-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "69",
+                    "insideRh": "34",
+                    "insideGpp": "36",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-1-3-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Tile / Backerboard",
+                    "moisture": "26.0",
+                    "status": "Moisture Bound"
+                  },
+                  {
+                    "id": "seed-room-1-3-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Tile / Backerboard",
+                    "moisture": "21.5",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-1-3-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Tile / Backerboard",
+                    "moisture": "17.0",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-1-3-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Tile / Backerboard",
+                    "moisture": "14.0",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-1-3-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Tile / Backerboard",
+                    "moisture": "12.1",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-1-3-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Tile / Backerboard",
+                    "moisture": "10.8",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-1-4",
+                "name": "Bedroom",
+                "equipment": "2 Air Movers, 1 LGR Dehumidifier",
+                "environment": [
+                  {
+                    "id": "seed-room-1-4-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "66",
+                    "insideRh": "64",
+                    "insideGpp": "66",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-1-4-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "68",
+                    "insideRh": "54",
+                    "insideGpp": "59",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-4-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "69",
+                    "insideRh": "46",
+                    "insideGpp": "50",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-4-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "70",
+                    "insideRh": "40",
+                    "insideGpp": "44",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-1-4-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "69",
+                    "insideRh": "35",
+                    "insideGpp": "38",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-4-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "68",
+                    "insideRh": "32",
+                    "insideGpp": "34",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-1-4-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Carpet Subfloor / Drywall",
+                    "moisture": "29.0",
+                    "status": "Elevated Moisture"
+                  },
+                  {
+                    "id": "seed-room-1-4-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Carpet Subfloor / Drywall",
+                    "moisture": "22.8",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-1-4-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Carpet Subfloor / Drywall",
+                    "moisture": "17.9",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-1-4-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Carpet Subfloor / Drywall",
+                    "moisture": "14.5",
+                    "status": "Near Goal"
+                  },
+                  {
+                    "id": "seed-room-1-4-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Carpet Subfloor / Drywall",
+                    "moisture": "12.6",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-1-4-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Carpet Subfloor / Drywall",
+                    "moisture": "11.0",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-1-5",
+                "name": "Living Area",
+                "equipment": "3 Axial Air Movers, 1 Commercial Dehumidifier",
+                "environment": [
+                  {
+                    "id": "seed-room-1-5-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "67",
+                    "insideRh": "65",
+                    "insideGpp": "67",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-1-5-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "69",
+                    "insideRh": "55",
+                    "insideGpp": "60",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-5-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "70",
+                    "insideRh": "47",
+                    "insideGpp": "51",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-5-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "71",
+                    "insideRh": "41",
+                    "insideGpp": "45",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-1-5-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "70",
+                    "insideRh": "36",
+                    "insideGpp": "39",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-5-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "69",
+                    "insideRh": "33",
+                    "insideGpp": "35",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-1-5-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Drywall / Wood Framing",
+                    "moisture": "30.5",
+                    "status": "Significant Moisture"
+                  },
+                  {
+                    "id": "seed-room-1-5-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Drywall / Wood Framing",
+                    "moisture": "24.2",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-1-5-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Drywall / Wood Framing",
+                    "moisture": "18.6",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-1-5-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Drywall / Wood Framing",
+                    "moisture": "15.0",
+                    "status": "Near Goal"
+                  },
+                  {
+                    "id": "seed-room-1-5-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Drywall / Wood Framing",
+                    "moisture": "12.8",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-1-5-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Drywall / Wood Framing",
+                    "moisture": "11.4",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-1-6",
+                "name": "Kitchen / Utility Area",
+                "equipment": "2 Air Movers, 1 HEPA Air Scrubber",
+                "environment": [
+                  {
+                    "id": "seed-room-1-6-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "66",
+                    "insideRh": "66",
+                    "insideGpp": "68",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-1-6-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "68",
+                    "insideRh": "56",
+                    "insideGpp": "61",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-6-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "69",
+                    "insideRh": "48",
+                    "insideGpp": "52",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-6-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "70",
+                    "insideRh": "42",
+                    "insideGpp": "46",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-1-6-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "69",
+                    "insideRh": "37",
+                    "insideGpp": "40",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-1-6-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "68",
+                    "insideRh": "34",
+                    "insideGpp": "36",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-1-6-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Under-cabinet Subfloor / Wall",
+                    "moisture": "31.2",
+                    "status": "High Saturation"
+                  },
+                  {
+                    "id": "seed-room-1-6-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Under-cabinet Subfloor / Wall",
+                    "moisture": "24.8",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-1-6-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Under-cabinet Subfloor / Wall",
+                    "moisture": "19.0",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-1-6-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Under-cabinet Subfloor / Wall",
+                    "moisture": "14.9",
+                    "status": "Near Goal"
+                  },
+                  {
+                    "id": "seed-room-1-6-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Under-cabinet Subfloor / Wall",
+                    "moisture": "12.5",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-1-6-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Under-cabinet Subfloor / Wall",
+                    "moisture": "11.1",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "seed-lvl-2",
+            "name": "1st Floor",
+            "rooms": [
+              {
+                "id": "seed-room-2-1",
+                "name": "Entry & Foyer",
+                "equipment": "1 Air Mover",
+                "environment": [
+                  {
+                    "id": "seed-room-2-1-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "68",
+                    "insideRh": "62",
+                    "insideGpp": "64",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-2-1-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "70",
+                    "insideRh": "52",
+                    "insideGpp": "57",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-1-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "71",
+                    "insideRh": "44",
+                    "insideGpp": "48",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-1-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "72",
+                    "insideRh": "38",
+                    "insideGpp": "42",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-2-1-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "71",
+                    "insideRh": "33",
+                    "insideGpp": "36",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-1-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "70",
+                    "insideRh": "30",
+                    "insideGpp": "32",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-2-1-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Hardwood Floor / Trim",
+                    "moisture": "24.0",
+                    "status": "Elevated Moisture"
+                  },
+                  {
+                    "id": "seed-room-2-1-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Hardwood Floor / Trim",
+                    "moisture": "19.5",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-2-1-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Hardwood Floor / Trim",
+                    "moisture": "16.0",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-2-1-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Hardwood Floor / Trim",
+                    "moisture": "13.8",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-2-1-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Hardwood Floor / Trim",
+                    "moisture": "12.0",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-2-1-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Hardwood Floor / Trim",
+                    "moisture": "10.5",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-2-2",
+                "name": "Living Room",
+                "equipment": "3 Air Movers, 1 LGR Dehumidifier",
+                "environment": [
+                  {
+                    "id": "seed-room-2-2-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "69",
+                    "insideRh": "61",
+                    "insideGpp": "63",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-2-2-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "71",
+                    "insideRh": "51",
+                    "insideGpp": "56",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-2-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "72",
+                    "insideRh": "43",
+                    "insideGpp": "47",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-2-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "73",
+                    "insideRh": "37",
+                    "insideGpp": "41",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-2-2-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "72",
+                    "insideRh": "32",
+                    "insideGpp": "35",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-2-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "71",
+                    "insideRh": "29",
+                    "insideGpp": "31",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-2-2-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Hardwood / Baseboard",
+                    "moisture": "27.5",
+                    "status": "Water Impacted"
+                  },
+                  {
+                    "id": "seed-room-2-2-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Hardwood / Baseboard",
+                    "moisture": "21.8",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-2-2-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Hardwood / Baseboard",
+                    "moisture": "17.2",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-2-2-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Hardwood / Baseboard",
+                    "moisture": "14.1",
+                    "status": "Near Goal"
+                  },
+                  {
+                    "id": "seed-room-2-2-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Hardwood / Baseboard",
+                    "moisture": "12.2",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-2-2-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Hardwood / Baseboard",
+                    "moisture": "10.9",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-2-3",
+                "name": "Kitchen & Dining",
+                "equipment": "2 Low Profile Air Movers",
+                "environment": [
+                  {
+                    "id": "seed-room-2-3-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "69",
+                    "insideRh": "62",
+                    "insideGpp": "64",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-2-3-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "71",
+                    "insideRh": "52",
+                    "insideGpp": "57",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-3-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "72",
+                    "insideRh": "44",
+                    "insideGpp": "48",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-3-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "73",
+                    "insideRh": "38",
+                    "insideGpp": "42",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-2-3-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "72",
+                    "insideRh": "33",
+                    "insideGpp": "36",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-3-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "71",
+                    "insideRh": "30",
+                    "insideGpp": "32",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-2-3-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Subfloor / Toe-kick",
+                    "moisture": "26.8",
+                    "status": "Moisture Trapped"
+                  },
+                  {
+                    "id": "seed-room-2-3-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Subfloor / Toe-kick",
+                    "moisture": "21.0",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-2-3-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Subfloor / Toe-kick",
+                    "moisture": "16.5",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-2-3-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Subfloor / Toe-kick",
+                    "moisture": "13.9",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-2-3-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Subfloor / Toe-kick",
+                    "moisture": "11.8",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-2-3-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Subfloor / Toe-kick",
+                    "moisture": "10.6",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-2-4",
+                "name": "Hallway & Stairwell",
+                "equipment": "1 Air Mover",
+                "environment": [
+                  {
+                    "id": "seed-room-2-4-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "68",
+                    "insideRh": "61",
+                    "insideGpp": "63",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-2-4-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "70",
+                    "insideRh": "51",
+                    "insideGpp": "56",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-4-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "71",
+                    "insideRh": "43",
+                    "insideGpp": "47",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-4-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "72",
+                    "insideRh": "37",
+                    "insideGpp": "41",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-2-4-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "71",
+                    "insideRh": "32",
+                    "insideGpp": "35",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-2-4-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "70",
+                    "insideRh": "29",
+                    "insideGpp": "31",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-2-4-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Drywall / Wood Step",
+                    "moisture": "23.5",
+                    "status": "Elevated Moisture"
+                  },
+                  {
+                    "id": "seed-room-2-4-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Drywall / Wood Step",
+                    "moisture": "18.8",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-2-4-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Drywall / Wood Step",
+                    "moisture": "15.5",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-2-4-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Drywall / Wood Step",
+                    "moisture": "13.2",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-2-4-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Drywall / Wood Step",
+                    "moisture": "11.6",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-2-4-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Drywall / Wood Step",
+                    "moisture": "10.4",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "seed-lvl-3",
+            "name": "2nd Floor",
+            "rooms": [
+              {
+                "id": "seed-room-3-1",
+                "name": "Master Bedroom (Bedroom 1)",
+                "equipment": "2 Air Movers, 1 Dehumidifier",
+                "environment": [
+                  {
+                    "id": "seed-room-3-1-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "70",
+                    "insideRh": "60",
+                    "insideGpp": "62",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-3-1-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "72",
+                    "insideRh": "50",
+                    "insideGpp": "55",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-1-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "73",
+                    "insideRh": "42",
+                    "insideGpp": "46",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-1-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "74",
+                    "insideRh": "36",
+                    "insideGpp": "40",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-3-1-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "73",
+                    "insideRh": "31",
+                    "insideGpp": "34",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-1-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "72",
+                    "insideRh": "28",
+                    "insideGpp": "30",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-3-1-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Subfloor / Drywall Wall",
+                    "moisture": "25.0",
+                    "status": "Elevated Moisture"
+                  },
+                  {
+                    "id": "seed-room-3-1-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Subfloor / Drywall Wall",
+                    "moisture": "20.2",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-3-1-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Subfloor / Drywall Wall",
+                    "moisture": "16.4",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-3-1-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Subfloor / Drywall Wall",
+                    "moisture": "13.5",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-1-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Subfloor / Drywall Wall",
+                    "moisture": "11.9",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-1-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Subfloor / Drywall Wall",
+                    "moisture": "10.8",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-3-2",
+                "name": "Bedroom 2",
+                "equipment": "1 Air Mover",
+                "environment": [
+                  {
+                    "id": "seed-room-3-2-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "70",
+                    "insideRh": "59",
+                    "insideGpp": "61",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-3-2-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "72",
+                    "insideRh": "49",
+                    "insideGpp": "54",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-2-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "73",
+                    "insideRh": "41",
+                    "insideGpp": "45",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-2-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "74",
+                    "insideRh": "35",
+                    "insideGpp": "39",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-3-2-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "73",
+                    "insideRh": "30",
+                    "insideGpp": "33",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-2-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "72",
+                    "insideRh": "27",
+                    "insideGpp": "29",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-3-2-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "22.5",
+                    "status": "Moderate Moisture"
+                  },
+                  {
+                    "id": "seed-room-3-2-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "18.0",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-3-2-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "15.1",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-3-2-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "13.0",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-2-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "11.4",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-2-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "10.2",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-3-3",
+                "name": "Bedroom 3",
+                "equipment": "1 Air Mover",
+                "environment": [
+                  {
+                    "id": "seed-room-3-3-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "70",
+                    "insideRh": "59",
+                    "insideGpp": "61",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-3-3-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "72",
+                    "insideRh": "49",
+                    "insideGpp": "54",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-3-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "73",
+                    "insideRh": "41",
+                    "insideGpp": "45",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-3-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "74",
+                    "insideRh": "35",
+                    "insideGpp": "39",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-3-3-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "73",
+                    "insideRh": "30",
+                    "insideGpp": "33",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-3-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "72",
+                    "insideRh": "27",
+                    "insideGpp": "29",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-3-3-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "23.0",
+                    "status": "Moderate Moisture"
+                  },
+                  {
+                    "id": "seed-room-3-3-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "18.4",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-3-3-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "15.3",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-3-3-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "13.2",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-3-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "11.5",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-3-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Carpet Pad / Drywall",
+                    "moisture": "10.3",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-3-4",
+                "name": "Main Bathroom (Bathroom 1)",
+                "equipment": "1 Compact Air Mover",
+                "environment": [
+                  {
+                    "id": "seed-room-3-4-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "69",
+                    "insideRh": "64",
+                    "insideGpp": "66",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-3-4-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "71",
+                    "insideRh": "54",
+                    "insideGpp": "59",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-4-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "72",
+                    "insideRh": "46",
+                    "insideGpp": "50",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-4-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "73",
+                    "insideRh": "40",
+                    "insideGpp": "44",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-3-4-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "72",
+                    "insideRh": "35",
+                    "insideGpp": "38",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-4-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "71",
+                    "insideRh": "32",
+                    "insideGpp": "34",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-3-4-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Tile / Vanity Subfloor",
+                    "moisture": "27.0",
+                    "status": "High Moisture Detected"
+                  },
+                  {
+                    "id": "seed-room-3-4-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Tile / Vanity Subfloor",
+                    "moisture": "21.2",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-3-4-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Tile / Vanity Subfloor",
+                    "moisture": "16.8",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-3-4-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Tile / Vanity Subfloor",
+                    "moisture": "13.7",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-4-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Tile / Vanity Subfloor",
+                    "moisture": "12.0",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-4-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Tile / Vanity Subfloor",
+                    "moisture": "10.7",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-3-5",
+                "name": "Ensuite Bathroom (Bathroom 2)",
+                "equipment": "1 Compact Air Mover",
+                "environment": [
+                  {
+                    "id": "seed-room-3-5-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "69",
+                    "insideRh": "63",
+                    "insideGpp": "65",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-3-5-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "71",
+                    "insideRh": "53",
+                    "insideGpp": "58",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-5-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "72",
+                    "insideRh": "45",
+                    "insideGpp": "49",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-5-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "73",
+                    "insideRh": "39",
+                    "insideGpp": "43",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-3-5-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "72",
+                    "insideRh": "34",
+                    "insideGpp": "37",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-5-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "71",
+                    "insideRh": "31",
+                    "insideGpp": "33",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-3-5-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Tile / Baseboard",
+                    "moisture": "25.5",
+                    "status": "Elevated Moisture"
+                  },
+                  {
+                    "id": "seed-room-3-5-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Tile / Baseboard",
+                    "moisture": "20.0",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-3-5-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Tile / Baseboard",
+                    "moisture": "16.1",
+                    "status": "Progressing"
+                  },
+                  {
+                    "id": "seed-room-3-5-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Tile / Baseboard",
+                    "moisture": "13.4",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-5-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Tile / Baseboard",
+                    "moisture": "11.7",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-5-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Tile / Baseboard",
+                    "moisture": "10.5",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              },
+              {
+                "id": "seed-room-3-6",
+                "name": "Hallway & Landing",
+                "equipment": "1 Air Mover",
+                "environment": [
+                  {
+                    "id": "seed-room-3-6-env-1",
+                    "date": "2025-12-15",
+                    "outsideTemp": "42",
+                    "outsideRh": "68",
+                    "insideTemp": "70",
+                    "insideRh": "60",
+                    "insideGpp": "62",
+                    "dehumidifierStatus": "Active (Initial Setup)"
+                  },
+                  {
+                    "id": "seed-room-3-6-env-2",
+                    "date": "2025-12-16",
+                    "outsideTemp": "40",
+                    "outsideRh": "65",
+                    "insideTemp": "72",
+                    "insideRh": "50",
+                    "insideGpp": "55",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-6-env-3",
+                    "date": "2025-12-17",
+                    "outsideTemp": "38",
+                    "outsideRh": "60",
+                    "insideTemp": "73",
+                    "insideRh": "42",
+                    "insideGpp": "46",
+                    "dehumidifierStatus": "Active (Drying Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-6-env-4",
+                    "date": "2025-12-18",
+                    "outsideTemp": "41",
+                    "outsideRh": "58",
+                    "insideTemp": "74",
+                    "insideRh": "36",
+                    "insideGpp": "40",
+                    "dehumidifierStatus": "Active (Stabilization)"
+                  },
+                  {
+                    "id": "seed-room-3-6-env-5",
+                    "date": "2025-12-19",
+                    "outsideTemp": "43",
+                    "outsideRh": "55",
+                    "insideTemp": "73",
+                    "insideRh": "31",
+                    "insideGpp": "34",
+                    "dehumidifierStatus": "Active (Final Phase)"
+                  },
+                  {
+                    "id": "seed-room-3-6-env-6",
+                    "date": "2025-12-20",
+                    "outsideTemp": "39",
+                    "outsideRh": "52",
+                    "insideTemp": "72",
+                    "insideRh": "28",
+                    "insideGpp": "30",
+                    "dehumidifierStatus": "Complete / Equipment Removal"
+                  }
+                ],
+                "moisture": [
+                  {
+                    "id": "seed-room-3-6-mst-1",
+                    "date": "2025-12-15",
+                    "material": "Drywall / Hardwood",
+                    "moisture": "22.0",
+                    "status": "Moderate Moisture"
+                  },
+                  {
+                    "id": "seed-room-3-6-mst-2",
+                    "date": "2025-12-16",
+                    "material": "Drywall / Hardwood",
+                    "moisture": "17.6",
+                    "status": "Active Drying"
+                  },
+                  {
+                    "id": "seed-room-3-6-mst-3",
+                    "date": "2025-12-17",
+                    "material": "Drywall / Hardwood",
+                    "moisture": "14.8",
+                    "status": "Near Goal"
+                  },
+                  {
+                    "id": "seed-room-3-6-mst-4",
+                    "date": "2025-12-18",
+                    "material": "Drywall / Hardwood",
+                    "moisture": "12.8",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-6-mst-5",
+                    "date": "2025-12-19",
+                    "material": "Drywall / Hardwood",
+                    "moisture": "11.2",
+                    "status": "Drying Goal Met"
+                  },
+                  {
+                    "id": "seed-room-3-6-mst-6",
+                    "date": "2025-12-20",
+                    "material": "Drywall / Hardwood",
+                    "moisture": "10.1",
+                    "status": "Target Achieved (Dry)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "updatedAt": "2025-12-20T17:30:00.000Z",
+      "updatedBy": "Jamie Foster",
+      "versions": []
+    }
+  ]
+}

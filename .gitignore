@@ -10,6 +10,7 @@ vite.config.*.timestamp-*
 
 # Environment
 .env*
+!.env.example
 
 # Logs
 logs/

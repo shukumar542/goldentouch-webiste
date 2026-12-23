@@ -1,0 +1,726 @@
+// Restoration CRM — database schema (phase 1: auth, users, clients, subcontractors, pipeline, jobs, audit).
+// Design notes: docs/02-data-models.md. Table and column names are snake_case in PostgreSQL.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Auth & users ────────────────────────────────────────────
+
+enum Role {
+  admin
+  office_staff
+  technician
+  subcontractor
+  client
+}
+
+enum UserStatus {
+  active
+  inactive
+}
+
+model User {
+  id              String     @id @default(uuid()) @db.Uuid
+  name            String
+  email           String     @unique
+  passwordHash    String     @map("password_hash")
+  role            Role
+  status          UserStatus @default(active)
+  phone           String?
+  /// Set when role = client: the client record this login belongs to.
+  clientId        String?    @unique @map("client_id") @db.Uuid
+  /// Set when role = subcontractor: the company this login belongs to.
+  subcontractorId String?    @map("subcontractor_id") @db.Uuid
+  /// Bumped on password change / "log out everywhere" to invalidate old tokens.
+  tokenVersion    Int        @default(0) @map("token_version")
+  lastLoginAt     DateTime?  @map("last_login_at")
+  createdAt       DateTime   @default(now()) @map("created_at")
+  updatedAt       DateTime   @updatedAt @map("updated_at")
+
+  client         Client?              @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  subcontractor  Subcontractor?       @relation(fields: [subcontractorId], references: [id], onDelete: SetNull)
+  resetTokens    PasswordResetToken[]
+  managedJobs    Job[]                @relation("JobManager")
+  technicianJobs JobTechnician[]
+  auditLogs      AuditLog[]
+  createdClients Client[]             @relation("ClientCreatedBy")
+  createdJobs    Job[]                @relation("JobCreatedBy")
+  photos         Photo[]
+  notifications  Notification[]
+  managedEvents  CalendarEvent[]      @relation("EventManager")
+  eventLinks     EventTechnician[]
+  dryLogVersions DryLogVersion[]
+
+  @@index([role])
+  @@map("users")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  /// SHA-256 of the token sent by email; the raw token is never stored.
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+// ─── Clients ─────────────────────────────────────────────────
+
+model Client {
+  id             String   @id @default(uuid()) @db.Uuid
+  /// Human-readable code, e.g. CL-2401.
+  code           String   @unique
+  name           String
+  phone          String   @default("")
+  alternatePhone String   @default("") @map("alternate_phone")
+  email          String   @default("")
+  address        String   @default("")
+  billingAddress String   @default("") @map("billing_address")
+  carrier        String   @default("")
+  policyNumber   String   @default("") @map("policy_number")
+  claimNumber    String   @default("") @map("claim_number")
+  deductible     Decimal  @default(0) @db.Decimal(12, 2)
+  coverage       Decimal  @default(0) @db.Decimal(12, 2)
+  adjusterName   String   @default("") @map("adjuster_name")
+  adjusterPhone  String   @default("") @map("adjuster_phone")
+  adjusterEmail  String   @default("") @map("adjuster_email")
+  notes          String   @default("")
+  createdById    String?  @map("created_by") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  createdBy User? @relation("ClientCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  user      User?
+  jobs      Job[]
+
+  @@index([name])
+  @@map("clients")
+}
+
+// ─── Subcontractors & payment tiers ──────────────────────────
+
+enum SubcontractorStatus {
+  Active
+  Inactive
+}
+
+model Subcontractor {
+  id            String              @id @default(uuid()) @db.Uuid
+  /// Human-readable code, e.g. SUB-101.
+  code          String              @unique
+  name          String
+  trade         String              @default("")
+  phone         String              @default("")
+  email         String              @default("")
+  status        SubcontractorStatus @default(Active)
+  /// Contract total split across the payment tiers.
+  contractTotal Decimal             @default(0) @map("contract_total") @db.Decimal(12, 2)
+  createdAt     DateTime            @default(now()) @map("created_at")
+  updatedAt     DateTime            @updatedAt @map("updated_at")
+
+  users      User[]
+  jobs       JobSubcontractor[]
+  tiers      PaymentTier[]
+  eventLinks EventSubcontractor[]
+  receipts   SubcontractorReceipt[]
+  purchases  SubcontractorPurchase[]
+
+  @@map("subcontractors")
+}
+
+model PaymentTier {
+  id              String    @id @default(uuid()) @db.Uuid
+  subcontractorId String    @map("subcontractor_id") @db.Uuid
+  /// Upfront / Progress / Completion
+  label           String
+  percent         Decimal   @db.Decimal(5, 2)
+  paid            Boolean   @default(false)
+  paidDate        DateTime? @map("paid_date") @db.Date
+  notes           String    @default("")
+  position        Int
+
+  subcontractor Subcontractor @relation(fields: [subcontractorId], references: [id], onDelete: Cascade)
+
+  @@index([subcontractorId])
+  @@map("payment_tiers")
+}
+
+// ─── Pipeline & jobs ─────────────────────────────────────────
+
+model PipelineStage {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  position  Int
+  /// The "Completed / Paid" stage: jobs here are not active.
+  isFinal   Boolean  @default(false) @map("is_final")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  jobs Job[]
+
+  @@map("pipeline_stages")
+}
+
+enum JobType {
+  Water
+  Fire
+  Mold
+  Storm
+}
+
+enum Priority {
+  Low
+  Normal
+  High
+  Urgent
+}
+
+model Job {
+  id              String    @id @default(uuid()) @db.Uuid
+  /// Shown as GTR-<number>, e.g. GTR-1048.
+  number          Int       @unique @default(autoincrement())
+  clientId        String    @map("client_id") @db.Uuid
+  propertyAddress String    @default("") @map("property_address")
+  claimNumber     String    @default("") @map("claim_number")
+  carrier         String    @default("")
+  type            JobType
+  priority        Priority  @default(Normal)
+  stageId         String    @map("stage_id") @db.Uuid
+  stageChangedAt  DateTime  @default(now()) @map("stage_changed_at")
+  estimateAmount  Decimal   @default(0) @map("estimate_amount") @db.Decimal(12, 2)
+  paidAmount      Decimal   @default(0) @map("paid_amount") @db.Decimal(12, 2)
+  scheduledDate   DateTime? @map("scheduled_date") @db.Date
+  managerId       String?   @map("manager_id") @db.Uuid
+  description     String    @default("")
+  customFields    Json      @default("{}") @map("custom_fields")
+  completedAt     DateTime? @map("completed_at")
+  createdById     String?   @map("created_by") @db.Uuid
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  client         Client                  @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  stage          PipelineStage           @relation(fields: [stageId], references: [id], onDelete: Restrict)
+  manager        User?                   @relation("JobManager", fields: [managerId], references: [id], onDelete: SetNull)
+  createdBy      User?                   @relation("JobCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  technicians    JobTechnician[]
+  subcontractors JobSubcontractor[]
+  estimates      Estimate[]
+  photos         Photo[]
+  documents      Document[]
+  events         CalendarEvent[]
+  equipment      JobEquipment[]
+  materials      JobMaterial[]
+  vehicles       JobVehicle[]
+  receipts       JobReceipt[]
+  purchases      SubcontractorPurchase[]
+  dryLog         DryLog?
+
+  @@index([clientId])
+  @@index([stageId])
+  @@index([managerId])
+  @@map("jobs")
+}
+
+model JobTechnician {
+  jobId     String   @map("job_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([jobId, userId])
+  @@index([userId])
+  @@map("job_technicians")
+}
+
+model JobSubcontractor {
+  id              String   @id @default(uuid()) @db.Uuid
+  jobId           String   @map("job_id") @db.Uuid
+  subcontractorId String   @map("subcontractor_id") @db.Uuid
+  /// Free text for now, e.g. "Tier 1 paid", "Scope pending".
+  status          String   @default("")
+  outstanding     Decimal  @default(0) @db.Decimal(12, 2)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  job           Job           @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  subcontractor Subcontractor @relation(fields: [subcontractorId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, subcontractorId])
+  @@index([subcontractorId])
+  @@map("job_subcontractors")
+}
+
+// ─── Audit log (written by the services on every change) ─────
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  /// e.g. "Job created", "Job stage changed".
+  action     String
+  /// e.g. Job, Client, User, Settings.
+  category   String
+  recordType String   @map("record_type")
+  recordId   String   @map("record_id")
+  before     Json?
+  after      Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([recordType, recordId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// ─── Estimates ───────────────────────────────────────────────
+
+model Estimate {
+  id          String    @id @default(uuid()) @db.Uuid
+  /// Human-readable number, e.g. EST-25-184.
+  code        String    @unique
+  jobId       String    @map("job_id") @db.Uuid
+  date        DateTime  @db.Date
+  scope       String    @default("")
+  amount      Decimal   @default(0) @db.Decimal(12, 2)
+  paid        Decimal   @default(0) @db.Decimal(12, 2)
+  recipient   String    @default("")
+  /// Draft | Sent to Client/Insurance | Pending Payment | Partially Paid | Paid in Full
+  status      String    @default("Draft")
+  sentAt      DateTime? @map("sent_at")
+  createdById String?   @map("created_by") @db.Uuid
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  job       Job                @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  lineItems EstimateLineItem[]
+
+  @@index([jobId])
+  @@map("estimates")
+}
+
+model EstimateLineItem {
+  id          String  @id @default(uuid()) @db.Uuid
+  estimateId  String  @map("estimate_id") @db.Uuid
+  description String
+  quantity    Decimal @db.Decimal(10, 2)
+  unit        String  @default("")
+  unitPrice   Decimal @map("unit_price") @db.Decimal(12, 2)
+  position    Int
+
+  estimate Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+
+  @@index([estimateId])
+  @@map("estimate_line_items")
+}
+
+// ─── Photos & files ──────────────────────────────────────────
+
+model Photo {
+  id           String   @id @default(uuid()) @db.Uuid
+  jobId        String   @map("job_id") @db.Uuid
+  /// Initial Damage / Pre-Mitigation | Work-in-Progress / Equipment Placement | Post-Restoration / Final Completion
+  category     String
+  /// Uploaded file (in uploads/); null for external demo images.
+  storageKey   String?  @map("storage_key")
+  /// External URL (demo seed images).
+  externalUrl  String?  @map("external_url")
+  caption      String   @default("")
+  uploadedById String?  @map("uploaded_by") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  job        Job   @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  uploadedBy User? @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@index([jobId])
+  @@map("photos")
+}
+
+// ─── Documents & e-sign ──────────────────────────────────────
+
+model DocumentTemplate {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  /// Text with {{Client_Name}}, {{Property_Address}}, {{Claim_Number}}, {{Estimate_Total}} placeholders.
+  body      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  documents Document[]
+
+  @@map("document_templates")
+}
+
+model Document {
+  id               String    @id @default(uuid()) @db.Uuid
+  /// Human-readable number, e.g. DOC-310.
+  code             String    @unique
+  name             String
+  jobId            String    @map("job_id") @db.Uuid
+  templateId       String?   @map("template_id") @db.Uuid
+  templateName     String    @map("template_name")
+  content          String
+  recipient        String    @default("")
+  /// Draft | Sent | Viewed | Signed | Signed & Completed (only moves forward)
+  status           String    @default("Draft")
+  sentAt           DateTime? @map("sent_at")
+  viewedAt         DateTime? @map("viewed_at")
+  signedAt         DateTime? @map("signed_at")
+  signerName       String?   @map("signer_name")
+  /// PNG data URL of the drawn signature.
+  signatureImage   String?   @map("signature_image")
+  signerIp         String?   @map("signer_ip")
+  /// SHA-256 of the signing-link token (link sent by email).
+  signTokenHash    String?   @unique @map("sign_token_hash")
+  signTokenExpires DateTime? @map("sign_token_expires")
+  createdById      String?   @map("created_by") @db.Uuid
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  job      Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  template DocumentTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+
+  @@index([jobId])
+  @@map("documents")
+}
+
+// ─── Calendar & notifications ────────────────────────────────
+
+model CalendarEvent {
+  id                 String    @id @default(uuid()) @db.Uuid
+  title              String
+  jobId              String    @map("job_id") @db.Uuid
+  scope              String    @default("")
+  notes              String    @default("")
+  startsAt           DateTime  @map("starts_at")
+  endsAt             DateTime  @map("ends_at")
+  /// Inspection | Restoration | Follow-up | Other
+  type               String    @default("Other")
+  adjuster           String    @default("")
+  managerId          String?   @map("manager_id") @db.Uuid
+  notificationSentAt DateTime? @map("notification_sent_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  job            Job                  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  manager        User?                @relation("EventManager", fields: [managerId], references: [id], onDelete: SetNull)
+  technicians    EventTechnician[]
+  subcontractors EventSubcontractor[]
+
+  @@index([jobId])
+  @@index([startsAt])
+  @@map("calendar_events")
+}
+
+model EventTechnician {
+  eventId String @map("event_id") @db.Uuid
+  userId  String @map("user_id") @db.Uuid
+
+  event CalendarEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, userId])
+  @@map("event_technicians")
+}
+
+model EventSubcontractor {
+  eventId         String @map("event_id") @db.Uuid
+  subcontractorId String @map("subcontractor_id") @db.Uuid
+
+  event         CalendarEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  subcontractor Subcontractor @relation(fields: [subcontractorId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, subcontractorId])
+  @@map("event_subcontractors")
+}
+
+model Notification {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  title      String
+  message    String
+  /// e.g. vehicle_issue, schedule, assignment
+  type       String
+  recordType String?   @map("record_type")
+  recordId   String?   @map("record_id")
+  readAt     DateTime? @map("read_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("notifications")
+}
+
+// ─── Job resources & receipts ────────────────────────────────
+
+model JobEquipment {
+  id        String  @id @default(uuid()) @db.Uuid
+  jobId     String  @map("job_id") @db.Uuid
+  name      String
+  quantity  Int
+  daysUsed  Int     @map("days_used")
+  dailyCost Decimal @map("daily_cost") @db.Decimal(12, 2)
+  position  Int
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@map("job_equipment")
+}
+
+model JobMaterial {
+  id          String  @id @default(uuid()) @db.Uuid
+  jobId       String  @map("job_id") @db.Uuid
+  /// Mitigation | Rebuild | Tools | Contents | Cleaning | Other
+  category    String
+  subCategory String  @map("sub_category")
+  quantity    Decimal @db.Decimal(10, 2)
+  unit        String  @default("")
+  unitCost    Decimal @map("unit_cost") @db.Decimal(12, 2)
+  position    Int
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@map("job_materials")
+}
+
+model JobVehicle {
+  id        String   @id @default(uuid()) @db.Uuid
+  jobId     String   @map("job_id") @db.Uuid
+  name      String
+  daysUsed  Int?     @map("days_used")
+  dailyCost Decimal? @map("daily_cost") @db.Decimal(12, 2)
+  position  Int
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@map("job_vehicles")
+}
+
+model JobReceipt {
+  id           String    @id @default(uuid()) @db.Uuid
+  jobId        String    @map("job_id") @db.Uuid
+  fileName     String    @map("file_name")
+  storageKey   String?   @map("storage_key")
+  fileType     String?   @map("file_type")
+  store        String    @default("")
+  date         DateTime? @db.Date
+  /// Processing | Ready for review | Saved
+  status       String    @default("Ready for review")
+  uploadedById String?   @map("uploaded_by") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  job   Job              @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  lines JobReceiptLine[]
+
+  @@index([jobId])
+  @@map("job_receipts")
+}
+
+model JobReceiptLine {
+  id            String  @id @default(uuid()) @db.Uuid
+  receiptId     String  @map("receipt_id") @db.Uuid
+  item          String
+  store         String  @default("")
+  quantity      Decimal @db.Decimal(10, 2)
+  unitPrice     Decimal @map("unit_price") @db.Decimal(12, 2)
+  paidAmount    Decimal @default(0) @map("paid_amount") @db.Decimal(12, 2)
+  pendingAmount Decimal @default(0) @map("pending_amount") @db.Decimal(12, 2)
+  position      Int
+
+  receipt JobReceipt @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+
+  @@index([receiptId])
+  @@map("job_receipt_lines")
+}
+
+// ─── Subcontractor purchase spreadsheet ──────────────────────
+
+model SubcontractorReceipt {
+  id              String   @id @default(uuid()) @db.Uuid
+  subcontractorId String   @map("subcontractor_id") @db.Uuid
+  fileName        String   @map("file_name")
+  storageKey      String?  @map("storage_key")
+  fileType        String?  @map("file_type")
+  /// Store and date read from the receipt.
+  store           String   @default("")
+  purchaseDate    DateTime @map("purchase_date") @db.Date
+  /// Reading | Read | Failed
+  status          String   @default("Reading")
+  uploadedById    String?  @map("uploaded_by") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  subcontractor Subcontractor           @relation(fields: [subcontractorId], references: [id], onDelete: Cascade)
+  purchases     SubcontractorPurchase[]
+
+  @@index([subcontractorId])
+  @@map("subcontractor_receipts")
+}
+
+model SubcontractorPurchase {
+  id              String  @id @default(uuid()) @db.Uuid
+  receiptId       String  @map("receipt_id") @db.Uuid
+  subcontractorId String  @map("subcontractor_id") @db.Uuid
+  item            String
+  quantity        Decimal @db.Decimal(10, 2)
+  unitPrice       Decimal @map("unit_price") @db.Decimal(12, 2)
+  /// Job number typed by the user; optional.
+  jobId           String? @map("job_id") @db.Uuid
+  position        Int
+
+  receipt       SubcontractorReceipt @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  subcontractor Subcontractor        @relation(fields: [subcontractorId], references: [id], onDelete: Cascade)
+  job           Job?                 @relation(fields: [jobId], references: [id], onDelete: SetNull)
+
+  @@index([subcontractorId])
+  @@map("subcontractor_purchases")
+}
+
+// ─── Vehicle check ───────────────────────────────────────────
+
+model Vehicle {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  checks VehicleCheck[]
+
+  @@map("vehicles")
+}
+
+model CheckPerson {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  checks VehicleCheck[]
+
+  @@map("check_people")
+}
+
+model VehicleCheckItem {
+  id        String   @id @default(uuid()) @db.Uuid
+  label     String
+  /// Daily | Weekly | Monthly
+  frequency String
+  position  Int
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  results VehicleCheckResult[]
+
+  @@map("vehicle_check_items")
+}
+
+model VehicleCheck {
+  id              String    @id @default(uuid()) @db.Uuid
+  date            DateTime  @db.Date
+  vehicleId       String?   @map("vehicle_id") @db.Uuid
+  checkedById     String?   @map("checked_by") @db.Uuid
+  lastServiceDate DateTime? @map("last_service_date") @db.Date
+  notes           String    @default("")
+  createdById     String?   @map("created_by") @db.Uuid
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  vehicle   Vehicle?             @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  checkedBy CheckPerson?         @relation(fields: [checkedById], references: [id], onDelete: SetNull)
+  results   VehicleCheckResult[]
+
+  @@index([date])
+  @@map("vehicle_checks")
+}
+
+model VehicleCheckResult {
+  checkId String @map("check_id") @db.Uuid
+  itemId  String @map("item_id") @db.Uuid
+  /// ok | issue  (no row = not checked)
+  result  String
+
+  check VehicleCheck     @relation(fields: [checkId], references: [id], onDelete: Cascade)
+  item  VehicleCheckItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([checkId, itemId])
+  @@map("vehicle_check_results")
+}
+
+// ─── Dry log (one per job; nested content kept as JSONB) ─────
+
+model DryLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  jobId         String   @unique @map("job_id") @db.Uuid
+  /// { info, levels[ { rooms[ { environment[], moisture[] } ] } ] } — see frontend/src/types/dryLog.ts
+  content       Json
+  updatedByName String   @default("") @map("updated_by_name")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  job      Job             @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  versions DryLogVersion[]
+
+  @@map("dry_logs")
+}
+
+model DryLogVersion {
+  id          String   @id @default(uuid()) @db.Uuid
+  dryLogId    String   @map("dry_log_id") @db.Uuid
+  savedById   String?  @map("saved_by") @db.Uuid
+  savedByName String   @map("saved_by_name")
+  note        String   @default("")
+  content     Json
+  savedAt     DateTime @default(now()) @map("saved_at")
+
+  dryLog  DryLog @relation(fields: [dryLogId], references: [id], onDelete: Cascade)
+  savedBy User?  @relation(fields: [savedById], references: [id], onDelete: SetNull)
+
+  @@index([dryLogId, savedAt])
+  @@map("dry_log_versions")
+}
+
+// ─── Settings ────────────────────────────────────────────────
+
+model CustomFieldDefinition {
+  id         String   @id @default(uuid()) @db.Uuid
+  label      String
+  /// Text | Number | Date | Dropdown
+  type       String
+  required   Boolean  @default(false)
+  /// Job | Client | Estimate
+  recordType String   @map("record_type")
+  options    String[] @default([])
+  position   Int
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("custom_field_definitions")
+}
+
+/// Key-value settings: company profile, payment tier defaults.
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("settings")
+}

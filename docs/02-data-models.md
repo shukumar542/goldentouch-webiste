@@ -1,6 +1,6 @@
 # ডাটা মডেল (ডাটাবেস ডিজাইনের জন্য)
 
-এখানে ফ্রন্টএন্ডের TypeScript টাইপ (`src/types/`) থেকে **প্রস্তাবিত ডাটাবেস টেবিল** দেওয়া হলো।
+এখানে ফ্রন্টএন্ডের TypeScript টাইপ (`frontend/src/types/`) থেকে **প্রস্তাবিত ডাটাবেস টেবিল** দেওয়া হলো।
 
 - **বাম কলাম** = ফ্রন্টএন্ডে এখন যে ফিল্ড আছে
 - **"ব্যাকএন্ডে"** = ব্যাকএন্ডে যেভাবে রাখা উচিত
@@ -129,7 +129,7 @@ pipeline_stages, custom_field_definitions, document_templates, settings  (কন
 
 **payment_tiers**: `subcontractor_id` (বা `job_subcontractor_id`), `label` (Upfront/Progress/Completion), `percent` decimal, `paid` bool, `paid_date` date, `notes`, `position`
 
-নিয়ম: সব ধাপের % যোগ = 100। টাকার হিসাব সেন্টে রাউন্ড হয়, **শেষ ধাপ বাকি টাকাটা নেয়** যাতে মোট ঠিক থাকে (`src/lib/subcontractorPayments.ts` দেখুন)।
+নিয়ম: সব ধাপের % যোগ = 100। টাকার হিসাব সেন্টে রাউন্ড হয়, **শেষ ধাপ বাকি টাকাটা নেয়** যাতে মোট ঠিক থাকে (`frontend/src/lib/subcontractorPayments.ts` দেখুন)।
 
 ## photos (`types/photo.ts`)
 
