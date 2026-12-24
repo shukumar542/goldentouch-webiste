@@ -10,8 +10,6 @@ import {
   ShieldCheck,
 } from "lucide-react"
 import { api, errorMessage } from "@/api/client"
-import { demoAccounts, DEMO_PASSWORD } from "@/features/auth/demoAccounts"
-import type { DemoRole } from "@/types/auth"
 
 export function LoginScreen({
   onLogin,
@@ -21,7 +19,6 @@ export function LoginScreen({
 }) {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [role, setRole] = useState<DemoRole>("Admin / Management")
   const [showPassword, setShowPassword] = useState(false)
   const [remember, setRemember] = useState(true)
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({})
@@ -55,15 +52,6 @@ export function LoginScreen({
     } finally {
       setBusy(false)
     }
-  }
-  const chooseDemo = (account: typeof demoAccounts[number]) => {
-    setRole(account.role)
-    setEmail(account.email)
-    setPassword(DEMO_PASSWORD)
-    setForgot(false)
-    setFailure("")
-    setErrors({})
-    setNotice(`${account.name}'s demo credentials are ready.`)
   }
   return (
     <div className="login-page">
@@ -118,7 +106,7 @@ export function LoginScreen({
             <p>
               {forgot
                 ? "Enter your email and we'll send you a link to choose a new password."
-                : "Enter your credentials or choose a demo account below."}
+                : "Enter the email and password for your account."}
             </p>
           </div>
           {notice && (
@@ -196,27 +184,9 @@ export function LoginScreen({
               {busy ? "Please wait…" : forgot ? "Send reset link" : "Sign In"} <ArrowRight size={17} />
             </button>
           </form>
-          <div className="login-divider">
-            <span>Quick demo access</span>
-          </div>
-          <div className="demo-accounts">
-            {demoAccounts.map((account) => (
-              <button
-                className={role === account.role ? "active" : ""}
-                key={account.role}
-                onClick={() => chooseDemo(account)}
-              >
-                <span>{account.icon}</span>
-                <div>
-                  <strong>{account.name}</strong>
-                  <small>{account.role}</small>
-                </div>
-              </button>
-            ))}
-          </div>
           <p className="login-disclaimer">
-            Demo accounts use the password {DEMO_PASSWORD}. Your role and access
-            come from your account.
+            Your role and access come from your account. Ask your administrator
+            if you need an account.
           </p>
         </div>
         <footer>

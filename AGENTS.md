@@ -55,7 +55,7 @@ src/
   lib/                  Pure helpers (currency, calendar dates, payment tiers, dry log, Excel/PDF/Word/ZIP export)
   components/           layout/ (Sidebar, Header, navigation) and ui/ (shared presentational components)
   features/
-    auth/               Login (real API), reset password, demo accounts
+    auth/               Login (real API), reset password
     dashboard/ jobs/ clients/ estimates/ subcontractors/ photos/ documents/ calendar/
     resources/          Job equipment, materials, vehicles, admin receipts
     subcontractor-sheet/  Purchase spreadsheet (useSubcontractorSheet → /subcontractor-sheet)
