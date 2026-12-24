@@ -3,6 +3,7 @@ import { Plus, X } from "lucide-react"
 import { api, errorMessage } from "@/api/client"
 import { toRole } from "@/api/adapters"
 import type { ApiClient, ApiRole, ApiSubcontractor, ApiUser } from "@/api/types"
+import { Skeleton } from "@/components/ui/Skeleton"
 import { SettingsTitle } from "@/features/settings/SettingsTitle"
 
 const ROLES: ApiRole[] = ["admin", "office_staff", "technician", "subcontractor", "client"]
@@ -16,12 +17,21 @@ export function UsersSettings({ notify }: { notify: (message: string) => void })
   const [clients, setClients] = useState<ApiClient[]>([])
   const [subs, setSubs] = useState<ApiSubcontractor[]>([])
   const [saving, setSaving] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  const [loadFailed, setLoadFailed] = useState(false)
 
   const load = () =>
     api
       .all<ApiUser>("/users")
-      .then(setUsers)
-      .catch((error) => notify(errorMessage(error)))
+      .then((list) => {
+        setUsers(list)
+        setLoadFailed(false)
+      })
+      .catch((error) => {
+        setLoadFailed(true)
+        notify(errorMessage(error))
+      })
+      .finally(() => setLoaded(true))
 
   useEffect(() => {
     void load()
@@ -153,6 +163,24 @@ export function UsersSettings({ notify }: { notify: (message: string) => void })
         </div>
       )}
       <div className="user-settings-list">
+        {!loaded &&
+          [0, 1, 2, 3].map((row) => (
+            <div key={row} aria-hidden="true">
+              <Skeleton width={36} height={36} radius={18} />
+              <span>
+                <Skeleton width={140} height={12} />
+                <Skeleton width={220} height={10} />
+              </span>
+            </div>
+          ))}
+        {loaded && loadFailed && !users.length && (
+          <p className="empty-note">
+            Users could not be loaded.{" "}
+            <button className="link-button" onClick={() => void load()}>
+              Try again
+            </button>
+          </p>
+        )}
         {users.map((user) => (
           <div key={user.id}>
             <div className="client-avatar">{user.initials}</div>

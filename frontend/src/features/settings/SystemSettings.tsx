@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Save } from "lucide-react"
 import { api, errorMessage } from "@/api/client"
+import { Skeleton } from "@/components/ui/Skeleton"
 import { SettingsTitle } from "@/features/settings/SettingsTitle"
 
 type System = { companyName: string; primaryEmail: string; phone: string; currency: string; dateFormat: string }
@@ -13,9 +14,25 @@ export function SystemSettings({
 }) {
   const [form, setForm] = useState<System>({ companyName: "", primaryEmail: "", phone: "", currency: "USD", dateFormat: "MMM D, YYYY" })
   const [saving, setSaving] = useState(false)
+  // Save stays off until the real values are in, so an early click can't blank them.
+  const [loaded, setLoaded] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  const load = () =>
+    api.get<System>("/settings/system").then(
+      (system) => {
+        setForm(system)
+        setFailed(false)
+        setLoaded(true)
+      },
+      (error) => {
+        setFailed(true)
+        notify(errorMessage(error))
+      },
+    )
 
   useEffect(() => {
-    api.get<System>("/settings/system").then(setForm, (error) => notify(errorMessage(error)))
+    void load()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = async () => {
@@ -37,6 +54,17 @@ export function SystemSettings({
         title="System settings"
         text="Company identity and formatting."
       />
+      {!loaded && !failed && (
+        <div className="system-form" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((row) => (
+            <label key={row}>
+              <Skeleton width={110} height={10} />
+              <Skeleton height={38} />
+            </label>
+          ))}
+        </div>
+      )}
+      {loaded && (
       <div className="system-form">
         <label>
           Company name
@@ -65,8 +93,17 @@ export function SystemSettings({
           </select>
         </label>
       </div>
+      )}
+      {failed && !loaded && (
+        <p className="empty-note">
+          System settings could not be loaded.{" "}
+          <button className="link-button" onClick={() => void load()}>
+            Try again
+          </button>
+        </p>
+      )}
       <p className="settings-note">Email is used for password resets, signing links, estimates and dry log reports. SMS is not connected yet; schedule notifications appear in the app.</p>
-      <button className="button primary" disabled={saving || !form.companyName} onClick={save}>
+      <button className="button primary" disabled={!loaded || saving || !form.companyName} onClick={save}>
         <Save size={15} /> {saving ? "Saving…" : "Save Settings"}
       </button>
     </>

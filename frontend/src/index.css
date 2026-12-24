@@ -382,6 +382,8 @@
 .menu-popover button { width: 100%; padding: 9px 10px; color: #344054; border: 0; border-radius: 5px; background: white; font-size: 13px; text-align: left; }
 .menu-popover button:hover { background: var(--soft); }
 .profile-popover { z-index: 40; width: 170px; }
+.empty-note { margin: 12px 0; padding: 14px; color: #6b7686; border: 1px dashed #d8dde5; border-radius: 8px; background: #fbfbfc; font-size: 13px; text-align: center; }
+.link-button { padding: 0; color: #a27424; border: 0; background: none; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .portal-account { position: relative; }
 .profile-popover button { display: flex; align-items: center; gap: 8px; }
 .main { padding: 28px; }

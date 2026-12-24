@@ -42,7 +42,7 @@ export function SettingsModule({
   auditEntries: AuditEntry[]
   onStages: (stages: string[]) => void
   onCustomFields: (fields: CustomFieldDefinition[]) => void
-  onPaymentConfig: (percentages: number[]) => void
+  onPaymentConfig: (percentages: number[]) => Promise<void> | void
   notify: (message: string) => void
 }) {
   const [active, setActive] = useQueryTab("section", settingsNav.map(([label]) => label), "Pipeline")

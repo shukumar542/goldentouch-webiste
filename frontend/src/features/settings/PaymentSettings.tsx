@@ -1,15 +1,29 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { AlertTriangle, Check, Save } from "lucide-react"
+import { api, errorMessage } from "@/api/client"
+import { Skeleton } from "@/components/ui/Skeleton"
 import { SettingsTitle } from "@/features/settings/SettingsTitle"
 
 export function PaymentSettings({
   onSave,
   notify,
 }: {
-  onSave: (percentages: number[]) => void
+  onSave: (percentages: number[]) => Promise<void> | void
   notify: (message: string) => void
 }) {
   const [values, setValues] = useState([33.3, 33.3, 33.4])
+  // Show the saved split, not a fixed one; Save waits until it has loaded.
+  const [loaded, setLoaded] = useState(false)
+  const [saving, setSaving] = useState(false)
+  useEffect(() => {
+    api
+      .get<{ percentages: number[] }>("/settings/payment-defaults")
+      .then(({ percentages }) => {
+        if (percentages?.length === 3) setValues(percentages.map(Number))
+        setLoaded(true)
+      })
+      .catch((error) => notify(errorMessage(error)))
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const total = values.reduce((sum, value) => sum + value, 0)
   const valid = Math.abs(total - 100) < 0.001
   return (
@@ -29,6 +43,18 @@ export function PaymentSettings({
           </span>
         </div>
       </div>
+      {!loaded && (
+        <div className="default-tiers" aria-hidden="true">
+          {[0, 1, 2].map((row) => (
+            <label key={row}>
+              <Skeleton width={50} height={10} />
+              <Skeleton width={90} height={14} />
+              <Skeleton height={38} />
+            </label>
+          ))}
+        </div>
+      )}
+      {loaded && (
       <div className="default-tiers">
         {["Upfront", "Progress", "Completion"].map((label, index) => (
           <label key={label}>
@@ -52,14 +78,23 @@ export function PaymentSettings({
           </label>
         ))}
       </div>
+      )}
+      <p className="settings-note">
+        Saving also updates the tier percentages of every current subcontractor.
+      </p>
       <button
         className="button primary"
-        disabled={!valid}
-        onClick={() => {
-          onSave(values)
+        disabled={!loaded || !valid || saving}
+        onClick={async () => {
+          setSaving(true)
+          try {
+            await onSave(values)
+          } finally {
+            setSaving(false)
+          }
         }}
       >
-        <Save size={15} /> Save Payment Defaults
+        <Save size={15} /> {saving ? "Saving…" : "Save Payment Defaults"}
       </button>
     </>
   )
