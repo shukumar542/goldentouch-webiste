@@ -577,6 +577,11 @@ function App() {
           notifications={isAdmin ? notifications : []}
           onReadNotifications={crm.readNotifications}
           onRole={signOut}
+          onSettings={
+            allNavItems.some((item) => item.label === "Settings" && canSeeNavItem(item, role))
+              ? () => setActiveNav("Settings")
+              : undefined
+          }
           query={query}
           onQuery={setQuery}
           onMenu={() => setSidebarOpen(true)}

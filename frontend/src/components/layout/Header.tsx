@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { ChevronDown, Download, Menu, Plus, Search } from "lucide-react"
+import { ChevronDown, Download, LogOut, Menu, Plus, Search, Settings } from "lucide-react"
 import { NotificationsMenu } from "@/components/layout/NotificationsMenu"
 import type { DemoRole } from "@/types/auth"
 import type { AppNotification } from "@/types/notification"
@@ -16,6 +16,7 @@ export function Header({
   onNew,
   onExport,
   onRole,
+  onSettings,
 }: {
   role: DemoRole
   userName: string
@@ -28,8 +29,28 @@ export function Header({
   onNew: () => void
   onExport: (kind: string) => void
   onRole: () => void
+  /** Opens Settings; left out for roles that can't see it. */
+  onSettings?: () => void
 }) {
   const [exportOpen, setExportOpen] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
+  const profileRef = useRef<HTMLDivElement>(null)
+  // Close the profile menu on an outside click or Escape.
+  useEffect(() => {
+    if (!profileOpen) return
+    const onDown = (event: MouseEvent) => {
+      if (!profileRef.current?.contains(event.target as Node)) setProfileOpen(false)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setProfileOpen(false)
+    }
+    document.addEventListener("mousedown", onDown)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("mousedown", onDown)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [profileOpen])
   const searchRef = useRef<HTMLInputElement>(null)
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform)
   // Ctrl+K (⌘K on Mac) jumps to the search box; Escape clears and leaves it.
@@ -101,7 +122,13 @@ export function Header({
           notifications={notifications}
           onOpen={onReadNotifications}
         />
-        <button className="header-profile" onClick={onRole}>
+        <div className="export-menu" ref={profileRef}>
+        <button
+          className="header-profile"
+          aria-haspopup="menu"
+          aria-expanded={profileOpen}
+          onClick={() => setProfileOpen(!profileOpen)}
+        >
           <div className="avatar">
             {userInitials}
           </div>
@@ -113,6 +140,31 @@ export function Header({
           </div>
           <ChevronDown size={14} />
         </button>
+          {profileOpen && (
+            <div className="menu-popover profile-popover" role="menu">
+              {onSettings && (
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    setProfileOpen(false)
+                    onSettings()
+                  }}
+                >
+                  <Settings size={15} /> Settings
+                </button>
+              )}
+              <button
+                role="menuitem"
+                onClick={() => {
+                  setProfileOpen(false)
+                  onRole()
+                }}
+              >
+                <LogOut size={15} /> Sign out
+              </button>
+            </div>
+          )}
+        </div>
         <button className="button primary header-new" onClick={onNew}>
           <Plus size={17} /> New Job
         </button>
