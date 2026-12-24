@@ -28,6 +28,7 @@ import type { Job } from "@/types/job"
 import type { PhotoCategory, PropertyPhoto } from "@/types/photo"
 import type { JobResourceRecord } from "@/types/resources"
 import type { AppNotification } from "@/types/notification"
+import { usePathTab } from "@/lib/router"
 
 const technicianNav = [
   { label: "My Jobs", icon: <BriefcaseBusiness size={18} /> },
@@ -79,7 +80,8 @@ export function TechnicianPortal({
   /** Signed-in technician. */
   user: { name: string; initials: string; email: string; phone: string }
 }) {
-  const [active, setActive] = useState("My Jobs")
+  // The open tab lives in the address (/schedule, /photos …) so a reload stays on it.
+  const [active, setActive] = usePathTab(technicianNav.map((item) => item.label), "My Jobs")
   const [selected, setSelected] = useState<Job | null>(null)
   // The server only returns this technician's jobs and events.
   const assigned = jobs

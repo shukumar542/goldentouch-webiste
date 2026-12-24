@@ -11,9 +11,31 @@
     <link rel="icon" type="image/jpeg" href="/logo.jpg" />
     <link rel="apple-touch-icon" href="/logo.jpg" />
     <title>Golden Touch Restoration CRM</title>
+    <style>
+      /* First-paint skeleton, shown until the app script runs (React replaces #root's content). */
+      .boot { min-height: 100vh; display: flex; background: #f4f6f8; font-family: system-ui, sans-serif; }
+      .boot-side { width: 250px; flex-shrink: 0; background: #111827; }
+      .boot-main { flex: 1; padding: 100px 28px 28px; display: flex; flex-direction: column; gap: 18px; }
+      .boot-bar { height: 14px; border-radius: 6px; background: linear-gradient(90deg, #e7eaef 0%, #f3f5f8 45%, #e7eaef 90%); background-size: 200% 100%; animation: boot 1.3s ease-in-out infinite; }
+      .boot-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+      .boot-card { height: 96px; border-radius: 10px; background: #fff; border: 1px solid #e5e8ed; }
+      .boot-panel { height: 380px; border-radius: 10px; background: #fff; border: 1px solid #e5e8ed; }
+      @keyframes boot { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+      @media (max-width: 900px) { .boot-side { display: none; } .boot-main { padding-top: 84px; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" role="status" aria-label="Loading">
+        <div class="boot-side"></div>
+        <div class="boot-main">
+          <div class="boot-bar" style="width: 120px; height: 10px"></div>
+          <div class="boot-bar" style="width: 280px; height: 26px"></div>
+          <div class="boot-cards"><div class="boot-card"></div><div class="boot-card"></div><div class="boot-card"></div><div class="boot-card"></div></div>
+          <div class="boot-panel"></div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

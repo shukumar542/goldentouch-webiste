@@ -19,6 +19,9 @@ import type { CalendarEvent } from "@/types/calendar"
 import type { Client } from "@/types/client"
 import type { Job } from "@/types/job"
 import type { PeopleOptions } from "@/types/people"
+import { useQueryTab } from "@/lib/router"
+
+const CALENDAR_VIEWS = ["Month", "Week", "Day", "Crew Assignment"] as const
 
 export function WorkCalendarModule({
   events,
@@ -40,7 +43,7 @@ export function WorkCalendarModule({
   /** Sends in-app notifications to the event's technicians. */
   onNotify?: (eventId: string) => void
 }) {
-  const [view, setView] = useState("Month")
+  const [view, setView] = useQueryTab("view", CALENDAR_VIEWS, "Month")
   const [cursor, setCursor] = useState(today)
   const [editing, setEditing] = useState<CalendarEvent | null>(null)
   const [selected, setSelected] = useState<CalendarEvent | null>(null)
@@ -110,7 +113,7 @@ export function WorkCalendarModule({
             </button>
           </div>
           <div className="view-switcher">
-            {["Month", "Week", "Day", "Crew Assignment"].map((item) => (
+            {CALENDAR_VIEWS.map((item) => (
               <button
                 className={view === item ? "active" : ""}
                 key={item}

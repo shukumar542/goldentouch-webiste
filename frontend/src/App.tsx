@@ -26,7 +26,7 @@ import { EstimatesModule } from "@/features/estimates/EstimatesModule"
 import { DryLogWorkspace } from "@/features/dry-log/DryLogWorkspace"
 import { useDryLogs } from "@/features/dry-log/useDryLogs"
 import { JobCalendarView } from "@/features/jobs/JobCalendarView"
-import { JobDetailsPage } from "@/features/jobs/JobDetailsPage"
+import { JobDetailsPage, jobDetailTabs } from "@/features/jobs/JobDetailsPage"
 import { JobKanban } from "@/features/jobs/JobKanban"
 import { JobTable } from "@/features/jobs/JobTable"
 import { NewJobModal } from "@/features/jobs/NewJobModal"
@@ -48,6 +48,9 @@ import { dayFromDisplay, displayDay, today } from "@/lib/calendarDates"
 import { downloadExcel, isoToDate, type ExcelColumn } from "@/lib/excel"
 import type { PeopleOptions } from "@/types/people"
 import { plural } from "@/lib/plural"
+import { allNavItems, canSeeNavItem, NAV_LABELS } from "@/components/layout/navigation"
+import { labelFromSlug, navigate, slugify, useLocation, useQueryTab } from "@/lib/router"
+import { AppShellSkeleton, PageSkeleton, PortalSkeleton } from "@/components/ui/Skeleton"
 
 /** Public pages opened from emails: /reset-password?token=… and /sign?token=… */
 const publicPage = (() => {
@@ -71,6 +74,7 @@ function App() {
     if (tokenStore.get()) api.post("/auth/logout").catch(() => undefined)
     tokenStore.clear()
     setUser(null)
+    navigate("/", true)
   }, [])
 
   // Restore the session from a saved token; any 401 later signs out.
@@ -130,7 +134,10 @@ function App() {
     onError: showToast,
   })
   const dryLogs = useDryLogs({ enabled: isStaff || user?.role === "technician", onError: showToast })
-  const [view, setView] = useState<ViewMode>("kanban")
+  // Board / List / Calendar on the dashboard is kept in the address (?view=list).
+  const [viewLabel, setViewLabel] = useQueryTab("view", ["Board", "List", "Calendar"] as const, "Board")
+  const view: ViewMode = viewLabel === "List" ? "table" : viewLabel === "Calendar" ? "calendar" : "kanban"
+  const setView = (mode: ViewMode) => setViewLabel(mode === "table" ? "List" : mode === "calendar" ? "Calendar" : "Board")
   const [query, setQuery] = useState("")
   const [stageFilter, setStageFilter] = useState<Stage | "All stages">(
     "All stages",
@@ -138,13 +145,25 @@ function App() {
   const [typeFilter, setTypeFilter] = useState<JobType | "All types">(
     "All types",
   )
-  const [selectedJob, setSelectedJob] = useState<Job | null>(null)
+  // The open page lives in the address: /clients, /jobs/GTR-1048?tab=dry-log … (reload keeps you there).
+  const location = useLocation()
+  const routeJobId = location.segments[0] === "jobs" ? location.segments[1] : undefined
+  const selectedJob = routeJobId ? (jobs.find((job) => job.id === routeJobId) ?? null) : null
+  const setSelectedJob = (job: Job | null) => {
+    if (job) navigate(routeJobId === job.id ? `${location.path}${window.location.search}` : `/jobs/${job.id}`)
+    else navigate("/")
+  }
   const [jobActivity, setJobActivity] = useState<AuditEntry[]>([])
-  const [detailTab, setDetailTab] = useState("Overview")
+  const detailTab = labelFromSlug(jobDetailTabs, location.params.get("tab") ?? undefined, "Overview")
+  const setDetailTab = (tab: string) =>
+    routeJobId && navigate(`/jobs/${routeJobId}${tab === "Overview" ? "" : `?tab=${slugify(tab)}`}`, true)
   const [newJobOpen, setNewJobOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [activeNav, setActiveNav] = useState("Dashboard")
+  const routeNav = routeJobId ? "Dashboard" : labelFromSlug(NAV_LABELS, location.segments[0], "Dashboard")
+  // Pages someone may not open (e.g. Settings for office staff) fall back to the dashboard.
+  const activeNav = allNavItems.some((item) => item.label === routeNav && canSeeNavItem(item, role)) ? routeNav : "Dashboard"
+  const setActiveNav = (label: string) => navigate(label === "Dashboard" ? "/" : `/${slugify(label)}`)
   const [calendarMonth, setCalendarMonth] = useState(today)
   const [carrierFilter, setCarrierFilter] = useState("All carriers")
   const [paymentFilter, setPaymentFilter] = useState("All payments")
@@ -161,20 +180,12 @@ function App() {
     onError: showToast,
   })
 
-  // Reset the screen (and scroll) when someone signs in or out.
+  // Scroll to the top when someone signs in or out. The page itself comes from the address,
+  // so a reload stays where you were; signing out returns to "/".
   useEffect(() => {
     window.scrollTo(0, 0)
-    setSelectedJob(null)
-    setActiveNav("Dashboard")
     setNewJobOpen(false)
   }, [user?.id])
-
-  // Keep the open job in sync with the server copy.
-  useEffect(() => {
-    if (!selectedJob) return
-    const fresh = jobs.find((job) => job.id === selectedJob.id)
-    if (fresh && fresh !== selectedJob) setSelectedJob(fresh)
-  }, [jobs]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Activity tab: the job's audit history from the server.
   const refreshActivity = useCallback(
@@ -367,7 +378,7 @@ function App() {
     )
   }
 
-  if (booting) return <div className="app-status">Loading your workspace…</div>
+  if (booting) return <AppShellSkeleton />
 
   if (!user) return <LoginScreen onLogin={login} />
 
@@ -387,6 +398,9 @@ function App() {
       </div>
     )
   }
+
+  // Portals show a skeleton of their layout until the first load finishes.
+  if (!isStaff && !crm.ready) return <PortalSkeleton />
 
   if (user.role === "technician") {
     return (
@@ -572,7 +586,9 @@ function App() {
           }
         />
         <main className="main">
-          {activeNav === "Dashboard" ? (
+          {!crm.ready ? (
+            <PageSkeleton page={activeNav} />
+          ) : activeNav === "Dashboard" ? (
             selectedJob ? (
               <JobDetailsPage
                 job={selectedJob}
@@ -619,7 +635,6 @@ function App() {
                 client={clients.find((client) => client.name === selectedJob.client)}
                 onOpenModule={(module) => {
                   setQuery(selectedJob.id)
-                  setSelectedJob(null)
                   setActiveNav(module)
                 }}
                 onMove={(stage) => void moveJob(selectedJob.id, stage)}

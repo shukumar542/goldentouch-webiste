@@ -15,6 +15,7 @@ import { TemplatesView } from "@/features/documents/TemplatesView"
 import type { Client } from "@/types/client"
 import type { DocumentStatus, DocumentTemplate, VaultDocument } from "@/types/document"
 import type { Job } from "@/types/job"
+import { useQueryTab } from "@/lib/router"
 
 export function DocumentsModule({
   documents,
@@ -41,7 +42,7 @@ export function DocumentsModule({
   onStatus: (id: string, status: DocumentStatus) => Promise<boolean>
   notify: (message: string) => void
 }) {
-  const [tab, setTab] = useState("Documents")
+  const [tab, setTab] = useQueryTab("tab", ["Documents", "Templates"], "Documents")
   const [status, setStatus] = useState<DocumentStatus | "All statuses">(
     "All statuses",
   )

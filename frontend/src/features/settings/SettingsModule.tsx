@@ -15,6 +15,7 @@ import { SystemSettings } from "@/features/settings/SystemSettings"
 import { UsersSettings } from "@/features/settings/UsersSettings"
 import type { Job } from "@/types/job"
 import type { AuditEntry, CustomFieldDefinition } from "@/types/settings"
+import { useQueryTab } from "@/lib/router"
 
 const settingsNav = [
   ["Pipeline", ListChecks],
@@ -44,7 +45,7 @@ export function SettingsModule({
   onPaymentConfig: (percentages: number[]) => void
   notify: (message: string) => void
 }) {
-  const [active, setActive] = useState("Pipeline")
+  const [active, setActive] = useQueryTab("section", settingsNav.map(([label]) => label), "Pipeline")
   return (
     <>
       <div className="page-heading">

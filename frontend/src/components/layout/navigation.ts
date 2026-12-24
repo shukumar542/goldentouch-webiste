@@ -44,3 +44,7 @@ export const navItems: NavItem[] = [
 
 export const canSeeNavItem = (item: NavItem, role: DemoRole) =>
   !item.roles || item.roles.includes(role)
+
+/** Every page, including sub-items, in menu order. */
+export const allNavItems: NavItem[] = navItems.flatMap((item) => [item, ...(item.children ?? [])])
+export const NAV_LABELS = allNavItems.map((item) => item.label)

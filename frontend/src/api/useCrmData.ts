@@ -46,6 +46,8 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
   const staff = role === "admin" || role === "office_staff"
 
   const [loading, setLoading] = useState(false)
+  /** True once the first load for this user has finished (until then screens show skeletons). */
+  const [ready, setReady] = useState(false)
   const [loadError, setLoadError] = useState("")
   const [jobs, setJobs] = useState<Job[]>([])
   const [clients, setClients] = useState<Client[]>([])
@@ -152,10 +154,12 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
       setLoadError(errorMessage(error))
     } finally {
       setLoading(false)
+      setReady(true)
     }
   }, [user?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
+    setReady(false)
     void reload()
   }, [reload])
 
@@ -452,6 +456,7 @@ export function useCrmData(user: Api.ApiUser | null, notify: (message: string) =
 
   return {
     loading,
+    ready,
     loadError,
     jobs,
     clients,

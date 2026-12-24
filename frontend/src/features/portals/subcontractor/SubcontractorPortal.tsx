@@ -26,6 +26,7 @@ import type { PropertyPhoto } from "@/types/photo"
 import type { Subcontractor } from "@/types/subcontractor"
 import type { AppNotification } from "@/types/notification"
 import { plural } from "@/lib/plural"
+import { usePathTab } from "@/lib/router"
 
 const subcontractorNav = [
   { label: "Assigned Jobs", icon: <BriefcaseBusiness size={18} /> },
@@ -65,7 +66,8 @@ export function SubcontractorPortal({
   /** Opens the file picker and uploads progress photos to the job. */
   onUploadPhotos?: (jobId: string) => void
 }) {
-  const [active, setActive] = useState("Assigned Jobs")
+  // The open tab lives in the address (/schedule, /photos …) so a reload stays on it.
+  const [active, setActive] = usePathTab(subcontractorNav.map((item) => item.label), "Assigned Jobs")
   const [uploadJob, setUploadJob] = useState("")
   const [selected, setSelected] = useState<Job | null>(null)
   const assigned = jobs.filter((job) => subcontractor.jobIds.includes(job.id))

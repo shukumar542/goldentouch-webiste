@@ -18,6 +18,7 @@ import type { Client } from "@/types/client"
 import type { DocumentStatus, VaultDocument } from "@/types/document"
 import type { Job } from "@/types/job"
 import type { AppNotification } from "@/types/notification"
+import { usePathTab } from "@/lib/router"
 
 const clientNav = [
   { label: "Documents", icon: <FileSignature size={18} /> },
@@ -60,7 +61,8 @@ export function ClientPortal({
     if (index === stages.length - 1) return 4
     return 1 + Math.min(2, Math.round((index / (stages.length - 1)) * 3))
   }
-  const [active, setActive] = useState("Documents")
+  // The open tab lives in the address (/schedule, /photos …) so a reload stays on it.
+  const [active, setActive] = usePathTab(clientNav.map((item) => item.label), "Documents")
   const [signing, setSigning] = useState<VaultDocument | null>(null)
   const ownJobs = jobs.filter((job) => job.client === client.name)
   const ownDocuments = documents.filter(

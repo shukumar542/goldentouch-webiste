@@ -66,6 +66,8 @@ src/
   styles/               Extra global CSS imported from index.css (sheets.css, dryLog.css)
 ```
 
+- The open page lives in the URL (`src/lib/router.ts`): `/clients-and-claims`, `/jobs/GTR-1048?tab=dry-log`, `/settings?section=users-and-roles`, portal tabs like `/schedule`. Reload and Back keep the page. Use `navigate()`, `usePathTab()` or `useQueryTab()` instead of local `useState` for page-level tabs.
+- While the first data load runs, screens show skeletons (`components/ui/Skeleton.tsx`, `crm.ready`); `index.html` has a first-paint skeleton.
 - Screens keep using `src/types`; `api/adapters.ts` converts. Add new API calls to `useCrmData` (or the feature hook) rather than inside components.
 - Public pages: `/reset-password?token=` and `/sign?token=` (e-sign link) render before login.
 

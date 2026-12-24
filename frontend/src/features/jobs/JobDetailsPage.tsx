@@ -22,7 +22,7 @@ import type { Job, Stage } from "@/types/job"
 import type { JobResourceRecord } from "@/types/resources"
 import type { AuditEntry, CustomFieldDefinition } from "@/types/settings"
 
-const jobDetailTabs = [
+export const jobDetailTabs = [
   "Overview",
   "Dry Log",
   "Materials Used",
