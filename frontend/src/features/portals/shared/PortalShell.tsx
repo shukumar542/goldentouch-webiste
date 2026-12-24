@@ -1,5 +1,5 @@
-import { type ReactNode, useState } from "react"
-import { ChevronRight, LogOut, Menu, X } from "lucide-react"
+import { type ReactNode, useEffect, useRef, useState } from "react"
+import { ChevronDown, LogOut, Menu, User, X } from "lucide-react"
 import { NotificationsMenu } from "@/components/layout/NotificationsMenu"
 import { BrandLogo } from "@/components/ui/BrandLogo"
 import type { AppNotification } from "@/types/notification"
@@ -30,6 +30,25 @@ export function PortalShell({
   children: ReactNode
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [accountOpen, setAccountOpen] = useState(false)
+  const accountRef = useRef<HTMLDivElement>(null)
+  const hasProfile = nav.some((item) => item.label === "Profile")
+  // Close the account menu on an outside click or Escape.
+  useEffect(() => {
+    if (!accountOpen) return
+    const onDown = (event: MouseEvent) => {
+      if (!accountRef.current?.contains(event.target as Node)) setAccountOpen(false)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setAccountOpen(false)
+    }
+    document.addEventListener("mousedown", onDown)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("mousedown", onDown)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [accountOpen])
   return (
     <div className="portal-shell">
       {menuOpen && (
@@ -91,10 +110,41 @@ export function PortalShell({
             notifications={notifications}
             onOpen={onReadNotifications}
           />
-          <button className="portal-role-button" onClick={onSwitchRole}>
-            {identity}
-            <ChevronRight size={14} />
-          </button>
+          <div className="portal-account" ref={accountRef}>
+            <button
+              className="portal-role-button"
+              aria-haspopup="menu"
+              aria-expanded={accountOpen}
+              onClick={() => setAccountOpen(!accountOpen)}
+            >
+              {identity}
+              <ChevronDown size={14} />
+            </button>
+            {accountOpen && (
+              <div className="menu-popover profile-popover" role="menu">
+                {hasProfile && (
+                  <button
+                    role="menuitem"
+                    onClick={() => {
+                      setAccountOpen(false)
+                      onNav("Profile")
+                    }}
+                  >
+                    <User size={15} /> My profile
+                  </button>
+                )}
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    setAccountOpen(false)
+                    onSwitchRole()
+                  }}
+                >
+                  <LogOut size={15} /> Sign out
+                </button>
+              </div>
+            )}
+          </div>
         </header>
         <main className="portal-main">{children}</main>
       </div>

@@ -76,7 +76,7 @@
   .role-grid { grid-template-columns: 1fr; }
   .role-grid > button { min-height: 88px; }
   .portal-topbar { height: 60px; padding: 0 12px; }
-  .portal-role-button { display: none; }
+  .portal-account { display: none; }
   .portal-main { padding: 18px 12px 82px; }
   .portal-heading h1 { font-size: 22px; }
   .portal-bottom-nav { position: fixed; z-index: 40; right: 0; bottom: 0; left: 0; height: 66px; padding: 5px 4px max(5px, env(safe-area-inset-bottom)); display: flex; justify-content: space-around; border-top: 1px solid var(--line); background: rgba(255,255,255,.98); }
@@ -382,6 +382,7 @@
 .menu-popover button { width: 100%; padding: 9px 10px; color: #344054; border: 0; border-radius: 5px; background: white; font-size: 13px; text-align: left; }
 .menu-popover button:hover { background: var(--soft); }
 .profile-popover { z-index: 40; width: 170px; }
+.portal-account { position: relative; }
 .profile-popover button { display: flex; align-items: center; gap: 8px; }
 .main { padding: 28px; }
 .page-heading { margin-bottom: 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
