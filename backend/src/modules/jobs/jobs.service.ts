@@ -6,6 +6,7 @@ import { conflict, notFound, unprocessable } from "../../utils/AppError.js"
 import { formatJobNumber, isoDate, money, parseJobNumber } from "../../utils/format.js"
 import { pageMeta, toSkipTake } from "../../utils/pagination.js"
 import { diff, recordAudit } from "../audit/audit.service.js"
+import { notifyUsers } from "../notifications/notifications.service.js"
 import { jobScope } from "./jobs.scope.js"
 import { jobInclude, toJobDto, type JobWithRelations } from "./jobs.serializer.js"
 import type { createJobSchema, listJobsQuery, updateJobSchema } from "./jobs.schemas.js"
@@ -14,6 +15,21 @@ type CreateJobInput = z.infer<typeof createJobSchema>
 type UpdateJobInput = z.infer<typeof updateJobSchema>
 
 const IN_PROGRESS_STAGE = "In Progress"
+
+/** In-app notice for technicians who were just put on a job (not the person doing it). */
+async function notifyAssigned(db: Db, user: AuthUser, userIds: string[], job: { id: string; number: number; propertyAddress: string | null }) {
+  await notifyUsers(
+    db,
+    userIds.filter((id) => id !== user.id),
+    {
+      title: "New job assignment",
+      message: `${formatJobNumber(job.number)}${job.propertyAddress ? ` · ${job.propertyAddress}` : ""}`,
+      type: "assignment",
+      recordType: "Job",
+      recordId: job.id,
+    },
+  )
+}
 
 /** `:id` may be the uuid or the job number ("GTR-1048"). */
 function idWhere(idOrNumber: string): Prisma.JobWhereInput {
@@ -200,6 +216,7 @@ export async function createJob(user: AuthUser, input: CreateJobInput) {
       recordId: created.id,
       after: { jobNumber: formatJobNumber(created.number), ...snapshot(created) },
     })
+    await notifyAssigned(tx, user, technicianIds, created)
     return toJobDto(created, user)
   })
 }
@@ -214,7 +231,10 @@ export async function updateJob(user: AuthUser, idOrNumber: string, input: Updat
     const technicianIds = input.technicianIds && (await checkTechnicians(tx, input.technicianIds))
     const subcontractors = input.subcontractors && (await checkSubcontractors(tx, input.subcontractors))
 
+    let addedTechnicians: string[] = []
     if (technicianIds) {
+      const before = new Set((await tx.jobTechnician.findMany({ where: { jobId: existing.id }, select: { userId: true } })).map((t) => t.userId))
+      addedTechnicians = technicianIds.filter((id) => !before.has(id))
       await tx.jobTechnician.deleteMany({ where: { jobId: existing.id } })
       await tx.jobTechnician.createMany({ data: technicianIds.map((userId) => ({ jobId: existing.id, userId })) })
     }
@@ -255,6 +275,7 @@ export async function updateJob(user: AuthUser, idOrNumber: string, input: Updat
         after: changes.after,
       })
     }
+    await notifyAssigned(tx, user, addedTechnicians, updated)
     return toJobDto(updated, user)
   })
 }

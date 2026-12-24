@@ -243,10 +243,7 @@ export function TechnicianPortal({
             onProgress(selected.id, note)
             setSelected(null)
           }}
-          onPhoto={(category) => {
-            onPhoto(selected.id, category)
-            notify("Field photo added to the connected job gallery")
-          }}
+          onPhoto={(category) => onPhoto(selected.id, category)}
         />
       )}
     </PortalShell>

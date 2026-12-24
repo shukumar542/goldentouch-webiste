@@ -22,7 +22,11 @@ export function GenerateDocument({
   const [jobId, setJobId] = useState(jobs[0].id)
   const [template, setTemplate] = useState(templates[0]?.name ?? "")
   const job = jobs.find((item) => item.id === jobId) || jobs[0]
-  const client = clients.find((item) => item.name === job.client) || clients[0]
+  // No fallback to another client: a wrong match would email someone else.
+  const client = clients.find((item) => item.name === job.client)
+  const [recipient, setRecipient] = useState(client?.email ?? "")
+  useEffect(() => setRecipient(client?.email ?? ""), [client?.email])
+  const recipientValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient.trim())
   const body = templates.find((item) => item.name === template)?.body ?? ""
   const populated = fillTemplate(body, templateValues(job))
   const [edited, setEdited] = useState("")
@@ -35,7 +39,7 @@ export function GenerateDocument({
     template,
     created: "",
     sent: "",
-    recipient: client.email,
+    recipient: recipient.trim(),
     status: "Draft",
     content: edited,
     updated: "Just now",
@@ -135,10 +139,23 @@ export function GenerateDocument({
                 {template} will be saved to {job.client} and {job.id} as a
                 draft.
               </p>
-              <div>
-                <span>Recipient</span>
-                <strong>{client.email}</strong>
-              </div>
+              <label className="finalize-recipient">
+                <span>Recipient email (for e-sign)</span>
+                <input
+                  type="email"
+                  value={recipient}
+                  onChange={(event) => setRecipient(event.target.value)}
+                  placeholder="client@example.com"
+                />
+                {!recipient.trim() ? (
+                  <small>
+                    This client has no email on file. Add one here, or the
+                    document can't be sent for signature.
+                  </small>
+                ) : (
+                  !recipientValid && <small>Enter a valid email address.</small>
+                )}
+              </label>
             </div>
           )}
         </div>
@@ -158,7 +175,11 @@ export function GenerateDocument({
               Continue <ChevronRight size={15} />
             </button>
           ) : (
-            <button className="button primary" onClick={() => onSave(document)}>
+            <button
+              className="button primary"
+              disabled={Boolean(recipient.trim()) && !recipientValid}
+              onClick={() => onSave(document)}
+            >
               <Check size={15} /> Generate Document
             </button>
           )}
