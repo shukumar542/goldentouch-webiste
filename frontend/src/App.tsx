@@ -636,6 +636,7 @@ function App() {
                   />
                 }
                 onBack={() => setSelectedJob(null)}
+                onActivity={() => refreshActivity(selectedJob.id)}
                 people={people}
                 client={clients.find((client) => client.name === selectedJob.client)}
                 onOpenModule={(module) => {

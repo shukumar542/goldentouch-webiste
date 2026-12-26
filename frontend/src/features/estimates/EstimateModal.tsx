@@ -6,6 +6,7 @@ import { formatCurrency } from "@/lib/format"
 import type { Client } from "@/types/client"
 import type { Estimate, EstimateLineItem, EstimateStatus } from "@/types/estimate"
 import type { Job } from "@/types/job"
+import { SERVICE_TYPES, type ServiceType } from "@/types/payments"
 import type { CustomFieldDefinition } from "@/types/settings"
 
 const STATUSES: EstimateStatus[] = [
@@ -109,6 +110,18 @@ export function EstimateModal({
               Client
               {/* The client always comes from the linked job. */}
               <input value={job?.client ?? draft.client} readOnly disabled />
+            </label>
+            <label>
+              Service type
+              <select
+                value={draft.serviceType ?? ""}
+                onChange={(e) => setDraft({ ...draft, serviceType: (e.target.value || null) as ServiceType | null })}
+              >
+                <option value="">Not set</option>
+                {SERVICE_TYPES.map((service) => (
+                  <option key={service}>{service}</option>
+                ))}
+              </select>
             </label>
             <label>
               Estimate number

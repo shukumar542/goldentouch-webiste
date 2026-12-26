@@ -61,6 +61,7 @@ src/
     subcontractor-sheet/  Purchase spreadsheet (useSubcontractorSheet → /subcontractor-sheet)
     vehicle-check/      Vehicle check sheet (useVehicleChecks → /vehicle-checks)
     dry-log/            Daily drying log (useDryLogs → /dry-logs, debounced auto-save)
+    payments/           Job → Payments tab: cheque scan/upload, per-service tracker, Rebuild installments (useJobPayments → /job-payments)
     settings/ reports/
     portals/            Technician, subcontractor and client portals (+ shared/)
   styles/               Extra global CSS imported from index.css (sheets.css, dryLog.css)
@@ -79,10 +80,12 @@ Vercel, two projects from this repo (Root Directory `backend` / `frontend`): Neo
 
 - SMS. Email is connected through SMTP (`backend/src/lib/mailer.ts`, `SMTP_*` in `backend/.env`; Gmail for testing now, the client's mail later). Without `SMTP_*` messages are only logged. Send routes return `meta.emailSent`, and `GET /status` tells the UI whether email is set up.
 - OCR: `backend/src/lib/receiptReader.ts` simulates reading subcontractor receipts; admin job receipts get one line to fill in by hand.
+  Cheques are read for real in the browser with tesseract.js (`src/lib/chequeOcr.ts`); the engine and `eng.traineddata.gz` are served from `public/ocr/` (`scripts/copy-ocr-assets.mjs` copies the engine on dev/build), so nothing loads from a CDN.
 - Version 2 (agreed with the client): OCR, CompanyCam / Giraffe360, SMS, cloud file storage.
 
 ## Good to know
 
+- Payment tracker: an estimate's Service type feeds "Amount to be paid" for that service (all estimates of the service are summed; a typed-in amount overrides). Duplicate cheques (same file or same cheque number + amount) return 409 `DUPLICATE_CHEQUE` unless `allowDuplicate=true`.
 - Excel, PDF (dry log, estimate), Word and photo ZIP files are built in the browser (`src/lib/excel.ts`, `dryLogExport.ts`, `estimatePdf.ts`, `photoZip.ts`).
 - Job/event assignment pickers (`PersonSelect`, `TechnicianPicker`) take names from `/users/directory` and the subcontractor list (`PeopleOptions` in `src/types/people.ts`).
 - Calendar days are `"YYYY-MM-DD"` strings (`src/lib/calendarDates.ts`); event times are wall-clock times stored as UTC.

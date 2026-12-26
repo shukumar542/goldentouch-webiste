@@ -1,0 +1,40 @@
+/* Job → Payments: cheque scanning and the payment tracker spreadsheet. */
+
+.payments-tab { display: flex; flex-direction: column; gap: 14px; }
+.payments-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.payments-toolbar h3 { margin: 0; font-size: 18px; }
+.payments-toolbar p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.payments-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.payments-table td { vertical-align: top; padding-top: 9px; padding-bottom: 9px; }
+.payments-table .cell-sub { display: block; margin-top: 2px; color: #8a94a2; font-size: 12px; font-weight: 500; }
+.balance-due { color: #a5462f !important; }
+.pending { color: #a0a8b5; font-style: italic; }
+.payments-empty { margin: 0; padding: 22px 16px; color: #7e8999; font-size: 14px; text-align: center; }
+.history-notes { max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+.row-actions { display: flex; gap: 4px; justify-content: flex-end; }
+
+.ledger-input { width: 100%; min-width: 120px; height: 32px; padding: 0 8px; color: var(--ink); border: 1px dashed #cfd5de; border-radius: 5px; background: white; font-size: 14px; }
+.ledger-input:hover { border-color: #b8c0cc; }
+.ledger-input:focus { border-style: solid; border-color: #c9a35c; outline: none; }
+.ledger-input.money { width: 140px; text-align: right; font-variant-numeric: tabular-nums; }
+.notes-cell { min-width: 240px; }
+.amount-due { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.amount-due small { display: inline-flex; gap: 6px; color: #8a94a2; font-size: 12px; white-space: nowrap; }
+.amount-due .link-button { font-size: 12px; }
+
+.cheque-modal { width: min(760px, 94vw); }
+.cheque-file { margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
+.cheque-drop { padding: 26px 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #6d572e; border: 1.5px dashed #d9c08c; border-radius: 10px; background: #fffaf0; text-align: center; cursor: pointer; }
+.cheque-drop:hover { border-color: #b98c35; }
+.cheque-drop strong { color: var(--ink); font-size: 15px; }
+.cheque-drop span { color: #7e8999; font-size: 13px; }
+.cheque-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.cheque-preview img { max-width: 100%; max-height: 220px; border: 1px solid var(--line); border-radius: 8px; object-fit: contain; background: #f8f9fb; }
+.cheque-preview-file { display: inline-flex; align-items: center; gap: 8px; color: #344054; font-weight: 600; }
+.cheque-hint { margin: 0; color: #496451; font-size: 13px; }
+.cheque-hint.warn { color: #9b4039; }
+.cheque-duplicate { display: flex; gap: 10px; font-size: 13px; }
+.cheque-duplicate > div { display: flex; flex-direction: column; gap: 2px; }
+.cheque-ocr-text { margin-top: 14px; color: #5d6a7e; font-size: 13px; }
+.cheque-ocr-text summary { cursor: pointer; font-weight: 600; }
+.cheque-ocr-text pre { max-height: 160px; margin: 8px 0 0; padding: 10px; overflow: auto; border-radius: 6px; background: #f8f9fb; font-size: 12px; white-space: pre-wrap; }

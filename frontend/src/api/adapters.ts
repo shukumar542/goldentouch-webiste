@@ -11,6 +11,7 @@ import type { DryLog, DryLogContent } from "@/types/dryLog"
 import type { Estimate, EstimateStatus } from "@/types/estimate"
 import type { Job } from "@/types/job"
 import type { AppNotification } from "@/types/notification"
+import type { ServiceType } from "@/types/payments"
 import type { PhotoCategory, PropertyPhoto } from "@/types/photo"
 import type { JobResourceRecord, MaterialItem } from "@/types/resources"
 import type { AuditEntry, CustomFieldDefinition } from "@/types/settings"
@@ -171,6 +172,7 @@ export const toEstimate = (e: Api.ApiEstimate): Estimate => ({
   paid: e.paid,
   recipient: e.recipient,
   status: e.status as EstimateStatus,
+  serviceType: (e.serviceType ?? null) as ServiceType | null,
   updated: relativeTime(e.updatedAt),
   lineItems: (e.lineItems ?? []).map(({ description, quantity, unit, unitPrice }) => ({ description, quantity, unit, unitPrice })),
   customFields: e.customFields ?? {},
@@ -184,6 +186,7 @@ export const fromEstimate = (e: Estimate) => ({
   paid: e.paid,
   recipient: e.recipient,
   status: e.status,
+  serviceType: e.serviceType ?? null,
   customFields: e.customFields ?? {},
   // When items are sent the server sets the amount to their total.
   ...(e.lineItems?.length && {

@@ -10,6 +10,7 @@ import { notFound, unprocessable } from "../../utils/AppError.js"
 import { formatJobNumber, isoDate, money, parseJobNumber } from "../../utils/format.js"
 import { idOrCode } from "../../utils/lookup.js"
 import { recordAudit } from "../audit/audit.service.js"
+import { SERVICE_TYPES } from "../payments/payments.constants.js"
 
 export const estimatesRouter = Router()
 estimatesRouter.use(authorize(...STAFF))
@@ -34,6 +35,7 @@ const toDto = (e: EstimateWithRelations) => ({
   paid: money(e.paid),
   recipient: e.recipient,
   status: e.status,
+  serviceType: e.serviceType,
   sentAt: e.sentAt,
   customFields: (e.customFields ?? {}) as Record<string, string>,
   lineItems: e.lineItems.map((line) => ({
@@ -65,6 +67,8 @@ const updateSchema = z
     paid: money$,
     recipient: z.string().trim().max(200),
     status: z.enum(ESTIMATE_STATUSES),
+    /** Service the estimate covers; feeds the job payment tracker. */
+    serviceType: z.enum(SERVICE_TYPES).nullable(),
     /** Values for Settings → Custom fields (Estimate), keyed by field id. */
     customFields: z.record(z.string(), z.string().max(2000)),
     /** Replaces all line items; when given, `amount` becomes their sum. */
@@ -140,6 +144,7 @@ estimatesRouter.post("/", async (req, res) => {
         paid: input.paid ?? 0,
         recipient: input.recipient ?? "",
         status: input.status ?? "Draft",
+        serviceType: input.serviceType ?? null,
         customFields: input.customFields ?? {},
         createdById: user.id,
         lineItems: { create: (input.lineItems ?? []).map((line, position) => ({ ...line, position })) },
@@ -180,6 +185,7 @@ estimatesRouter.patch("/:id", async (req, res) => {
         paid: input.paid,
         recipient: input.recipient,
         status: input.status,
+        serviceType: input.serviceType,
         customFields: input.customFields,
       },
       include,
@@ -191,8 +197,8 @@ estimatesRouter.patch("/:id", async (req, res) => {
       category: "Estimate",
       recordType: "Job",
       recordId: updated.jobId,
-      before: { estimate: existing.code, amount: money(existing.amount), paid: money(existing.paid), status: existing.status },
-      after: { estimate: updated.code, amount: money(updated.amount), paid: money(updated.paid), status: updated.status },
+      before: { estimate: existing.code, amount: money(existing.amount), paid: money(existing.paid), status: existing.status, serviceType: existing.serviceType },
+      after: { estimate: updated.code, amount: money(updated.amount), paid: money(updated.paid), status: updated.status, serviceType: updated.serviceType },
     })
     return updated
   })

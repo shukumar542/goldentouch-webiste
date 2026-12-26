@@ -22,3 +22,6 @@ logs/
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+
+# OCR engine copied from node_modules by frontend/scripts/copy-ocr-assets.mjs
+frontend/public/ocr/*.js

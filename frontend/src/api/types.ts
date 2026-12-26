@@ -81,6 +81,7 @@ export type ApiEstimate = {
   paid: number
   recipient: string
   status: string
+  serviceType?: string | null
   updatedAt: string
   lineItems?: { description: string; quantity: number; unit: string; unitPrice: number; total: number }[]
   customFields?: Record<string, string>

@@ -213,22 +213,24 @@ model Job {
   createdAt       DateTime  @default(now()) @map("created_at")
   updatedAt       DateTime  @updatedAt @map("updated_at")
 
-  client         Client                  @relation(fields: [clientId], references: [id], onDelete: Restrict)
-  stage          PipelineStage           @relation(fields: [stageId], references: [id], onDelete: Restrict)
-  manager        User?                   @relation("JobManager", fields: [managerId], references: [id], onDelete: SetNull)
-  createdBy      User?                   @relation("JobCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
-  technicians    JobTechnician[]
-  subcontractors JobSubcontractor[]
-  estimates      Estimate[]
-  photos         Photo[]
-  documents      Document[]
-  events         CalendarEvent[]
-  equipment      JobEquipment[]
-  materials      JobMaterial[]
-  vehicles       JobVehicle[]
-  receipts       JobReceipt[]
-  purchases      SubcontractorPurchase[]
-  dryLog         DryLog?
+  client          Client                  @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  stage           PipelineStage           @relation(fields: [stageId], references: [id], onDelete: Restrict)
+  manager         User?                   @relation("JobManager", fields: [managerId], references: [id], onDelete: SetNull)
+  createdBy       User?                   @relation("JobCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  technicians     JobTechnician[]
+  subcontractors  JobSubcontractor[]
+  estimates       Estimate[]
+  photos          Photo[]
+  documents       Document[]
+  events          CalendarEvent[]
+  equipment       JobEquipment[]
+  materials       JobMaterial[]
+  vehicles        JobVehicle[]
+  receipts        JobReceipt[]
+  payments        JobPayment[]
+  paymentServices JobPaymentService[]
+  purchases       SubcontractorPurchase[]
+  dryLog          DryLog?
 
   @@index([clientId])
   @@index([stageId])
@@ -293,23 +295,25 @@ model AuditLog {
 // ─── Estimates ───────────────────────────────────────────────
 
 model Estimate {
-  id          String    @id @default(uuid()) @db.Uuid
+  id           String    @id @default(uuid()) @db.Uuid
   /// Human-readable number, e.g. EST-25-184.
-  code        String    @unique
-  jobId       String    @map("job_id") @db.Uuid
-  date        DateTime  @db.Date
-  scope       String    @default("")
-  amount      Decimal   @default(0) @db.Decimal(12, 2)
-  paid        Decimal   @default(0) @db.Decimal(12, 2)
-  recipient   String    @default("")
+  code         String    @unique
+  jobId        String    @map("job_id") @db.Uuid
+  date         DateTime  @db.Date
+  scope        String    @default("")
+  amount       Decimal   @default(0) @db.Decimal(12, 2)
+  paid         Decimal   @default(0) @db.Decimal(12, 2)
+  recipient    String    @default("")
   /// Draft | Sent to Client/Insurance | Pending Payment | Partially Paid | Paid in Full
-  status      String    @default("Draft")
-  sentAt      DateTime? @map("sent_at")
+  status       String    @default("Draft")
+  /// Service the estimate covers (Mitigation, Packout, Debris Removal, Asbestos, Rebuild, Repair, Mold); feeds the job payment tracker.
+  serviceType  String?   @map("service_type")
+  sentAt       DateTime? @map("sent_at")
   /// Values for custom fields defined in Settings (recordType "Estimate"), keyed by field id.
-  customFields Json     @default("{}") @map("custom_fields")
-  createdById String?   @map("created_by") @db.Uuid
-  createdAt   DateTime  @default(now()) @map("created_at")
-  updatedAt   DateTime  @updatedAt @map("updated_at")
+  customFields Json      @default("{}") @map("custom_fields")
+  createdById  String?   @map("created_by") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
 
   job       Job                @relation(fields: [jobId], references: [id], onDelete: Cascade)
   lineItems EstimateLineItem[]
@@ -555,6 +559,55 @@ model JobReceiptLine {
 
   @@index([receiptId])
   @@map("job_receipt_lines")
+}
+
+// ─── Job payment tracking (cheques) ──────────────────────────
+
+/// A payment received for a job (usually an insurance cheque), assigned to one service.
+model JobPayment {
+  id           String    @id @default(uuid()) @db.Uuid
+  jobId        String    @map("job_id") @db.Uuid
+  /// Mitigation | Packout | Debris Removal | Asbestos | Rebuild | Repair | Mold
+  serviceType  String    @map("service_type")
+  /// Rebuild only: which installment (Payment 1, 2, …) this cheque is.
+  installment  Int?
+  amount       Decimal   @db.Decimal(12, 2)
+  chequeNumber String    @default("") @map("cheque_number")
+  chequeDate   DateTime? @map("cheque_date") @db.Date
+  payer        String    @default("")
+  notes        String    @default("")
+  /// Scanned cheque (image or PDF); null when the payment was typed in without a file.
+  fileName     String?   @map("file_name")
+  storageKey   String?   @map("storage_key")
+  fileType     String?   @map("file_type")
+  /// SHA-256 of the uploaded file, used to flag the same cheque uploaded twice.
+  fileHash     String?   @map("file_hash")
+  createdById  String?   @map("created_by") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@index([fileHash])
+  @@index([chequeNumber])
+  @@map("job_payments")
+}
+
+/// Per job and service: notes, and an amount to be paid typed in by hand (overrides the estimates).
+model JobPaymentService {
+  id          String   @id @default(uuid()) @db.Uuid
+  jobId       String   @map("job_id") @db.Uuid
+  serviceType String   @map("service_type")
+  /// Null = take the amount from the job estimates for this service.
+  amountDue   Decimal? @map("amount_due") @db.Decimal(12, 2)
+  notes       String   @default("")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, serviceType])
+  @@map("job_payment_services")
 }
 
 // ─── Subcontractor purchase spreadsheet ──────────────────────

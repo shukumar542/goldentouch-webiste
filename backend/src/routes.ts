@@ -12,6 +12,7 @@ import { eventsRouter } from "./modules/events/events.routes.js"
 import { jobsRouter } from "./modules/jobs/jobs.routes.js"
 import { meRouter } from "./modules/me/me.routes.js"
 import { notificationsRouter } from "./modules/notifications/notifications.routes.js"
+import { paymentsRouter } from "./modules/payments/payments.routes.js"
 import { photosRouter } from "./modules/photos/photos.routes.js"
 import { pipelineStagesRouter } from "./modules/pipeline-stages/pipeline-stages.routes.js"
 import { resourcesRouter } from "./modules/resources/resources.routes.js"
@@ -42,6 +43,7 @@ apiRouter.use("/jobs", jobsRouter)
 apiRouter.use("/job-resources", resourcesRouter)
 apiRouter.use("/dry-logs", dryLogsRouter)
 apiRouter.use("/estimates", estimatesRouter)
+apiRouter.use("/job-payments", paymentsRouter)
 apiRouter.use("/photos", photosRouter)
 apiRouter.use("/documents", documentsRouter)
 apiRouter.use("/document-templates", templatesRouter)

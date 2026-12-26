@@ -15,6 +15,7 @@ import { NO_PEOPLE, type PeopleOptions } from "@/types/people"
 import type { Client } from "@/types/client"
 import { InfoSection } from "@/components/ui/InfoSection"
 import { TimelineItem } from "@/components/ui/TimelineItem"
+import { JobPaymentsTab } from "@/features/payments/JobPaymentsTab"
 import { ResourcesCostsTab } from "@/features/resources/ResourcesCostsTab"
 import { formatCurrency } from "@/lib/format"
 import type { DemoRole } from "@/types/auth"
@@ -29,6 +30,7 @@ export const jobDetailTabs = [
   "Equipment Used",
   "Vehicles Used",
   "Receipts & Expenses",
+  "Payments",
   "Subcontractors",
   "Photos & Documents",
   "Activity Log",
@@ -55,6 +57,7 @@ export function JobDetailsPage({
   people = NO_PEOPLE,
   client,
   notify,
+  onActivity,
 }: {
   job: Job
   stages: string[]
@@ -79,6 +82,8 @@ export function JobDetailsPage({
   /** The job's client record, for insurance and adjuster details. */
   client?: Client
   notify: (message: string) => void
+  /** Refreshes the job activity log after a change made inside a tab. */
+  onActivity?: () => void
 }) {
   const [draft, setDraft] = useState(job)
   const [editing, setEditing] = useState(false)
@@ -386,6 +391,7 @@ export function JobDetailsPage({
               </p>
             </div>
           ))}
+        {tab === "Payments" && <JobPaymentsTab key={job.id} jobId={job.id} notify={notify} onChanged={onActivity} />}
         {tab === "Subcontractors" && (
           <div className="job-subcontractor-panel">
             <InfoSection
